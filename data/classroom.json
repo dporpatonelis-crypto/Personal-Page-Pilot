@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "release_id": "8574f16d6f3f4bef9a7b89eb09ccbcf0",
+  "release_id": "8222d91dd2b24e94827888c99234f070",
   "grades": [
     "Α΄ Γυμνασίου",
     "Β΄ Γυμνασίου",
@@ -920,1246 +920,6 @@
               "h": 0.475
             },
             "artwork": "judgement"
-          }
-        ],
-        "connections": []
-      }
-    },
-    {
-      "id": "dd52b15c-2b9d-4958-b16e-543dc24e36af",
-      "document_id": "266df61a-f1b4-5599-b367-7e3adedf1455",
-      "kind": "canvas",
-      "document": {
-        "schema_version": 1,
-        "title": "Μέγας Αθανάσιος",
-        "grade": "Β΄ Γυμνασίου",
-        "verbs": [],
-        "buildings": [
-          {
-            "id": "text",
-            "title": "Βιβλιοθήκη κειμένου",
-            "icon": "📖",
-            "box": {
-              "x": 0.35,
-              "y": 0.015,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "images",
-            "title": "Πινακοθήκη εικόνων",
-            "icon": "🖼️",
-            "box": {
-              "x": 0.69,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "mindmap",
-            "title": "Σχολή εννοιών",
-            "icon": "💡",
-            "box": {
-              "x": 0.015,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "html",
-            "title": "Εργαστήριο δραστηριοτήτων",
-            "icon": "✨",
-            "box": {
-              "x": 0.17,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": [
-              {
-                "id": "1e9dfce7-c026-553a-8e81-009c3e817467",
-                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/athanasius.html"
-              },
-              {
-                "id": "3cc3fd5d-587a-53b5-995c-3c58d7f0ddb8",
-                "label": "Ένας αγωνιστής ιεράρχης",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/saint-athanasius-journey.html"
-              },
-              {
-                "id": "7b73be9c-26f5-47eb-8811-50581d9f8a62",
-                "label": "Aθανάσιος webxr",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/sacred-blueprint-webxr/lessons/saint-athanasius-journey/"
-              }
-            ]
-          },
-          {
-            "id": "synthesis",
-            "title": "Στοά σύνθεσης",
-            "icon": "🔗",
-            "box": {
-              "x": 0.56,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          }
-        ],
-        "annotations": [],
-        "registered": false,
-        "connections": [],
-        "presentation": {
-          "hide_empty": true,
-          "reveal_order": [
-            "text",
-            "images",
-            "mindmap",
-            "html",
-            "synthesis"
-          ]
-        }
-      }
-    },
-    {
-      "id": "90fcec03-c5f9-4df8-8b52-d68831703c63",
-      "document_id": "e7844952-aa3f-5cd4-ba8e-5725cc5fcaed",
-      "kind": "canvas",
-      "document": {
-        "schema_version": 1,
-        "title": "Μέγας Βασίλειος",
-        "grade": "Β΄ Γυμνασίου",
-        "verbs": [],
-        "buildings": [
-          {
-            "id": "text",
-            "title": "Βιβλιοθήκη κειμένου",
-            "icon": "📖",
-            "box": {
-              "x": 0.35,
-              "y": 0.015,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "images",
-            "title": "Πινακοθήκη εικόνων",
-            "icon": "🖼️",
-            "box": {
-              "x": 0.69,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": [
-              {
-                "id": "259a3b9c-1b67-4721-b0e0-147371fc265f",
-                "label": "Μ. Βασίλειος κενά.jpg",
-                "type": "image",
-                "page_start": 1,
-                "page_end": 1,
-                "asset_id": "f2d56ca17f2de542da8563becec6c514bc0883a051e55826e40e0d110c7e7d13"
-              }
-            ]
-          },
-          {
-            "id": "mindmap",
-            "title": "Σχολή εννοιών",
-            "icon": "💡",
-            "box": {
-              "x": 0.015,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": [
-              {
-                "id": "1f76413b-3df2-4cc3-8b9d-f36c94dd2e94",
-                "label": "Μ. Βασίλειος.png",
-                "type": "image",
-                "page_start": 1,
-                "page_end": 1,
-                "asset_id": "3368bb9c3426d3dfdd1388c60010c274e6729190457dbbb9e4f7525384d1078e"
-              }
-            ]
-          },
-          {
-            "id": "html",
-            "title": "Εργαστήριο δραστηριοτήτων",
-            "icon": "✨",
-            "box": {
-              "x": 0.17,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": [
-              {
-                "id": "de340043-72c8-5332-a655-b986c6f8d108",
-                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/basil.html"
-              },
-              {
-                "id": "e58eb85f-081f-5b2b-b2e7-d6f8ba569fed",
-                "label": "Βίος · Βιβλικά πρότυπα · Απολυτίκιο",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/megas-vasileios.html"
-              },
-              {
-                "id": "fbe0e6c4-2cde-40f0-9bc5-4dca687e35c1",
-                "label": "HTML · Αθήνα και ελληνικός πολιτισμός",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/athens-history-mindmap.html"
-              },
-              {
-                "id": "4caede6d-32cf-4059-a227-ec17eab289ec",
-                "label": "Βασίλειος webxr",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/sacred-blueprint-webxr/lessons/saint-basil-the-great-journey/"
-              }
-            ]
-          },
-          {
-            "id": "synthesis",
-            "title": "Στοά σύνθεσης",
-            "icon": "🔗",
-            "box": {
-              "x": 0.56,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          }
-        ],
-        "annotations": [],
-        "registered": false,
-        "connections": [],
-        "presentation": {
-          "hide_empty": true,
-          "reveal_order": [
-            "text",
-            "images",
-            "mindmap",
-            "html",
-            "synthesis"
-          ]
-        }
-      }
-    },
-    {
-      "id": "1ee1f98a-1697-4078-98af-55bcbe54c6e2",
-      "document_id": "b88e96dc-9ba4-563b-bdcb-8d290a5d14da",
-      "kind": "canvas",
-      "document": {
-        "schema_version": 1,
-        "title": "Γρηγόριος ο Θεολόγος",
-        "grade": "Β΄ Γυμνασίου",
-        "verbs": [],
-        "buildings": [
-          {
-            "id": "text",
-            "title": "Βιβλιοθήκη κειμένου",
-            "icon": "📖",
-            "box": {
-              "x": 0.35,
-              "y": 0.015,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "images",
-            "title": "Πινακοθήκη εικόνων",
-            "icon": "🖼️",
-            "box": {
-              "x": 0.69,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": [
-              {
-                "id": "dbdf8fb3-62be-424a-905d-c6d1f737d7c1",
-                "label": "Γρηγόριος Θεολόγος κενά.jpg",
-                "type": "image",
-                "page_start": 1,
-                "page_end": 1,
-                "asset_id": "479bd9323dd0f3febb45cb80545caaf19b481446a8122d858f01ce7d23e38a47"
-              }
-            ]
-          },
-          {
-            "id": "mindmap",
-            "title": "Σχολή εννοιών",
-            "icon": "💡",
-            "box": {
-              "x": 0.015,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": [
-              {
-                "id": "b33aa00c-063a-4c16-b8d6-a97abfc34bcb",
-                "label": "Γρηγόριος mindmap.png",
-                "type": "image",
-                "page_start": 1,
-                "page_end": 1,
-                "asset_id": "4d4c316dc74a0409c3fa02fd0b5c8adb46b0368cc74fe748bed9adebcb2c216b"
-              }
-            ]
-          },
-          {
-            "id": "html",
-            "title": "Εργαστήριο δραστηριοτήτων",
-            "icon": "✨",
-            "box": {
-              "x": 0.17,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": [
-              {
-                "id": "cdd2f16d-6ab2-5436-af32-58d6576e0862",
-                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/gregory-theologian.html"
-              },
-              {
-                "id": "f1fb7677-fc86-5204-b4bb-0e67b110cb1f",
-                "label": "Ένας ποιητής επίσκοπος",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/saint-gregory-theologian-journey.html"
-              },
-              {
-                "id": "0686ee5e-b172-5c0d-9a7e-49d7916c2f75",
-                "label": "Κείμενο, Γραφή και ύμνοι",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/patristic-scripture-cross-references.html"
-              },
-              {
-                "id": "b7dc9c85-cc68-4801-9149-a233d7323500",
-                "label": "Webxr Γρηγόριος Θεολόγος",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/sacred-blueprint-webxr/lessons/saint-gregory-theologian-journey/"
-              }
-            ]
-          },
-          {
-            "id": "synthesis",
-            "title": "Στοά σύνθεσης",
-            "icon": "🔗",
-            "box": {
-              "x": 0.56,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          }
-        ],
-        "annotations": [],
-        "registered": false,
-        "connections": [],
-        "presentation": {
-          "hide_empty": true,
-          "reveal_order": [
-            "text",
-            "images",
-            "mindmap",
-            "html",
-            "synthesis"
-          ]
-        }
-      }
-    },
-    {
-      "id": "680dad54-6fbf-4347-821b-53edaf5d32c7",
-      "document_id": "1ec4d521-dde7-5a7c-b839-3c61974487b4",
-      "kind": "canvas",
-      "document": {
-        "schema_version": 1,
-        "title": "Ιωάννης ο Χρυσόστομος",
-        "grade": "Β΄ Γυμνασίου",
-        "verbs": [],
-        "buildings": [
-          {
-            "id": "text",
-            "title": "Βιβλιοθήκη κειμένου",
-            "icon": "📖",
-            "box": {
-              "x": 0.35,
-              "y": 0.015,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "images",
-            "title": "Πινακοθήκη εικόνων",
-            "icon": "🖼️",
-            "box": {
-              "x": 0.69,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "mindmap",
-            "title": "Σχολή εννοιών",
-            "icon": "💡",
-            "box": {
-              "x": 0.015,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "html",
-            "title": "Εργαστήριο δραστηριοτήτων",
-            "icon": "✨",
-            "box": {
-              "x": 0.17,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": [
-              {
-                "id": "80b9a020-ba67-5830-8603-5b28e3388b6b",
-                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/john-chrysostom.html"
-              },
-              {
-                "id": "23ec2941-7da1-5b5f-9c5a-cea55a8d0110",
-                "label": "Ο λόγος που γίνεται πράξη",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/saint-john-chrysostom-journey.html"
-              }
-            ]
-          },
-          {
-            "id": "synthesis",
-            "title": "Στοά σύνθεσης",
-            "icon": "🔗",
-            "box": {
-              "x": 0.56,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          }
-        ],
-        "annotations": [],
-        "registered": false,
-        "connections": [],
-        "presentation": {
-          "hide_empty": true,
-          "reveal_order": [
-            "text",
-            "images",
-            "mindmap",
-            "html",
-            "synthesis"
-          ]
-        }
-      }
-    },
-    {
-      "id": "dcbb61a0-cfa5-4a2c-85b4-4236199665e2",
-      "document_id": "617b8c18-2521-5c55-b7aa-53cb4aa5b5b0",
-      "kind": "canvas",
-      "document": {
-        "schema_version": 1,
-        "title": "Κύριλλος Αλεξανδρείας",
-        "grade": "Β΄ Γυμνασίου",
-        "verbs": [],
-        "buildings": [
-          {
-            "id": "text",
-            "title": "Βιβλιοθήκη κειμένου",
-            "icon": "📖",
-            "box": {
-              "x": 0.35,
-              "y": 0.015,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "images",
-            "title": "Πινακοθήκη εικόνων",
-            "icon": "🖼️",
-            "box": {
-              "x": 0.69,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "mindmap",
-            "title": "Σχολή εννοιών",
-            "icon": "💡",
-            "box": {
-              "x": 0.015,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "html",
-            "title": "Εργαστήριο δραστηριοτήτων",
-            "icon": "✨",
-            "box": {
-              "x": 0.17,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": [
-              {
-                "id": "e7c45fc2-52a8-5d54-80f1-4a8380bd7d68",
-                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/cyril.html"
-              }
-            ]
-          },
-          {
-            "id": "synthesis",
-            "title": "Στοά σύνθεσης",
-            "icon": "🔗",
-            "box": {
-              "x": 0.56,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          }
-        ],
-        "annotations": [],
-        "registered": false,
-        "connections": [],
-        "presentation": {
-          "hide_empty": true,
-          "reveal_order": [
-            "text",
-            "images",
-            "mindmap",
-            "html",
-            "synthesis"
-          ]
-        }
-      }
-    },
-    {
-      "id": "705fe5de-dce1-4c53-86e5-6c6048d509ab",
-      "document_id": "824dbb08-bed4-5791-a5a0-496991b92755",
-      "kind": "canvas",
-      "document": {
-        "schema_version": 1,
-        "title": "Μάξιμος Ομολογητής",
-        "grade": "Β΄ Γυμνασίου",
-        "verbs": [],
-        "buildings": [
-          {
-            "id": "text",
-            "title": "Βιβλιοθήκη κειμένου",
-            "icon": "📖",
-            "box": {
-              "x": 0.35,
-              "y": 0.015,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "images",
-            "title": "Πινακοθήκη εικόνων",
-            "icon": "🖼️",
-            "box": {
-              "x": 0.69,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "mindmap",
-            "title": "Σχολή εννοιών",
-            "icon": "💡",
-            "box": {
-              "x": 0.015,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "html",
-            "title": "Εργαστήριο δραστηριοτήτων",
-            "icon": "✨",
-            "box": {
-              "x": 0.17,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": [
-              {
-                "id": "02ad3e91-9748-5b43-a73b-4d8cbefdf6d2",
-                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/maximus.html"
-              }
-            ]
-          },
-          {
-            "id": "synthesis",
-            "title": "Στοά σύνθεσης",
-            "icon": "🔗",
-            "box": {
-              "x": 0.56,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          }
-        ],
-        "annotations": [],
-        "registered": false,
-        "connections": [],
-        "presentation": {
-          "hide_empty": true,
-          "reveal_order": [
-            "text",
-            "images",
-            "mindmap",
-            "html",
-            "synthesis"
-          ]
-        }
-      }
-    },
-    {
-      "id": "81bb716d-f105-48a6-bff1-ed504d7c2300",
-      "document_id": "5c0145f5-e674-50bc-8994-a9e236547730",
-      "kind": "canvas",
-      "document": {
-        "schema_version": 1,
-        "title": "Ιωάννης Δαμασκηνός",
-        "grade": "Β΄ Γυμνασίου",
-        "verbs": [],
-        "buildings": [
-          {
-            "id": "text",
-            "title": "Βιβλιοθήκη κειμένου",
-            "icon": "📖",
-            "box": {
-              "x": 0.35,
-              "y": 0.015,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "images",
-            "title": "Πινακοθήκη εικόνων",
-            "icon": "🖼️",
-            "box": {
-              "x": 0.69,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "mindmap",
-            "title": "Σχολή εννοιών",
-            "icon": "💡",
-            "box": {
-              "x": 0.015,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "html",
-            "title": "Εργαστήριο δραστηριοτήτων",
-            "icon": "✨",
-            "box": {
-              "x": 0.17,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": [
-              {
-                "id": "dd612df7-3732-5aa5-80b7-53285607d168",
-                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/john-damascene.html"
-              }
-            ]
-          },
-          {
-            "id": "synthesis",
-            "title": "Στοά σύνθεσης",
-            "icon": "🔗",
-            "box": {
-              "x": 0.56,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          }
-        ],
-        "annotations": [],
-        "registered": false,
-        "connections": [],
-        "presentation": {
-          "hide_empty": true,
-          "reveal_order": [
-            "text",
-            "images",
-            "mindmap",
-            "html",
-            "synthesis"
-          ]
-        }
-      }
-    },
-    {
-      "id": "679e5024-d6f2-4ed8-878c-8a9ca01bf97a",
-      "document_id": "b0e77655-7b62-52f5-9cfc-9ac74db31924",
-      "kind": "canvas",
-      "document": {
-        "schema_version": 1,
-        "title": "Συμεών ο Νέος Θεολόγος",
-        "grade": "Β΄ Γυμνασίου",
-        "verbs": [],
-        "buildings": [
-          {
-            "id": "text",
-            "title": "Βιβλιοθήκη κειμένου",
-            "icon": "📖",
-            "box": {
-              "x": 0.35,
-              "y": 0.015,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "images",
-            "title": "Πινακοθήκη εικόνων",
-            "icon": "🖼️",
-            "box": {
-              "x": 0.69,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "mindmap",
-            "title": "Σχολή εννοιών",
-            "icon": "💡",
-            "box": {
-              "x": 0.015,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "html",
-            "title": "Εργαστήριο δραστηριοτήτων",
-            "icon": "✨",
-            "box": {
-              "x": 0.17,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": [
-              {
-                "id": "eb73754b-9c03-51d9-a71a-d60c7189d45b",
-                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/symeon.html"
-              }
-            ]
-          },
-          {
-            "id": "synthesis",
-            "title": "Στοά σύνθεσης",
-            "icon": "🔗",
-            "box": {
-              "x": 0.56,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          }
-        ],
-        "annotations": [],
-        "registered": false,
-        "connections": [],
-        "presentation": {
-          "hide_empty": true,
-          "reveal_order": [
-            "text",
-            "images",
-            "mindmap",
-            "html",
-            "synthesis"
-          ]
-        }
-      }
-    },
-    {
-      "id": "a6a6330c-b1b8-458e-8ec5-69ba15428efe",
-      "document_id": "3f8e596f-de11-5f4f-bf61-cea7f0808ffa",
-      "kind": "canvas",
-      "document": {
-        "schema_version": 1,
-        "title": "Γρηγόριος Παλαμάς",
-        "grade": "Β΄ Γυμνασίου",
-        "verbs": [],
-        "buildings": [
-          {
-            "id": "text",
-            "title": "Βιβλιοθήκη κειμένου",
-            "icon": "📖",
-            "box": {
-              "x": 0.35,
-              "y": 0.015,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "images",
-            "title": "Πινακοθήκη εικόνων",
-            "icon": "🖼️",
-            "box": {
-              "x": 0.69,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "mindmap",
-            "title": "Σχολή εννοιών",
-            "icon": "💡",
-            "box": {
-              "x": 0.015,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "html",
-            "title": "Εργαστήριο δραστηριοτήτων",
-            "icon": "✨",
-            "box": {
-              "x": 0.17,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": [
-              {
-                "id": "c1a6224e-b8e6-576a-b54a-d97f0606313b",
-                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/palamas.html"
-              }
-            ]
-          },
-          {
-            "id": "synthesis",
-            "title": "Στοά σύνθεσης",
-            "icon": "🔗",
-            "box": {
-              "x": 0.56,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          }
-        ],
-        "annotations": [],
-        "registered": false,
-        "connections": [],
-        "presentation": {
-          "hide_empty": true,
-          "reveal_order": [
-            "text",
-            "images",
-            "mindmap",
-            "html",
-            "synthesis"
-          ]
-        }
-      }
-    },
-    {
-      "id": "8ab80738-ff1d-4da5-bcf2-b5b3ea6c0354",
-      "document_id": "841b7324-e30e-53e4-ace4-0fe1aefdc9cf",
-      "kind": "canvas",
-      "document": {
-        "schema_version": 1,
-        "title": "Άγιος Σωφρόνιος Σαχάρωφ",
-        "grade": "Β΄ Γυμνασίου",
-        "verbs": [],
-        "buildings": [
-          {
-            "id": "text",
-            "title": "Βιβλιοθήκη κειμένου",
-            "icon": "📖",
-            "box": {
-              "x": 0.35,
-              "y": 0.015,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "images",
-            "title": "Πινακοθήκη εικόνων",
-            "icon": "🖼️",
-            "box": {
-              "x": 0.69,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "mindmap",
-            "title": "Σχολή εννοιών",
-            "icon": "💡",
-            "box": {
-              "x": 0.015,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "html",
-            "title": "Εργαστήριο δραστηριοτήτων",
-            "icon": "✨",
-            "box": {
-              "x": 0.17,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": [
-              {
-                "id": "4866d858-1f16-55ad-89d4-30e46743b01c",
-                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/sophrony.html"
-              }
-            ]
-          },
-          {
-            "id": "synthesis",
-            "title": "Στοά σύνθεσης",
-            "icon": "🔗",
-            "box": {
-              "x": 0.56,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          }
-        ],
-        "annotations": [],
-        "registered": false,
-        "connections": [],
-        "presentation": {
-          "hide_empty": true,
-          "reveal_order": [
-            "text",
-            "images",
-            "mindmap",
-            "html",
-            "synthesis"
-          ]
-        }
-      }
-    },
-    {
-      "id": "8ea71a4f-34a2-41e0-8ae8-1cd880dc0da8",
-      "document_id": "7949f555-01ec-56b8-94ed-5e7d966ccae0",
-      "kind": "workspace",
-      "document": {
-        "schema_version": 1,
-        "title": "Βυζάντιο και πατερική παράδοση",
-        "grade": "Β΄ Γυμνασίου",
-        "visual_theme": "byzantium",
-        "verbs": [],
-        "lessons": [
-          {
-            "id": "0b55c609-7be4-5f70-a443-d7603b80713e",
-            "theme_id": "bb7b2ed5-d005-58dd-87b1-300baf495f26",
-            "title": "Μέγας Αθανάσιος",
-            "canvas_id": "266df61a-f1b4-5599-b367-7e3adedf1455"
-          },
-          {
-            "id": "cc4c61a7-5260-5aa0-a8fc-c0145c94d87c",
-            "theme_id": "bb7b2ed5-d005-58dd-87b1-300baf495f26",
-            "title": "Μέγας Βασίλειος",
-            "canvas_id": "e7844952-aa3f-5cd4-ba8e-5725cc5fcaed"
-          },
-          {
-            "id": "cbfa7bbd-b93a-5c11-be8d-13780ad6236e",
-            "theme_id": "bb7b2ed5-d005-58dd-87b1-300baf495f26",
-            "title": "Γρηγόριος ο Θεολόγος",
-            "canvas_id": "b88e96dc-9ba4-563b-bdcb-8d290a5d14da"
-          },
-          {
-            "id": "06100640-b4aa-5c7f-b17c-a1226e948da0",
-            "theme_id": "bb7b2ed5-d005-58dd-87b1-300baf495f26",
-            "title": "Ιωάννης ο Χρυσόστομος",
-            "canvas_id": "1ec4d521-dde7-5a7c-b839-3c61974487b4"
-          },
-          {
-            "id": "f057b587-4695-58fe-87d1-2601617d19cc",
-            "theme_id": "5e04672b-fd62-5689-86b0-4904d2970551",
-            "title": "Κύριλλος Αλεξανδρείας",
-            "canvas_id": "617b8c18-2521-5c55-b7aa-53cb4aa5b5b0"
-          },
-          {
-            "id": "4da542a5-fceb-5a97-b96d-8de0be2a9370",
-            "theme_id": "5e04672b-fd62-5689-86b0-4904d2970551",
-            "title": "Μάξιμος Ομολογητής",
-            "canvas_id": "824dbb08-bed4-5791-a5a0-496991b92755"
-          },
-          {
-            "id": "c3b341ec-45b4-540e-bb7b-b89d09952688",
-            "theme_id": "faec9b67-0a9e-5926-a2b6-aeb4e5ca5805",
-            "title": "Ιωάννης Δαμασκηνός",
-            "canvas_id": "5c0145f5-e674-50bc-8994-a9e236547730",
-            "period": "8ος αι."
-          },
-          {
-            "id": "8c6b76aa-4190-5c4d-8aee-969fb1d5afec",
-            "theme_id": "faec9b67-0a9e-5926-a2b6-aeb4e5ca5805",
-            "title": "Συμεών ο Νέος Θεολόγος",
-            "canvas_id": "b0e77655-7b62-52f5-9cfc-9ac74db31924",
-            "period": "10ος–11ος αι."
-          },
-          {
-            "id": "99890d17-3206-5a8a-aa8a-8f6852c0e70d",
-            "theme_id": "faec9b67-0a9e-5926-a2b6-aeb4e5ca5805",
-            "title": "Γρηγόριος Παλαμάς",
-            "canvas_id": "3f8e596f-de11-5f4f-bf61-cea7f0808ffa",
-            "period": "14ος αι."
-          },
-          {
-            "id": "e87becfa-150e-5235-b4b8-04013c71f850",
-            "theme_id": "924d9fb9-2a14-5cad-8d93-746f2c261e44",
-            "title": "Άγιος Σωφρόνιος Σαχάρωφ",
-            "canvas_id": "841b7324-e30e-53e4-ace4-0fe1aefdc9cf"
-          }
-        ],
-        "themes": [
-          {
-            "id": "bb7b2ed5-d005-58dd-87b1-300baf495f26",
-            "title": "Τριαδολογία",
-            "icon": "✦",
-            "box": {
-              "x": 0.045,
-              "y": 0.048,
-              "w": 0.41,
-              "h": 0.408
-            },
-            "artwork": "trinitarian",
-            "period": "4ος–αρχές 5ου αι."
-          },
-          {
-            "id": "5e04672b-fd62-5689-86b0-4904d2970551",
-            "title": "Χριστολογία",
-            "icon": "✦",
-            "box": {
-              "x": 0.545,
-              "y": 0.048,
-              "w": 0.41,
-              "h": 0.408
-            },
-            "artwork": "christology",
-            "period": "5ος–7ος αι."
-          },
-          {
-            "id": "faec9b67-0a9e-5926-a2b6-aeb4e5ca5805",
-            "title": "Από την Εικονομαχία στο Ύστερο Βυζάντιο",
-            "icon": "✦",
-            "box": {
-              "x": 0.545,
-              "y": 0.55,
-              "w": 0.41,
-              "h": 0.408
-            },
-            "artwork": "byzantine-tradition",
-            "period": "8ος–14ος αι."
-          },
-          {
-            "id": "924d9fb9-2a14-5cad-8d93-746f2c261e44",
-            "title": "Σύγχρονοι Πατέρες",
-            "icon": "✦",
-            "box": {
-              "x": 0.045,
-              "y": 0.55,
-              "w": 0.41,
-              "h": 0.408
-            },
-            "artwork": "modern-fathers",
-            "period": "Από τον 20ό αι."
           }
         ],
         "connections": []
@@ -4602,6 +3362,1411 @@
           }
         ]
       }
+    },
+    {
+      "id": "dd52b15c-2b9d-4958-b16e-543dc24e36af",
+      "document_id": "266df61a-f1b4-5599-b367-7e3adedf1455",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Μέγας Αθανάσιος",
+        "grade": "Β΄ Γυμνασίου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "1e9dfce7-c026-553a-8e81-009c3e817467",
+                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/athanasius.html"
+              },
+              {
+                "id": "3cc3fd5d-587a-53b5-995c-3c58d7f0ddb8",
+                "label": "Ένας αγωνιστής ιεράρχης",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/saint-athanasius-journey.html"
+              },
+              {
+                "id": "7b73be9c-26f5-47eb-8811-50581d9f8a62",
+                "label": "Aθανάσιος webxr",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/sacred-blueprint-webxr/lessons/saint-athanasius-journey/"
+              }
+            ]
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "90fcec03-c5f9-4df8-8b52-d68831703c63",
+      "document_id": "e7844952-aa3f-5cd4-ba8e-5725cc5fcaed",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Μέγας Βασίλειος",
+        "grade": "Β΄ Γυμνασίου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "259a3b9c-1b67-4721-b0e0-147371fc265f",
+                "label": "Μ. Βασίλειος κενά.jpg",
+                "type": "image",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "f2d56ca17f2de542da8563becec6c514bc0883a051e55826e40e0d110c7e7d13"
+              }
+            ]
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "1f76413b-3df2-4cc3-8b9d-f36c94dd2e94",
+                "label": "Μ. Βασίλειος.png",
+                "type": "image",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "3368bb9c3426d3dfdd1388c60010c274e6729190457dbbb9e4f7525384d1078e"
+              }
+            ]
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "de340043-72c8-5332-a655-b986c6f8d108",
+                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/basil.html"
+              },
+              {
+                "id": "e58eb85f-081f-5b2b-b2e7-d6f8ba569fed",
+                "label": "Βίος · Βιβλικά πρότυπα · Απολυτίκιο",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/megas-vasileios.html"
+              },
+              {
+                "id": "fbe0e6c4-2cde-40f0-9bc5-4dca687e35c1",
+                "label": "HTML · Αθήνα και ελληνικός πολιτισμός",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/athens-history-mindmap.html"
+              },
+              {
+                "id": "4caede6d-32cf-4059-a227-ec17eab289ec",
+                "label": "Βασίλειος webxr",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/sacred-blueprint-webxr/lessons/saint-basil-the-great-journey/"
+              }
+            ]
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "1ee1f98a-1697-4078-98af-55bcbe54c6e2",
+      "document_id": "b88e96dc-9ba4-563b-bdcb-8d290a5d14da",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Γρηγόριος ο Θεολόγος",
+        "grade": "Β΄ Γυμνασίου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "dbdf8fb3-62be-424a-905d-c6d1f737d7c1",
+                "label": "Γρηγόριος Θεολόγος κενά.jpg",
+                "type": "image",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "479bd9323dd0f3febb45cb80545caaf19b481446a8122d858f01ce7d23e38a47"
+              }
+            ]
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "b33aa00c-063a-4c16-b8d6-a97abfc34bcb",
+                "label": "Γρηγόριος mindmap.png",
+                "type": "image",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "4d4c316dc74a0409c3fa02fd0b5c8adb46b0368cc74fe748bed9adebcb2c216b"
+              }
+            ]
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "cdd2f16d-6ab2-5436-af32-58d6576e0862",
+                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/gregory-theologian.html"
+              },
+              {
+                "id": "f1fb7677-fc86-5204-b4bb-0e67b110cb1f",
+                "label": "Ένας ποιητής επίσκοπος",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/saint-gregory-theologian-journey.html"
+              },
+              {
+                "id": "0686ee5e-b172-5c0d-9a7e-49d7916c2f75",
+                "label": "Κείμενο, Γραφή και ύμνοι",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/patristic-scripture-cross-references.html"
+              },
+              {
+                "id": "b7dc9c85-cc68-4801-9149-a233d7323500",
+                "label": "Webxr Γρηγόριος Θεολόγος",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/sacred-blueprint-webxr/lessons/saint-gregory-theologian-journey/"
+              }
+            ]
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "680dad54-6fbf-4347-821b-53edaf5d32c7",
+      "document_id": "1ec4d521-dde7-5a7c-b839-3c61974487b4",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Ιωάννης ο Χρυσόστομος",
+        "grade": "Β΄ Γυμνασίου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "80b9a020-ba67-5830-8603-5b28e3388b6b",
+                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/john-chrysostom.html"
+              },
+              {
+                "id": "23ec2941-7da1-5b5f-9c5a-cea55a8d0110",
+                "label": "Ο λόγος που γίνεται πράξη",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/saint-john-chrysostom-journey.html"
+              }
+            ]
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dcbb61a0-cfa5-4a2c-85b4-4236199665e2",
+      "document_id": "617b8c18-2521-5c55-b7aa-53cb4aa5b5b0",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Κύριλλος Αλεξανδρείας",
+        "grade": "Β΄ Γυμνασίου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "e7c45fc2-52a8-5d54-80f1-4a8380bd7d68",
+                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/cyril.html"
+              }
+            ]
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "705fe5de-dce1-4c53-86e5-6c6048d509ab",
+      "document_id": "824dbb08-bed4-5791-a5a0-496991b92755",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Μάξιμος Ομολογητής",
+        "grade": "Β΄ Γυμνασίου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "02ad3e91-9748-5b43-a73b-4d8cbefdf6d2",
+                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/maximus.html"
+              }
+            ]
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "81bb716d-f105-48a6-bff1-ed504d7c2300",
+      "document_id": "5c0145f5-e674-50bc-8994-a9e236547730",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Ιωάννης Δαμασκηνός",
+        "grade": "Β΄ Γυμνασίου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "dd612df7-3732-5aa5-80b7-53285607d168",
+                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/john-damascene.html"
+              }
+            ]
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "679e5024-d6f2-4ed8-878c-8a9ca01bf97a",
+      "document_id": "b0e77655-7b62-52f5-9cfc-9ac74db31924",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Συμεών ο Νέος Θεολόγος",
+        "grade": "Β΄ Γυμνασίου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "eb73754b-9c03-51d9-a71a-d60c7189d45b",
+                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/symeon.html"
+              }
+            ]
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a6a6330c-b1b8-458e-8ec5-69ba15428efe",
+      "document_id": "3f8e596f-de11-5f4f-bf61-cea7f0808ffa",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Γρηγόριος Παλαμάς",
+        "grade": "Β΄ Γυμνασίου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "c1a6224e-b8e6-576a-b54a-d97f0606313b",
+                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/palamas.html"
+              }
+            ]
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "8ab80738-ff1d-4da5-bcf2-b5b3ea6c0354",
+      "document_id": "841b7324-e30e-53e4-ace4-0fe1aefdc9cf",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Άγιος Σωφρόνιος Σαχάρωφ",
+        "grade": "Β΄ Γυμνασίου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "4866d858-1f16-55ad-89d4-30e46743b01c",
+                "label": "Παρακολουθώ – Συμπληρώνω – Ταξινομώ",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/sophrony.html"
+              }
+            ]
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "74bae5e0-18dc-4b67-869d-a1ae7e9aeda0",
+      "document_id": "20b4ae7a-563e-4c03-ad67-06f45f7af950",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Οικουμενικές σύνοδοι Α΄και Β΄",
+        "grade": "Β΄ Γυμνασίου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "b3677d17-0731-40b9-b74f-deb9bfc9608f",
+                "label": "Σύνοδοι και Πατέρες 4ου αιώνα",
+                "type": "text",
+                "page_start": 1,
+                "page_end": 1,
+                "text": "Author Name\nInstructor’s Name\n30 November 2026\n\n\nΕνιαίο Διδακτικό Σενάριο: Οι Δύο Οικουμενικές Σύνοδοι\nΟδηγός Αφήγησης & Παιδαγωγικού Σχεδιασμού για τον Εκπαιδευτικό\n\nΑπό την Ενότητα του Θεού στη Θεότητα του Λόγου και του Αγίου Πνεύματος\n\n---\n\n## 1. Παιδαγωγική Πλαισίωση & Δομή της Αφήγησης\n\nΤο παρόν σενάριο αποτελεί ένα **ενοποιημένο υλικό διδασκαλίας και αναστοχασμού**, σχεδιασμένο για να επαναχρησιμοποιείται σε κάθε σχολική χρονιά κατά τη διδασκαλία των δύο πρώτων Οικουμενικών Συνόδων (Α΄ Νικαίας 325 μ.Χ. και Β΄ Κωνσταντινουπόλεως 381 μ.Χ.).\n\n### Η Διδακτική Φιλοσοφία\nΗ διδασκαλία των δογμάτων συχνά αντιμετωπίζει τον κίνδυνο να διολισθήσει σε μια αφηρημένη αποστήθιση ιστορικών ημερομηνιών και θεολογικών όρων («ὁμοούσιον», «ὑπόστασις», «ἐκπόρευσις»). Το σενάριο αυτό μετασχηματίζει την ιστορική διαδρομή του 4ου αιώνα σε μια **βιωματική αφήγηση αναζήτησης**:\n* **Ο Εκπαιδευτικός ως Αφηγητής & Συντονιστής**: Καθοδηγεί την τάξη μέσα από το ιστορικό και θεολογικό πλαίσιο, προσφέροντας τις απαραίτητες υποστηρικτικές πληροφορίες σε κάθε στάδιο.\n* **Η Τάξη ως Συμβούλιο (Control Room)**: Οι μαθητές δεν είναι παθητικοί ακροατές. Καλούνται σε 8 κομβικά σημεία να τοποθετηθούν, να αξιολογήσουν τις θεολογικές προκλήσεις και να αποφασίσουν συλλογικά για την κατεύθυνση της αλήθειας.\n* **Ο Agent στο VR / Visualizer**: Ενσαρκώνει τις αποφάσεις της τάξης στο «Παρατηρητήριο του Χρόνου», ξεκλειδώνοντας σταδιακά το Σύμβολο της Πίστεως.\n\n---\n\n## 2. Πράξη Α΄: Η Θεότητα του Λόγου & η Α΄ Οικουμενική Σύνοδος (Νίκαια 325 μ.Χ.)\n\n### Σταθμός 1: Ο Κόσμος του 4ου Αιώνα & η Πρόκληση του Αρειανισμού\n\n#### Αφηγηματικό Πλαίσιο & Υποστηρικτικές Πληροφορίες\nΒρισκόμαστε στις αρχές του 4ου αιώνα. Μετά τους μεγάλους διωγμούς, η Εκκλησία αποκτά ελευθερία με το Διάταγμα των Μεδιολάνων (313 μ.Χ.). Ωστόσο, μια νέα εσωτερική δοκιμασία εμφανίζεται στην Αλεξάνδρεια. Ο πρεσβύτερος Άρειος, στην προσπάθειά του να υπερασπιστεί την απόλυτη μοναρχία και μοναδικότητα του Θεού Πατέρα, διατυπώνει μια θεωρία που συγκλονίζει τον χριστιανικό κόσμο: υποστηρίζει ότι ο Υιός και Λόγος δεν είναι συναιώνιος με τον Πατέρα, αλλά το πρώτο και τελειότερο δημιούργημα του Θεού («ἦν ποτε ὅτε οὐκ ἦν» — υπήρχε εποχή που δεν υπήρχε).\n\nΓια τον Άρειο, ο Χριστός είναι ένας ενδιάμεσος κτιστός μεσίτης. Αν όμως ο Χριστός είναι κτίσμα, τότε η απόσταση Θεού και ανθρώπου παραμένει αγεφύρωτη. Η πρόκληση δεν είναι απλώς γλωσσική· αγγίζει τον ίδιο τον πυρήνα της χριστιανικής ελπίδας.\n\n#### Ερώτημα Ψηφοφορίας Control Room 1\n> **«Ποιος ήταν ο κεντρικός πυρήνας της διδασκαλίας του Αρείου που αμφισβήτησε τη θεότητα του Λόγου;»**\n> * **Option A**: Ότι ο Υιός και Λόγος είναι κτίσμα («ἦν ποτε ὅτε οὐκ ἦν») και δεν είναι συναιώνιος με τον Πατέρα. *(Ορθή Επιλογή)*\n> * **Option B**: Ότι ο Θεός Πατέρας δεν είναι ο δημιουργός του ορατού κόσμου.\n> * **Option C**: Ότι η Αγία Γραφή δεν περιέχει την αλήθεια για τη δημιουργία.\n> * **Option D**: Ότι ο Χριστός δεν υπήρξε ιστορικό πρόσωπο.\n\n*Διδακτικό Σχόλιο*: Ο εκπαιδευτικός τονίζει ότι ο Αρειανισμός χρησιμοποιούσε ορθολογικά επιχειρήματα της ελληνιστικής φιλοσοφίας, γι' αυτό και είχε μεγάλη απήχηση στους μορφωμένους κύκλους της εποχής.\n\n---\n\n### Σταθμός 2: Νίκαια 325 μ.Χ. (Α΄ Οικουμενική Σύνοδος & το «Ομοούσιον»)\n\n#### Αφηγηματικό Πλαίσιο & Υποστηρικτικές Πληροφορίες\nΟ αυτοκράτορας Κωνσταντίνος, βλέποντας τη θεολογική διαμάχη να απειλεί την ενότητα της αυτοκρατορίας, συγκαλεί το 325 μ.Χ. στη Νίκαια της Βιθυνίας την Α΄ Οικουμενική Σύνοδο. 318 Επίσκοποι —πολλοί από τους οποίους έφεραν στα σώματά τους τα σημάδια των πρόσφατων διωγμών— συγκεντρώνονται για να διακηρύξουν την αυθεντική πίστη της Εκκλησίας.\n\nΗ Σύνοδος εισάγει μια λέξη-κλειδί στην εκκλησιαστική γραμματεία: τον όρο **«ὁμοούσιος»**. Ο Υιός δεν είναι «ὁμοιούσιος» (παρόμοιας ουσίας) ούτε «ἑτεροούσιος», αλλά «ὁμοούσιος τῷ Πατρί» — έχει δηλαδή την ίδια ακριβώς αδιαίρετη θεία ουσία με τον Πατέρα.\n\n#### Ερώτημα Ψηφοφορίας Control Room 2\n> **«Τι διακηρύσσει ο όρος \"ὁμοούσιος τῷ Πατρί\" για τη θεότητα του Υιού;»**\n> * **Option A**: Ότι ο Υιός έχει όμοια αλλά όχι την ίδια ουσία με τον Πατέρα.\n> * **Option B**: Ότι ο Υιός είναι πλήρης και αληθινός Θεός, έχοντας την ίδια ακριβώς θεία ουσία με τον Πατέρα. *(Ορθή Επιλογή)*\n> * **Option C**: Ότι ο Υιός είναι απλώς ένας ανώτερος προφήτης ή άγγελος.\n> * **Option D**: Ότι η θεότητα του Υιού εξαρτάται από τις αρετές του ως ανθρώπου.\n\n*Διδακτικό Σχόλιο*: Επισημαίνεται στους μαθητές η διαφορά μιας μόλις συλλαβής (ὁμοούσιος vs. ὁμοιούσιος), η οποία συμπυκνώνει όλη τη διαφορά μεταξύ κτιστού και ακτίστου.\n\n---\n\n### Σταθμός 3: Ο Μέγας Αθανάσιος & η Σωτηριολογική Θεμελίωση\n\n#### Αφηγηματικό Πλαίσιο & Υποστηρικτικές Πληροφορίες\nΣτη Σύνοδο της Νίκαιας, ένας νεαρός διάκονος από την Αλεξάνδρεια, ο Αθανάσιος, αναδεικνύεται στον σθεναρότερο υπερασπιστή της ορθόδοξης αλήθειας. Στο θεμελιώδες έργο του «Περὶ Ἐνανθρωπήσεως τοῦ Λόγου», ο Αθανάσιος δεν αντιμετωπίζει το δόγμα ως φιλοσοφικό γρίφο, αλλά ως ζήτημα ζωής και θανάτου για τον άνθρωπο.\n\nΗ θεολογική του έξαρση συνοψίζεται στην αρχή: **«Αὐτὸς γὰρ ἐνηνθρώπησεν, ἵνα ἡμεῖς θεοποιηθῶμεν»** (Ο ίδιος έγινε άνθρωπος, για να γίνουμε εμείς θεοί κατά χάριν). Αν ο Χριστός ήταν κτίσμα, τότε ένα κτίσμα δεν θα μπορούσε να σώσει ένα άλλο κτίσμα ούτε να νικήσει τη φθορά και τον θάνατο. Μόνο ο Αληθινός Θεός, λαμβάνοντας την ανθρώπινη φύση, μπορεί να τη θεραπεύσει εξ ολοκλήρου («τὸ γὰρ ἀπρόσληπτον ἀθεράπευτον»).\n\n#### Ερώτημα Ψηφοφορίας Control Room 3\n> **«Γιατί, κατά τον Μέγα Αθανάσιο, ήταν απαραίτητο ο Λόγος να είναι αληθινός Θεός;»**\n> * **Option A**: Διότι αν ο Χριστός ήταν κτίσμα, δεν θα μπορούσε να θεώσει τον άνθρωπο και να νικήσει τον φθοροποιό θάνατο. *(Ορθή Επιλογή)*\n> * **Option B**: Διότι έπρεπε να ικανοποιηθεί η αυτοκρατορική νομοθεσία της Ρώμης.\n> * **Option C**: Διότι ο Αθανάσιος ήθελε να επιβάλει την προσωπική του φιλοσοφική θεωρία.\n> * **Option D**: Διότι η σωτηρία αποτελεί αποκλειστικά ανθρώπινο επίτευγμα χωρίς τη θεία χάρη.\n\n*Διδακτικό Σχόλιο*: Ο εκπαιδευτικός συνδέει το δόγμα με τη σωτηριολογία: η θεότητα του Χριστού είναι η μόνη εγγύηση για τη νίκη πάνω στον θάνατο.\n\n---\n\n### Σταθμός 4: Η Νέα Πρωτεύουσα (330 μ.Χ.) & οι Μετα-Νικαιακές Αναταράξεις\n\n#### Αφηγηματικό Πλαίσιο & Υποστηρικτικές Πληροφορίες\nΤο 330 μ.Χ. εγκαινιάζεται η Κωνσταντινούπολη ως η νέα πρωτεύουσα της αυτοκρατορίας. Παρά την απόφαση της Νίκαιας, ο Αρειανισμός δεν εξαφανίζεται. Για τις επόμενες δεκαετίες, αυτοκράτορες με αρειανίζουσες τάσεις εξορίζουν ορθόδοξους επισκόπους —με πρώτο τον Μέγα Αθανάσιο, που εξορίστηκε 5 φορές.\n\nΗ περίοδος αυτή αποδεικνύει ότι η δογματική αλήθεια δεν επιβάλλεται απλώς με αυτοκρατορικά διατάγματα. Απαιτείται η συνείδηση του εκκλησιαστικού σώματος. Η μάχη για το δόγμα ήταν μάχη για την υπαρξιακή ελευθερία της Εκκλησίας απέναντι στην πολιτική σκοπιμότητα.\n\n#### Ερώτημα Ψηφοφορίας Control Room 4\n> **«Τι αποκαλύπτουν οι μετα-νικαιακές έριδες για τη σημασία της δογματικής ενότητας;»**\n> * **Option A**: Ότι η δογματική αλήθεια δεν ήταν αφηρημένη θεωρία, αλλά η βάση για την ταυτότητα και την ενότητα της Εκκλησίας και της κοινωνίας. *(Ορθή Επιλογή)*\n> * **Option B**: Ότι οι αυτοκράτορες μπορούσαν να καθορίζουν την πίστη με διατάγματα.\n> * **Option C**: Ότι οι θεολογικές συζητήσεις ενδιέφεραν μόνο τους επισκόπους.\n> * **Option D**: Ότι η ειρήνη επιτυγχάνεται με τη σιωπή απέναντι στην αλήθεια.\n\n---\n\n## 3. Πράξη Β΄: Η Θεότητα του Πνεύματος & η Β΄ Οικουμενική Σύνοδος (381 μ.Χ.)\n\n### Σταθμός 5: Οι Καππαδόκες Πατέρες & η Τριαδική Διασάφηση\n\n#### Αφηγηματικό Πλαίσιο & Υποστηρικτικές Πληροφορίες\nΣτο δεύτερο μισό του 4ου αιώνα, η θεολογική σκέψη φτάνει στο απόγειό της μέσα από το έργο των μεγάλων Καππαδοκών Πατέρων: του **Βασιλείου του Μεγάλου**, του **Γρηγορίου του Θεολόγου** και του **Γρηγορίου Νύσσης**. \n\nΟι Καππαδόκες έλυσαν τις γλωσσικές και φιλοσοφικές συγχύσεις της εποχής, εισάγοντας τη θεμελιώδη τριαδολογική διατύπωση: **«Μία Ουσία, Τρεις Υποστάσεις (ή Πρόσωπα)»**. \n* Η **Ουσία** (κοινή φύση) δηλώνει την απόλυτη ενότητα, τη θεότητα και την ισοτιμία των Τριών Προσώπων.\n* Η **Υπόστασις / Πρόσωπο** δηλώνει την ετερότητα και τα ιδιαίτερα υποστατικά ιδιώματα: ο Πατήρ είναι *ἀγέννητος* (πηγή της θεότητας), ο Υιός είναι *γεννητός* εκ του Πατρός, και το Άγιο Πνεύμα είναι *ἐκπορευτόν* εκ του Πατρός.\n\nΈτσι, ο χριστιανικός Θεός δεν είναι ούτε ένας απομονωμένος μονολιθικός Θεός (Μονοθεϊσμός της απομόνωσης) ούτε τρεις Θεοί (Τριθαισμός), αλλά μια **κοινωνία αγάπης προσώπων**.\n\n#### Ερώτημα Ψηφοφορίας Control Room 5\n> **«Πώς διασαφήνισαν οι Καππαδόκες Πατέρες τη σχέση ενότητας και ετερότητας στον Θεό;»**\n> * **Option A**: Ότι ο Θεός είναι μία ουσία (ενότητα φύσεως) σε τρεις υποστάσεις/πρόσωπα (Πατήρ, Υιός, Άγιο Πνεύμα). *(Ορθή Επιλογή)*\n> * **Option B**: Ότι πρόκειται για τρεις διαφορετικούς Θεούς (Τριθαισμός).\n> * **Option C**: Ότι τα τρία Πρόσωπα είναι απλά προσωπεία ή ρόλοι του ενός Θεού (Σαβελλιανισμός).\n> * **Option D**: Ότι η ουσία του Θεού είναι καταληπτή από την ανθρώπινη λογική.\n\n---\n\n### Σταθμός 6: Κωνσταντινούπολη 381 μ.Χ. (Β΄ Οικουμενική Σύνοδος & το Άγιο Πνεύμα)\n\n#### Αφηγηματικό Πλαίσιο & Υποστηρικτικές Πληροφορίες\nΚαθώς η θεότητα του Λόγου είχε κατοχυρωθεί, εμφανίστηκε μια νέα αιρετική πρόκληση: οι **Πνευματομάχοι** (ή Μακεδονιανοί). Αυτοί δεχόντουσαν τη θεότητα του Υιού, αλλά θεωρούσαν το Άγιο Πνεύμα ως κτιστή δύναμη, υπηρέτη ή όργανο του Θεού.\n\nΤο 381 μ.Χ., ο αυτοκράτορας Θεοδόσιος Α΄ συγκαλεί τη Β΄ Οικουμενική Σύνοδο στην Κωνσταντινούπολη. Η Σύνοδος, βασιζόμενη στη θεολογία του Μ. Βασιλείου («Περὶ τοῦ Ἁγίου Πνεύματος») και του Γρηγορίου Θεολόγου, συμπληρώνει το Σύμβολο της Πίστεως με το 8ο άρθρο:\n> *«Καὶ εἰς τὸ Πνεῦμα τὸ Ἅγιον, τὸ Κύριον, τὸ Ζωοποιόν, τὸ ἐκ τοῦ Πατρὸς ἐκπορευόμενον, τὸ σὺν Πατρὶ καὶ Υἱῷ συμπροσκυνούμενον καὶ συνδοξαζόμενον...»*\n\nΤο Άγιο Πνεύμα διακηρύσσεται ισότιμο, ομοούσιο και συμπροσκυνούμενο με τον Πατέρα και τον Υιό.\n\n#### Ερώτημα Ψηφοφορίας Control Room 6\n> **«Τι διακηρύσσει η Β΄ Οικουμενική Σύνοδος απέναντι στους Πνευματομάχους;»**\n> * **Option A**: Ότι το Άγιο Πνεύμα είναι «τὸ Κύριον, τὸ Ζωοποιόν, τὸ ἐκ τοῦ Πατρὸς ἐκπορευόμενον» και συμπροσκυνείται με τον Πατέρα και τον Υιό. *(Ορθή Επιλογή)*\n> * **Option B**: Ότι το Άγιο Πνεύμα είναι κτιστή δύναμη ή όργανο του Θεού.\n> * **Option C**: Ότι το Άγιο Πνεύμα αποστέλλεται μόνο στους προφήτες.\n> * **Option D**: Ότι το Άγιο Πνεύμα δεν έχει προσωπική υποστατική ύπαρξη.\n\n---\n\n### Σταθμός 7: Ιωάννης ο Χρυσόστομος & η Βιωματική Πράξη της Πίστεως\n\n#### Αφηγηματικό Πλαίσιο & Υποστηρικτικές Πληροφορίες\nΗ δογματική διδασκαλία για την Αγία Τριάδα δεν έμεινε κλεισμένη σε θεολογικά συγγράμματα. Στα τέλη του 4ου αιώνα, ο Άγιος Ιωάννης ο Χρυσόστομος, ως Πατριάρχης Κωνσταντινουπόλεως, μεταφέρει το δόγμα στην καθημερινή πράξη και την κοινωνική δικαιοσύνη.\n\nΓια τον Χρυσόστομο, η Αγία Τριάδα είναι το πρότυπο της απόλυτης κοινωνίας και αλληλεγγύης. Δεν μπορείς να προσκυνάς τον Τριαδικό Θεό στη Θεία Λειτουργία και ταυτόχρονα να περιφρονείς τον «ελάχιστο αδελφό» στον δρόμο. Η ορθοδοξία του δόγματος πρέπει να αποδεικνύεται ως ορθοπραξία της αγάπης.\n\n#### Ερώτημα Ψηφοφορίας Control Room 7\n> **«Πώς συνδέει ο Χρυσόστομος την ορθόδοξη Τριαδολογία με την καθημερινή ζωή;»**\n> * **Option A**: Ότι η ενότητα και η αγάπη των Τριών Προσώπων της Αγίας Τριάδος πρέπει να αντικατοπτρίζεται στην κοινωνική αλληλεγγύη και τη φροντίδα του πλησίον. *(Ορθή Επιλογή)*\n> * **Option B**: Ότι η θεολογία αφορά μόνο τη μοναχική ζωή και την απομόνωση.\n> * **Option C**: Ότι η συμμετοχή στη λατρεία αρκεί χωρίς ηθική μεταμόρφωση.\n> * **Option D**: Ότι ο πλούτος είναι απόδειξη θείας ευλογίας.\n\n---\n\n### Σταθμός 8: Κοινή Παρακαταθήκη & το Οικουμενικό Σύμβολο Πίστεως\n\n#### Αφηγηματικό Πλαίσιο & Υποστηρικτικές Πληροφορίες\nΦτάνοντας στον 8ο και τελευταίο σταθμό, το Σύμβολο της Πίστεως (Νικαίας-Κωνσταντινουπόλεως) εμφανίζεται ολοκληρωμένο. Αποτελεί την κοινή παρακαταθήκη ολόκληρου του χριστιανικού κόσμου. \n\nΟι δύο πρώτες Οικουμενικές Σύνοδοι διαμόρφωσαν το πλαίσιο μέσα στο οποίο ο άνθρωπος αντιλαμβάνεται τη σχέση του με τον Θεό: ο Θεός δεν είναι μια απρόσιτη, μακρινή δύναμη, αλλά Πατέρας, Υιός και Άγιο Πνεύμα, που εισέρχεται στην ιστορία για να χαρίσει στον άνθρωπο την αιώνια ζωή.\n\n#### Ερώτημα Ψηφοφορίας Control Room 8\n> **«Ποια είναι η βαθύτερη σημασία των δύο πρώτων Οικουμενικών Συνόδων για τον σύγχρονο άνθρωπο;»**\n> * **Option A**: Διασφάλισαν την πίστη ότι ο Θεός εισήλθε πραγματικά στην ιστορία για να συναντήσει και να θεραπεύσει τον άνθρωπο. *(Ορθή Επιλογή)*\n> * **Option B**: Επέβαλαν μια στατική φιλοσοφική ορολογία χωρίς υπαρξιακό αντίκρισμα.\n> * **Option C**: Έλυσαν οριστικά όλες τις πολιτικές διαμάχες της εποχής εκείνης.\n> * **Option D**: Απαγόρευσαν τη φιλοσοφική αναζήτηση και την κριτική σκέψη.\n\n---\n\n## 4. Τελικός Αναστοχασμός & Αξιολόγηση\n\n### Θέμα Γραπτής Εργασίας / Συζήτησης (Personal Page)\n> **«Πώς η διαμάχη για το \"ὁμοούσιον\" του Λόγου (Νίκαια 325) και τη θεότητα του Αγίου Πνεύματος (Κωνσταντινούπολη 381) δεν ήταν μια ατελέσφορη φιλοσοφική διαφωνία, αλλά ένας αγώνας για τη δυνατότητα της πραγματικής σωτηρίας και της αγαπητικής κοινωνίας του ανθρώπου με τον Θεό;»**\n\n#### Άξονες Απάντησης για τον Εκπαιδευτικό:\n1. **Σωτηριολογικό κριτήριο**: Αν ο Χριστός ή το Πνεύμα είναι κτίσματα, η σωτηρία αποτυγχάνει διότι το κτίσμα δεν θεώνει.\n2. **Υπαρξιακή ελευθερία**: Ο Θεός ως Αγία Τριάδα σημαίνει ότι η αγάπη και η κοινωνία είναι η ουσία της ύπαρξης, όχι η εξουσία ή η απομόνωση.\n3. **Κοινωνικό αντίκτυπο**: Η τριαδική ενότητα γίνεται πρότυπο για μια κοινωνία ισότητας, αλληλεγγύης και σεβασμού του προσώπου.\n\n---\n\n## 5. Οδηγός Επαναχρησιμοποίησης & Διδακτικές Παραλλαγές\n\n### Πώς να χρησιμοποιήσετε αυτό το σενάριο σε μελλοντικά σχολικά έτη:\n\n| Φάση Διδασκαλίας | Τρόπος Αξιοποίησης Σεναρίου |\n| :--- | :--- |\n| **1. Πρώτη Παρουσίαση / Εισαγωγή** | Ο εκπαιδευτικός διαβάζει/αφηγείται τους 8 σταθμούς με τη σειρά, προβάλλοντας τα ερωτήματα ψηφοφορίας ως τροφή για σκέψη στην τάξη. |\n| **2. Βιωματικό Εργαστήριο (Control Room & VR)** | Η τάξη χωρίζεται σε ομάδες. Ένας μαθητής (Field Agent) χειρίζεται την εφαρμογή ή το VR, ενώ η τάξη ψηφίζει με τα δάκτυλα (1–4) σε κάθε Decision Gate. |\n| **3. Επανάληψη & Αξιολόγηση** | Τα ερωτήματα των 8 σταθμών χρησιμοποιούνται ως φύλλο αξιολόγησης ή ψηφιακό κουίζ, ενώ ο τελικός αναστοχασμός αποτελεί θέμα σύντομης γραπτής δοκιμασίας. |\n"
+              }
+            ]
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "5a5d9d5f-75e8-43d6-a07f-4ae55f730793",
+                "label": "Πίστη, Τριάδα και καθημερινή ζωή.png",
+                "type": "image",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "bf93b102962efea591a8e5b293c4fea6cf609f8e6cf25168ef82f528a3908036"
+              },
+              {
+                "id": "fec53231-2e58-411e-9159-a855965db3f5",
+                "label": "Πίστη και δογματική συνείδηση · PowerPoint · 7 διαφάνειες",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/interactive-books/Digital_Lessons/assets/christianity-study/trinity-dogma/trinity-dogma-slides.pptx"
+              },
+              {
+                "id": "8135d289-0a55-426e-a8de-93ff0d25cb31",
+                "label": "trinity-dogma-κοινωνία αγάπης.jpeg",
+                "type": "image",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "717422eee66cfa8971eee89d4a27aa03fb9a161f63a77a00601bf1a0164be165"
+              },
+              {
+                "id": "28234490-b2b6-4c42-b72c-e4e42de68523",
+                "label": "Δύο τέλειες φύσεις-χαρη και αρετή.jpeg",
+                "type": "image",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "22af641f7e41929491ddf6b7982b3343d3bbe7d825bbf537ebb50293fdfcb20b"
+              },
+              {
+                "id": "75ce88c2-0f86-4453-9000-6ce4eb44da41",
+                "label": "Τρία πρόσωπα- κοινωνία αγάπης.002.jpeg",
+                "type": "image",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "717422eee66cfa8971eee89d4a27aa03fb9a161f63a77a00601bf1a0164be165"
+              }
+            ]
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "456a8d31-ef6b-4bd1-9a7d-3c218ef7be19",
+                "label": "Interactive_Control_Room__Δύο_Οικουμενικές_Σύνοδοι.html",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "c12d88bf7efa8d8b92d25ba037a4af7977e22ec33559b413a0783a4bb2d2d828"
+              }
+            ]
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "6d986872-d240-4e07-81f9-7815d5fc6037",
+                "label": "Ερωτήματα_προς_Συζήτηση__Πίστη,_Φιλοσοφία_και_Επιστήμη.html",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "4eaf4d7390b7b32f072ac038fa6b25a58d96da59734fb264acbb747ab87afb41"
+              }
+            ]
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "44a6e913-5a61-4a3a-b912-0afcb5c53bc3",
+      "document_id": "7949f555-01ec-56b8-94ed-5e7d966ccae0",
+      "kind": "workspace",
+      "document": {
+        "schema_version": 1,
+        "title": "Βυζάντιο και πατερική παράδοση",
+        "grade": "Β΄ Γυμνασίου",
+        "visual_theme": "byzantium",
+        "verbs": [],
+        "lessons": [
+          {
+            "id": "0b55c609-7be4-5f70-a443-d7603b80713e",
+            "theme_id": "bb7b2ed5-d005-58dd-87b1-300baf495f26",
+            "title": "Μέγας Αθανάσιος",
+            "canvas_id": "266df61a-f1b4-5599-b367-7e3adedf1455"
+          },
+          {
+            "id": "cc4c61a7-5260-5aa0-a8fc-c0145c94d87c",
+            "theme_id": "bb7b2ed5-d005-58dd-87b1-300baf495f26",
+            "title": "Μέγας Βασίλειος",
+            "canvas_id": "e7844952-aa3f-5cd4-ba8e-5725cc5fcaed"
+          },
+          {
+            "id": "cbfa7bbd-b93a-5c11-be8d-13780ad6236e",
+            "theme_id": "bb7b2ed5-d005-58dd-87b1-300baf495f26",
+            "title": "Γρηγόριος ο Θεολόγος",
+            "canvas_id": "b88e96dc-9ba4-563b-bdcb-8d290a5d14da"
+          },
+          {
+            "id": "06100640-b4aa-5c7f-b17c-a1226e948da0",
+            "theme_id": "bb7b2ed5-d005-58dd-87b1-300baf495f26",
+            "title": "Ιωάννης ο Χρυσόστομος",
+            "canvas_id": "1ec4d521-dde7-5a7c-b839-3c61974487b4"
+          },
+          {
+            "id": "f057b587-4695-58fe-87d1-2601617d19cc",
+            "theme_id": "5e04672b-fd62-5689-86b0-4904d2970551",
+            "title": "Κύριλλος Αλεξανδρείας",
+            "canvas_id": "617b8c18-2521-5c55-b7aa-53cb4aa5b5b0"
+          },
+          {
+            "id": "4da542a5-fceb-5a97-b96d-8de0be2a9370",
+            "theme_id": "5e04672b-fd62-5689-86b0-4904d2970551",
+            "title": "Μάξιμος Ομολογητής",
+            "canvas_id": "824dbb08-bed4-5791-a5a0-496991b92755"
+          },
+          {
+            "id": "c3b341ec-45b4-540e-bb7b-b89d09952688",
+            "theme_id": "faec9b67-0a9e-5926-a2b6-aeb4e5ca5805",
+            "title": "Ιωάννης Δαμασκηνός",
+            "canvas_id": "5c0145f5-e674-50bc-8994-a9e236547730",
+            "period": "8ος αι."
+          },
+          {
+            "id": "8c6b76aa-4190-5c4d-8aee-969fb1d5afec",
+            "theme_id": "faec9b67-0a9e-5926-a2b6-aeb4e5ca5805",
+            "title": "Συμεών ο Νέος Θεολόγος",
+            "canvas_id": "b0e77655-7b62-52f5-9cfc-9ac74db31924",
+            "period": "10ος–11ος αι."
+          },
+          {
+            "id": "99890d17-3206-5a8a-aa8a-8f6852c0e70d",
+            "theme_id": "faec9b67-0a9e-5926-a2b6-aeb4e5ca5805",
+            "title": "Γρηγόριος Παλαμάς",
+            "canvas_id": "3f8e596f-de11-5f4f-bf61-cea7f0808ffa",
+            "period": "14ος αι."
+          },
+          {
+            "id": "e87becfa-150e-5235-b4b8-04013c71f850",
+            "theme_id": "924d9fb9-2a14-5cad-8d93-746f2c261e44",
+            "title": "Άγιος Σωφρόνιος Σαχάρωφ",
+            "canvas_id": "841b7324-e30e-53e4-ace4-0fe1aefdc9cf"
+          },
+          {
+            "id": "26587d72-029d-4856-8c24-2b805de9a4d1",
+            "theme_id": "bb7b2ed5-d005-58dd-87b1-300baf495f26",
+            "title": "Οικουμενικές σύνοδοι Α΄και Β΄",
+            "canvas_id": "20b4ae7a-563e-4c03-ad67-06f45f7af950"
+          }
+        ],
+        "themes": [
+          {
+            "id": "bb7b2ed5-d005-58dd-87b1-300baf495f26",
+            "title": "Τριαδολογία",
+            "icon": "✦",
+            "box": {
+              "x": 0.045,
+              "y": 0.048,
+              "w": 0.41,
+              "h": 0.408
+            },
+            "artwork": "trinitarian",
+            "period": "4ος–αρχές 5ου αι."
+          },
+          {
+            "id": "5e04672b-fd62-5689-86b0-4904d2970551",
+            "title": "Χριστολογία",
+            "icon": "✦",
+            "box": {
+              "x": 0.545,
+              "y": 0.048,
+              "w": 0.41,
+              "h": 0.408
+            },
+            "artwork": "christology",
+            "period": "5ος–7ος αι."
+          },
+          {
+            "id": "faec9b67-0a9e-5926-a2b6-aeb4e5ca5805",
+            "title": "Από την Εικονομαχία στο Ύστερο Βυζάντιο",
+            "icon": "✦",
+            "box": {
+              "x": 0.545,
+              "y": 0.55,
+              "w": 0.41,
+              "h": 0.408
+            },
+            "artwork": "byzantine-tradition",
+            "period": "8ος–14ος αι."
+          },
+          {
+            "id": "924d9fb9-2a14-5cad-8d93-746f2c261e44",
+            "title": "Σύγχρονοι Πατέρες",
+            "icon": "✦",
+            "box": {
+              "x": 0.045,
+              "y": 0.55,
+              "w": 0.41,
+              "h": 0.408
+            },
+            "artwork": "modern-fathers",
+            "period": "Από τον 20ό αι."
+          }
+        ],
+        "connections": []
+      }
     }
   ],
   "assets": {
@@ -4668,22 +4833,6 @@
     "569dd4d22ad3394fa3e9bac505fef124da10f8498b0db057dd63112ba06411d2": {
       "path": "media/569dd4d22ad3394fa3e9bac505fef124da10f8498b0db057dd63112ba06411d2.html",
       "mime": "text/html"
-    },
-    "f2d56ca17f2de542da8563becec6c514bc0883a051e55826e40e0d110c7e7d13": {
-      "path": "media/f2d56ca17f2de542da8563becec6c514bc0883a051e55826e40e0d110c7e7d13.jpg",
-      "mime": "image/jpeg"
-    },
-    "3368bb9c3426d3dfdd1388c60010c274e6729190457dbbb9e4f7525384d1078e": {
-      "path": "media/3368bb9c3426d3dfdd1388c60010c274e6729190457dbbb9e4f7525384d1078e.png",
-      "mime": "image/png"
-    },
-    "479bd9323dd0f3febb45cb80545caaf19b481446a8122d858f01ce7d23e38a47": {
-      "path": "media/479bd9323dd0f3febb45cb80545caaf19b481446a8122d858f01ce7d23e38a47.jpg",
-      "mime": "image/jpeg"
-    },
-    "4d4c316dc74a0409c3fa02fd0b5c8adb46b0368cc74fe748bed9adebcb2c216b": {
-      "path": "media/4d4c316dc74a0409c3fa02fd0b5c8adb46b0368cc74fe748bed9adebcb2c216b.png",
-      "mime": "image/png"
     },
     "aab22a46efd9fc0f7205b5864c5c4ad00ebdcd23f056d163bf6f3d5297d3fee2": {
       "path": "media/aab22a46efd9fc0f7205b5864c5c4ad00ebdcd23f056d163bf6f3d5297d3fee2.jpg",
@@ -4796,6 +4945,42 @@
     "b32f93e1ed350bf3635f46eea0a78a4d73b9f472c3835543133d5d9f90d3849e": {
       "path": "media/b32f93e1ed350bf3635f46eea0a78a4d73b9f472c3835543133d5d9f90d3849e.png",
       "mime": "image/png"
+    },
+    "f2d56ca17f2de542da8563becec6c514bc0883a051e55826e40e0d110c7e7d13": {
+      "path": "media/f2d56ca17f2de542da8563becec6c514bc0883a051e55826e40e0d110c7e7d13.jpg",
+      "mime": "image/jpeg"
+    },
+    "3368bb9c3426d3dfdd1388c60010c274e6729190457dbbb9e4f7525384d1078e": {
+      "path": "media/3368bb9c3426d3dfdd1388c60010c274e6729190457dbbb9e4f7525384d1078e.png",
+      "mime": "image/png"
+    },
+    "479bd9323dd0f3febb45cb80545caaf19b481446a8122d858f01ce7d23e38a47": {
+      "path": "media/479bd9323dd0f3febb45cb80545caaf19b481446a8122d858f01ce7d23e38a47.jpg",
+      "mime": "image/jpeg"
+    },
+    "4d4c316dc74a0409c3fa02fd0b5c8adb46b0368cc74fe748bed9adebcb2c216b": {
+      "path": "media/4d4c316dc74a0409c3fa02fd0b5c8adb46b0368cc74fe748bed9adebcb2c216b.png",
+      "mime": "image/png"
+    },
+    "bf93b102962efea591a8e5b293c4fea6cf609f8e6cf25168ef82f528a3908036": {
+      "path": "media/bf93b102962efea591a8e5b293c4fea6cf609f8e6cf25168ef82f528a3908036.png",
+      "mime": "image/png"
+    },
+    "717422eee66cfa8971eee89d4a27aa03fb9a161f63a77a00601bf1a0164be165": {
+      "path": "media/717422eee66cfa8971eee89d4a27aa03fb9a161f63a77a00601bf1a0164be165.jpg",
+      "mime": "image/jpeg"
+    },
+    "22af641f7e41929491ddf6b7982b3343d3bbe7d825bbf537ebb50293fdfcb20b": {
+      "path": "media/22af641f7e41929491ddf6b7982b3343d3bbe7d825bbf537ebb50293fdfcb20b.jpg",
+      "mime": "image/jpeg"
+    },
+    "c12d88bf7efa8d8b92d25ba037a4af7977e22ec33559b413a0783a4bb2d2d828": {
+      "path": "media/c12d88bf7efa8d8b92d25ba037a4af7977e22ec33559b413a0783a4bb2d2d828.html",
+      "mime": "text/html"
+    },
+    "4eaf4d7390b7b32f072ac038fa6b25a58d96da59734fb264acbb747ab87afb41": {
+      "path": "media/4eaf4d7390b7b32f072ac038fa6b25a58d96da59734fb264acbb747ab87afb41.html",
+      "mime": "text/html"
     }
   },
   "today": null

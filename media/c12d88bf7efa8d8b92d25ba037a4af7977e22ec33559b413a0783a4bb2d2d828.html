@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="nocturne">
+  <title>Παρατηρητήριο του Χρόνου — Control Room: Οι Δύο Οικουμενικές Σύνοδοι (325 &amp; 381 μ.Χ.)</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #e8b35a;
+      --focus: var(--primary);
+
+      /* Fonts (Greek-safe stack with Nocturne voice) */
+      --font-headline: 'EB Garamond', 'Noto Sans', serif;
+      --font-body: 'Noto Sans', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', 'Noto Sans', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.04em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --sky-border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-border: 1px solid color-mix(in srgb, var(--primary) 42%, transparent);
+      --positive-border: 1px solid color-mix(in srgb, var(--positive) 40%, transparent);
+
+      /* Type scale (Dashboard) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-lg) var(--space-lg) var(--space-lg);
+    }
+    .hero-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+    }
+    .title em {
+      color: var(--primary);
+      font-style: italic;
+      font-weight: 400;
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--primary);
+      margin-top: var(--space-sm);
+    }
+    .hero-sub {
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0;
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.65rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    .kpi-note.is-brass { color: var(--primary); }
+    .kpi-note.is-positive { color: var(--positive); }
+
+    /* Panels & Typography */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: var(--brass-border);
+    }
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border: var(--positive-border);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+    }
+    .btn-sky {
+      background-color: var(--sky-tint);
+      color: var(--tertiary);
+      border: var(--sky-border);
+    }
+    .btn-sky:hover:not(:disabled) {
+      background-color: color-mix(in srgb, var(--tertiary) 22%, transparent);
+    }
+    .btn-danger {
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background-color: var(--error-tint);
+    }
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Broadcast Cue Bar & Classroom Meta */
+    .broadcast-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--brass-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--panel-highlight);
+    }
+    .broadcast-cue-text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .broadcast-live {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--primary);
+    }
+    .broadcast-sub {
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      color: var(--on-surface-variant);
+    }
+    .broadcast-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Metadata Collapsible / Row */
+    .meta-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .input-ctrl, .textarea-ctrl {
+      width: 100%;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--body-size);
+      min-height: 44px;
+      transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .textarea-ctrl {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .input-ctrl:hover, .textarea-ctrl:hover {
+      border-color: var(--tertiary);
+    }
+
+    /* 8-Station Chronology Rail */
+    .stations-section {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .stations-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .station-rail {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .station-node {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      min-height: 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .station-node:hover {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+    .station-node.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary), var(--panel-highlight);
+    }
+    .station-node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      width: 100%;
+    }
+    .station-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .station-node.is-active .station-num {
+      color: var(--primary);
+    }
+    .station-year {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .station-short-title {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+    .station-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--outline);
+      display: inline-block;
+    }
+    .status-dot.is-ready { background: var(--positive); }
+    .status-dot.is-partial { background: var(--primary); }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .col-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Station Dossier + UnityVR Crank Panel */
+    .dossier-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .dossier-body {
+      display: grid;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+    }
+    .dossier-prose {
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 68ch;
+      line-height: 1.62;
+    }
+
+    /* UnityVR Crank Mechanism Widget */
+    .vr-crank-box {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .crank-dial-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .crank-svg {
+      width: 92px;
+      height: 92px;
+      display: block;
+    }
+    .crank-rotor {
+      transform-origin: 46px 46px;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .crank-controls {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .crank-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .layer-checklist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .layer-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .layer-toggle:hover {
+      background: var(--surface-container-high);
+    }
+    .layer-toggle.is-checked {
+      background: var(--positive-tint);
+      border: var(--positive-border);
+      color: var(--on-surface);
+    }
+
+    /* Inquiry & Theological/Philosophical Cards */
+    .inquiry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .inquiry-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .inquiry-card.is-theology {
+      border-left: 3px solid var(--primary);
+    }
+    .inquiry-card.is-philosophy {
+      border-left: 3px solid var(--tertiary);
+    }
+    .inquiry-q {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .inquiry-source-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .teacher-guide-drawer {
+      background: var(--primary-container);
+      border: var(--brass-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .teacher-guide-drawer[hidden] {
+      display: none;
+    }
+    .guide-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Finger-Voting Console */
+    .vote-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .phase-switch {
+      display: inline-flex;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 3px;
+      gap: 4px;
+    }
+    .phase-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .phase-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+    .finger-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .vote-prompt-box {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .vote-options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .vote-option-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .vote-option-card.is-leading {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary-container) 55%, var(--surface-container-low));
+    }
+    .vote-opt-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .vote-opt-label-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .finger-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: var(--brass-border);
+      border-radius: var(--rounded);
+      padding: 2px 8px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .vote-opt-text {
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.45;
+    }
+    .vote-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+    .vote-step-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vote-step-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .vote-num-input {
+      width: 60px;
+      min-height: 44px;
+      text-align: center;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      padding: var(--space-xs);
+    }
+    .vote-bar-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .bar-track {
+      height: 8px;
+      background: var(--background);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: var(--hairline);
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill.opt-a { background: var(--data-1); }
+    .bar-fill.opt-b { background: var(--data-2); }
+    .bar-fill.opt-c { background: var(--data-3); }
+    .vote-pct {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+      min-width: 72px;
+      text-align: right;
+    }
+
+    /* Before vs After Comparison Chart */
+    .comparison-box {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .comp-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .comp-bars {
+      display: grid;
+      gap: 4px;
+    }
+    .comp-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .comp-bar-track {
+      flex: 1;
+      height: 6px;
+      background: var(--background);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .comp-bar-pre {
+      height: 100%;
+      background: var(--data-context);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .comp-bar-post {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Timer Panel */
+    .timer-display-well {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-lg) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      margin: var(--space-md) 0;
+    }
+    .timer-clock {
+      font-family: var(--font-label);
+      font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+      line-height: 1;
+    }
+    .timer-clock.is-urgent { color: var(--error); }
+    .timer-clock.is-running { color: var(--primary); }
+    .timer-progress {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .timer-progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      width: 100%;
+      transition: width 250ms linear;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Voice Command Cheat Sheet */
+    .cue-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .cue-btn {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-xs);
+      align-items: center;
+      text-align: left;
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .cue-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .cue-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .cue-phrase {
+      font-family: var(--font-headline);
+      font-size: 1.08rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+    .cue-desc {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      grid-column: 1 / -1;
+    }
+
+    /* Comparison Table (Nicaea vs Constantinople) */
+    .data-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline-strong);
+      font-weight: 500;
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    .data-table tr:hover td {
+      background: var(--surface-container-low);
+    }
+    .data-table tr.is-clickable {
+      cursor: pointer;
+    }
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    /* Bottom Synthesis Deck */
+    .synthesis-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .word-counter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+    .word-counter.is-target { color: var(--positive); }
+
+    .inline-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      min-height: 1.2em;
+    }
+
+    .sources-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1100px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .workspace-grid { grid-template-columns: 1fr; }
+      .synthesis-grid { grid-template-columns: 1fr; }
+      .station-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .hero-header { padding: var(--space-md) var(--space-sm); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .station-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .inquiry-grid { grid-template-columns: 1fr; }
+      .vr-crank-box { grid-template-columns: 1fr; }
+      .layer-checklist { grid-template-columns: 1fr; }
+      .meta-grid { grid-template-columns: 1fr; }
+      .comp-row { grid-template-columns: 60px minmax(0, 1fr) 72px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div>
+        <div class="coord-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3M12 7v5l3 3"/>
+          </svg>
+          <span>ROOM_CHRONOLOGY · ΣΕΝΑΡΙΟ Ε΄ · 325–381 Μ.Χ.</span>
+        </div>
+        <h1 class="title">Παρατηρητήριο του Χρόνου: <em>Οι Δύο Οικουμενικές Σύνοδοι</em></h1>
+        <div class="deck-brass">Διαδραστικό Control Room Τάξης · Νίκαια (325 μ.Χ.) &amp; Κωνσταντινούπολη (381 μ.Χ.)</div>
+        <p class="hero-sub">
+          Καθοδήγηση του χειριστή VR (Field Agent) σε οκτώ ιστορικο-θεολογικούς σταθμούς, συνεργατική ψηφοφορία Finger-Voting (1–3 δάκτυλα) και θεολογικός αναστοχασμός για την ενότητα του Θεού και τη θεότητα του Λόγου και του Αγίου Πνεύματος.
+        </p>
+      </div>
+      <div class="kpi-grid" aria-label="Σύνοψη προόδου μαθήματος">
+        <div class="kpi-tile">
+          <span class="kpi-label">Ενεργός Σταθμός</span>
+          <span class="kpi-value" id="kpi-station">01 / 08</span>
+          <span class="kpi-note is-brass" id="kpi-station-year">4ος αιώνας</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Μανιβέλα UnityVR</span>
+          <span class="kpi-value" id="kpi-cranks">0 / 16</span>
+          <span class="kpi-note" id="kpi-crank-status">0 σταθμοί ενεργοί</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Ψήφοι Τάξης</span>
+          <span class="kpi-value" id="kpi-votes">0</span>
+          <span class="kpi-note" id="kpi-votes-phase">Πριν &amp; Μετά</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Τεκμήρια &amp; Σημειώσεις</span>
+          <span class="kpi-value" id="kpi-notes">0 / 8</span>
+          <span class="kpi-note is-positive" id="kpi-save-status">Έτοιμο</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- Live Broadcast Bar -->
+    <section class="broadcast-bar" aria-label="Ενεργό σύνθημα Control Room">
+      <div class="broadcast-cue-text">
+        <span class="coord-label">ΕΝΕΡΓΟ ΣΥΝΘΗΜΑ ΠΡΟΣ FIELD AGENT &amp; ΤΑΞΗ</span>
+        <strong class="broadcast-live" id="broadcast-cue-title">«Αφετηρία Παρατηρητηρίου — Επιλέξτε Σταθμό 01 και δώστε εντολή για 2 στροφές μανιβέλας»</strong>
+        <span class="broadcast-sub" id="broadcast-cue-detail">Χρησιμοποιήστε τα Φωνητικά Συνθήματα Ελέγχου δεξιά για συγχρονισμό της τάξης με τον χειριστή VR.</span>
+      </div>
+      <div class="broadcast-actions">
+        <button type="button" class="btn btn-sky" onclick="exportClassroomReport()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Εξαγωγή Αναφοράς (.txt)
+        </button>
+        <button type="button" class="btn btn-danger" id="btn-reset-all" onclick="resetAllSession(this)">
+          Επαναφορά Συνεδρίας
+        </button>
+      </div>
+    </section>
+
+    <!-- Classroom Roles & Metadata -->
+    <section class="panel-low meta-panel" aria-label="Στοιχεία τμήματος και ρόλοι">
+      <div class="meta-grid">
+        <div class="field-group">
+          <label class="field-label" for="meta-class">Τμήμα / Ομάδα</label>
+          <input class="input-ctrl" id="meta-class" type="text" placeholder="π.χ. Β΄ Λυκείου · Ομάδα Α" oninput="updateMetaField('className', this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="meta-date">Ημερομηνία</label>
+          <input class="input-ctrl" id="meta-date" type="text" placeholder="π.χ. 30/11/2026" oninput="updateMetaField('date', this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="meta-agent">Χειριστής VR (Field Agent)</label>
+          <input class="input-ctrl" id="meta-agent" type="text" placeholder="Ονοματεπώνυμο μαθητή" oninput="updateMetaField('fieldAgent', this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="meta-observer">Παρατηρητής Σκηνής</label>
+          <input class="input-ctrl" id="meta-observer" type="text" placeholder="Εντοπισμός αλλαγών" oninput="updateMetaField('observer', this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="meta-recorder">Καταγραφέας Control Room</label>
+          <input class="input-ctrl" id="meta-recorder" type="text" placeholder="Πρόσωπο, τόπος, τεκμήριο" oninput="updateMetaField('recorder', this.value)">
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Stations Navigation Rail -->
+    <section class="stations-section" aria-label="Οι οκτώ σταθμοί της διαδρομής">
+      <div class="stations-header">
+        <div>
+          <h2 class="section-title">Πορεία 8 Σταθμών στο Παρατηρητήριο του Χρόνου</h2>
+          <span class="field-label">Δύο πλήρεις στροφές της μανιβέλας ενεργοποιούν κάθε σταθμό στο UnityVR</span>
+        </div>
+        <div class="broadcast-actions">
+          <button type="button" class="btn btn-compact" id="btn-prev-station" onclick="stepStation(-1)">← Προηγούμενος</button>
+          <button type="button" class="btn btn-primary btn-compact" id="btn-next-station" onclick="stepStation(1)">Επόμενος Σταθμός →</button>
+        </div>
+      </div>
+      <div class="station-rail" id="station-rail" role="tablist" aria-label="Επιλογή σταθμού"></div>
+    </section>
+
+    <!-- Main 2-Column Dashboard Workspace -->
+    <section class="workspace-grid" aria-label="Κύριος πίνακας ελέγχου">
+      <!-- LEFT COLUMN -->
+      <div class="col-stack">
+        <!-- Station Dossier & UnityVR Crank Control -->
+        <article class="panel" aria-label="Κάρτα ενεργού σταθμού και χειρισμός UnityVR">
+          <div class="dossier-top">
+            <div>
+              <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm); align-items:center; margin-bottom: var(--space-xs);">
+                <span class="badge" id="station-badge-num">ΣΤΑΘΜΟΣ 01</span>
+                <span class="badge badge-brass" id="station-badge-epoch">313–324 μ.Χ.</span>
+                <span class="badge badge-positive" id="station-badge-vr">Σε αναμονή 2 στροφών</span>
+              </div>
+              <h2 class="section-title" id="station-title">Ο Κόσμος του 4ου Αιώνα</h2>
+            </div>
+            <button type="button" class="btn btn-compact" id="btn-toggle-guide" onclick="toggleTeacherGuide()">
+              Οδηγός Εκπαιδευτικού
+            </button>
+          </div>
+
+          <div class="dossier-body">
+            <p class="dossier-prose" id="station-context"></p>
+
+            <!-- UnityVR Crank & 4 Layers -->
+            <div class="vr-crank-box">
+              <div class="crank-dial-wrap">
+                <svg class="crank-svg" viewBox="0 0 92 92" aria-hidden="true">
+                  <circle cx="46" cy="46" r="40" fill="none" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="4 3"/>
+                  <circle cx="46" cy="46" r="30" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+                  <g class="crank-rotor" id="crank-rotor">
+                    <line x1="46" y1="46" x2="46" y2="12" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="46" cy="12" r="5" fill="var(--primary)"/>
+                    <circle cx="46" cy="46" r="6" fill="var(--tertiary)"/>
+                  </g>
+                </svg>
+                <span class="field-label" id="crank-count-label">0 / 2 στροφές</span>
+              </div>
+
+              <div class="crank-controls">
+                <div>
+                  <div class="field-label" style="color: var(--tertiary); margin-bottom: var(--space-xs);">ΕΝΤΟΛΗ ΠΡΟΣ ΧΕΙΡΙΣΤΗ VR (FIELD AGENT)</div>
+                  <div id="station-vr-instruction" style="color: var(--on-surface); font-size: var(--body-size);"></div>
+                </div>
+
+                <div class="crank-btn-row">
+                  <button type="button" class="btn btn-primary btn-compact" id="btn-crank-turn" onclick="advanceCrankTurn()">
+                    +1 Στροφή Μανιβέλας
+                  </button>
+                  <button type="button" class="btn btn-compact" id="btn-crank-reset" onclick="resetStationCrank()">
+                    Μηδενισμός Στροφών
+                  </button>
+                </div>
+
+                <div class="layer-checklist" id="layer-checklist" aria-label="Στοιχεία παρατήρησης σταθμού"></div>
+              </div>
+            </div>
+
+            <!-- Theological & Philosophical Questions -->
+            <div class="inquiry-grid">
+              <div class="inquiry-card is-theology">
+                <span class="badge badge-brass" style="align-self:flex-start;">Θεολογικό Ερώτημα · Δόγμα &amp; Σωτηρία</span>
+                <p class="inquiry-q" id="station-theology-q"></p>
+                <span class="inquiry-source-tag" id="station-theology-focus"></span>
+              </div>
+              <div class="inquiry-card is-philosophy">
+                <span class="badge" style="align-self:flex-start;">Φιλοσοφικό Ερώτημα · Διάλογος &amp; Βίωμα</span>
+                <p class="inquiry-q" id="station-philosophy-q"></p>
+                <span class="inquiry-source-tag" id="station-philosophy-focus"></span>
+              </div>
+            </div>
+
+            <!-- Collapsible Patristic / Historical Teacher Guide -->
+            <div class="teacher-guide-drawer" id="teacher-guide-drawer" hidden>
+              <div class="guide-title">ΠΑΤΕΡΙΚΗ &amp; ΙΣΤΟΡΙΚΗ ΕΜΒΑΘΥΝΣΗ (ΑΠΟΚΑΛΥΨΗ ΜΕΤΑ ΤΗ ΣΥΖΗΤΗΣΗ)</div>
+              <p style="margin:0; font-size: var(--body-size); color: var(--on-surface);" id="station-guide-text"></p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Finger-Voting Console -->
+        <article class="panel" aria-label="Σύστημα ψηφοφορίας Finger-Voting">
+          <div class="vote-header">
+            <div>
+              <h2 class="section-title">Ψηφοφορία Control Room (Finger-Voting)</h2>
+              <span class="field-label">Μη βαθμολογούμενη καταγραφή επιχειρημάτων — Πριν &amp; Μετά την παρατήρηση VR</span>
+            </div>
+            <div class="phase-switch" role="group" aria-label="Φάση ψηφοφορίας">
+              <button type="button" class="phase-btn is-active" id="phase-btn-pre" onclick="setVotePhase('pre')">Φάση Α΄: Πριν</button>
+              <button type="button" class="phase-btn" id="phase-btn-post" onclick="setVotePhase('post')">Φάση Β΄: Μετά</button>
+            </div>
+          </div>
+
+          <div class="finger-legend">
+            <span>☝️ 1 Δάκτυλο = Επιλογή Α</span>
+            <span>·</span>
+            <span>✌️ 2 Δάκτυλα = Επιλογή Β</span>
+            <span>·</span>
+            <span>🤟 3 Δάκτυλα = Επιλογή Γ</span>
+            <span style="margin-left:auto; color:var(--primary);" id="vote-majority-pill">Πλειοψηφία: —</span>
+          </div>
+
+          <p class="vote-prompt-box" id="vote-question-text"></p>
+
+          <div class="vote-options-list" id="vote-options-list"></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-md); align-items:center; justify-content:space-between;">
+            <span class="field-label" id="vote-phase-total">Σύνολο ψήφων φάσης: 0</span>
+            <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+              <button type="button" class="btn btn-compact" onclick="copyPreToPost()">Αντιγραφή Πριν → Μετά</button>
+              <button type="button" class="btn btn-compact" onclick="clearStationVotes()">Μηδενισμός Φάσης</button>
+            </div>
+          </div>
+
+          <!-- Before vs After Comparison Chart -->
+          <div class="comparison-box" aria-label="Σύγκριση ψήφων Πριν και Μετά">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+              <span class="field-label" style="color:var(--on-surface);">ΣΥΓΚΡΙΣΗ ΜΕΤΑΤΟΠΙΣΗΣ ΑΠΟΨΕΩΝ (ΠΡΙΝ VS ΜΕΤΑ)</span>
+              <span class="field-label">
+                <span style="color:var(--data-context);">■ Πριν</span> &nbsp;
+                <span style="color:var(--data-1);">■ Μετά</span>
+              </span>
+            </div>
+            <div id="vote-comparison-bars" style="display:grid; gap:var(--space-sm);"></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="col-stack">
+        <!-- Observation & Debate Timer -->
+        <section class="panel" aria-label="Χρονόμετρο παρατήρησης και ψηφοφορίας">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+            <h2 class="subhead-title">Χρονόμετρο Παρατήρησης &amp; Συζήτησης</h2>
+            <button type="button" class="btn btn-compact" id="btn-sound-toggle" onclick="toggleTimerSound()" aria-pressed="true">
+              Ήχος: Ενεργός
+            </button>
+          </div>
+
+          <div class="timer-display-well">
+            <div class="timer-clock" id="timer-clock">01:30</div>
+            <div class="timer-progress" aria-hidden="true">
+              <div class="timer-progress-fill" id="timer-progress-fill"></div>
+            </div>
+            <span class="field-label" id="timer-status-text">Έτοιμο · Προεπιλογή 1:30</span>
+          </div>
+
+          <div class="preset-grid">
+            <button type="button" class="btn btn-compact" onclick="setTimerPreset(15, '0:15 · Δάκτυλα πάνω!')">0:15 · Δάκτυλα</button>
+            <button type="button" class="btn btn-compact" onclick="setTimerPreset(45, '0:45 · Βίντεο / Σκηνή VR')">0:45 · Βίντεο VR</button>
+            <button type="button" class="btn btn-compact" onclick="setTimerPreset(90, '1:30 · Συζήτηση Ζευγών')">1:30 · Ζεύγη</button>
+            <button type="button" class="btn btn-compact" onclick="setTimerPreset(180, '3:00 · Ολομέλεια')">3:00 · Ολομέλεια</button>
+          </div>
+
+          <div class="timer-controls">
+            <button type="button" class="btn btn-primary" style="flex:1;" id="btn-timer-start" onclick="toggleTimerRun()">Έναρξη</button>
+            <button type="button" class="btn" onclick="resetTimer()">Επαναφορά</button>
+          </div>
+        </section>
+
+        <!-- Voice Commands Cheat Sheet -->
+        <section class="panel" aria-label="Φωνητικά συνθήματα ελέγχου">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+            <h2 class="subhead-title">Φωνητικά Συνθήματα Ελέγχου</h2>
+            <span class="badge">Control Room</span>
+          </div>
+          <p class="field-label" style="margin: var(--space-xs) 0 0;">Επιλέξτε σύνθημα για προβολή στην κορυφή της οθόνης:</p>
+          <div class="cue-list" id="cue-list"></div>
+        </section>
+
+        <!-- Station Observation & Meaning Notes -->
+        <section class="panel" aria-label="Καταγραφή τεκμηρίων και αναστοχασμού σταθμού">
+          <h2 class="subhead-title">Καταγραφή Τάξης για τον Σταθμό</h2>
+          <div style="display:grid; gap:var(--space-md); margin-top: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="station-evidence-input">Τεκμήριο Σκηνής VR (Πρόσωπο, τόπος, εικόνα ή φράση)</label>
+              <input class="input-ctrl" id="station-evidence-input" type="text" placeholder="Τι παρατήρησε ο Field Agent στη σκηνή;" oninput="updateStationNote('evidence', this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="station-meaning-input">Σημείωση Νοήματος &amp; Αιτιολόγηση Πλειοψηφίας</label>
+              <textarea class="textarea-ctrl" id="station-meaning-input" placeholder="Ποιο επιχείρημα υπερίσχυσε και πώς συνδέεται με την ενότητα του Θεού ή τη θεότητα Λόγου/Πνεύματος;" oninput="updateStationNote('meaning', this.value)"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Comparative Matrix: Nicaea 325 vs Constantinople 381 -->
+        <section class="panel" aria-label="Συγκριτικός πίνακας δύο συνόδων">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+            <h2 class="subhead-title">Άξονας Δόγματος: Νίκαια ↔ Κωνσταντινούπολη</h2>
+            <span class="badge badge-brass">325 / 381</span>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Διάσταση</th>
+                  <th>Νίκαια (325 μ.Χ.)</th>
+                  <th>Κωνσταντινούπολη (381 μ.Χ.)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Κύρια Κρίση</strong></td>
+                  <td>Αρειανισμός (κτιστός ή Θεός ο Λόγος;)</td>
+                  <td>Πνευματομαχία &amp; Απολλιναρισμός</td>
+                </tr>
+                <tr>
+                  <td><strong>Θεολογικός Όρος</strong></td>
+                  <td>«Ὁμοούσιος τῷ Πατρί», Φῶς ἐκ Φωτός</td>
+                  <td>«Τὸ Κύριον, τὸ Ζωοποιόν, τὸ ἐκ τοῦ Πατρὸς ἐκπορευόμενον»</td>
+                </tr>
+                <tr>
+                  <td><strong>Κεντρικοί Πατέρες</strong></td>
+                  <td>Μέγας Αθανάσιος, Όσιος Κορδούης</td>
+                  <td>Μέγας Βασίλειος (θεμελίωση), Γρηγόριος Θεολόγος, Γρηγόριος Νύσσης</td>
+                </tr>
+                <tr>
+                  <td><strong>Ενότητα Θεού</strong></td>
+                  <td>Εἷς Θεός· Υἱὸς ἀληθινὸς Θεὸς ἐκ Θεοῦ ἀληθινοῦ</td>
+                  <td>Μία θεία Οὐσία σε τρεις Υποστάσεις (Πατήρ, Υἱός, Πνεῦμα)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Bottom Synthesis & Overall Session Reflection -->
+    <section class="panel" aria-label="Σύνοψη πορείας και τελικός αναστοχασμός">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-md); padding-bottom: var(--space-md); border-bottom: var(--hairline);">
+        <div>
+          <h2 class="section-title">Τελική Ετυμηγορία Σύνθεσης &amp; Δελτίο Προσαρμογής</h2>
+          <span class="field-label">Συνολική αποτίμηση των 8 σταθμών και καταγραφή διδακτικής δοκιμής</span>
+        </div>
+        <span class="inline-feedback" id="save-toast" role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="synthesis-grid" style="margin-top: var(--space-lg);">
+        <!-- Left: Final Synthesis Reflection -->
+        <div style="display:grid; gap:var(--space-md);">
+          <div class="observation-well">
+            <div class="field-label" style="color:var(--primary); margin-bottom:var(--space-xs);">ΜΕΓΑΛΗ ΕΡΩΤΗΣΗ ΣΥΝΘΕΣΗΣ (80–120 ΛΕΞΕΙΣ)</div>
+            <p style="margin:0; font-family:var(--font-headline); font-size:1.15rem; line-height:1.4; color:var(--on-surface);">
+              «Πώς η πορεία από τη Νίκαια (325 μ.Χ.) έως την Κωνσταντινούπολη (381 μ.Χ.) αποκαλύπτει ότι η ενότητα του Θεού και η θεότητα του Λόγου και του Αγίου Πνεύματος δεν είναι αφηρημένη φιλοσοφική θεωρία, αλλά το θεμέλιο της σωτηρίας, της ελευθερίας και της αγάπης προς τον πλησίον;»
+            </p>
+          </div>
+
+          <div class="field-group">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+              <label class="field-label" for="final-verdict-input">Κείμενο Τελικής Σύνθεσης Τάξης</label>
+              <span class="word-counter" id="verdict-word-count">0 / 80–120 λέξεις</span>
+            </div>
+            <textarea class="textarea-ctrl" id="final-verdict-input" style="min-height: 150px;" placeholder="Συνθέστε τα συμπεράσματα της τάξης από τους 8 σταθμούς, αναφέροντας ενδεικτικά τον όρο «ομοούσιος», τη διάκριση ουσίας–υποστάσεων, το Σύμβολο Πίστεως και την κοινωνική μαρτυρία..." oninput="updateFinalField('verdict', this.value)"></textarea>
+          </div>
+
+          <!-- Summary Table of all 8 stations -->
+          <div class="data-table-wrap">
+            <table class="data-table" aria-label="Συνοπτικός πίνακας 8 σταθμών">
+              <thead>
+                <tr>
+                  <th>Σταθμός</th>
+                  <th>Μανιβέλα</th>
+                  <th class="num-cell">Ψήφοι (Πριν / Μετά)</th>
+                  <th>Πλειοψηφία (Μετά)</th>
+                  <th>Σημείωση</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Teacher Trial Adjustment Card -->
+        <div style="display:grid; gap:var(--space-md);">
+          <div class="panel-low" style="display:grid; gap:var(--space-md);">
+            <h3 class="subhead-title">Δελτίο Προσαρμογής Διδακτικής Δοκιμής</h3>
+            <div class="field-group">
+              <label class="field-label" for="adj-helped">Τι βοήθησε περισσότερο την τάξη (σκηνή, ρόλοι ή ερώτημα);</label>
+              <textarea class="textarea-ctrl" id="adj-helped" style="min-height:80px;" placeholder="π.χ. Η οπτική αλλαγή της πύλης / οι κάρτες Α-Β-Γ..." oninput="updateFinalField('adjHelped', this.value)"></textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="adj-stuck">Πού χρειάστηκε βοήθεια ή πού διαφώνησαν έντονα οι ομάδες;</label>
+              <textarea class="textarea-ctrl" id="adj-stuck" style="min-height:80px;" placeholder="π.χ. Διάκριση μεταξύ ουσίας και προσώπου..." oninput="updateFinalField('adjStuck', this.value)"></textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="adj-next">Μία αλλαγή για την επόμενη εφαρμογή (χρόνος / παύση / χειρισμός)</label>
+              <input class="input-ctrl" id="adj-next" type="text" placeholder="π.χ. Περισσότερος χρόνος συζήτησης στον Σταθμό 5" oninput="updateFinalField('adjNext', this.value)">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <span>Πηγές υλικού: MindPalaceVR — Παρατηρητήριο του Χρόνου (Room_chronology · Σενάριο Ε΄: Οι δύο Οικουμενικές Σύνοδοι), Φύλλο Ελέγχου Control Room &amp; Finger-Voting, και Φιλοσοφικά-Θεολογικά Ερωτήματα Συζήτησης.</span>
+      <span>Η ψηφοφορία είναι διαμορφωτική, δεν βαθμολογείται και δεν στέλνει αυτόματες εντολές στο UnityVR.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const STATIONS = [
+      {
+        id: 1,
+        num: `01`,
+        year: `313–324 μ.Χ.`,
+        shortTitle: `Ο Κόσμος του 4ου Αιώνα`,
+        title: `Ο Κόσμος του 4ου Αιώνα &amp; η Αρειανική Κρίση`,
+        context: `Μετά το Διάταγμα των Μεδιολάνων (313 μ.Χ.), ο Χριστιανισμός εξέρχεται από τους διωγμούς στον δημόσιο χώρο της Ρωμαϊκής Αυτοκρατορίας. Την ίδια στιγμή ξεσπά στην Αλεξάνδρεια η διδασκαλία του Αρείου, ο οποίος υποστηρίζει ότι ο Υιός και Λόγος είναι «κτίσμα» και όχι αληθινός Θεός («ἦν ποτε ὅτε οὐκ ἦν»).`,
+        vrInstruction: `Ζητήστε από τον Field Agent να εκτελέσει 2 πλήρεις στροφές της μανιβέλας για να ανοίξει η εποχή του 4ου αιώνα. Παρατηρήστε τον χάρτη της Μεσογείου, τη μετάβαση από τις κατακόμβες στη δημόσια πόλη και το κεντρικό ερώτημα για την ταυτότητα του Χριστού.`,
+        theologyQ: `Αν ο Χριστός (ο Λόγος) δεν είναι αληθινός Θεός, αλλά ένα ανώτερο κτίσμα, τι αλλάζει στην έννοια της σωτηρίας και της ενότητας Θεού και ανθρώπου;`,
+        theologyFocus: `Άξονας: Σωτηριολογία &amp; Μονοθεϊσμός`,
+        philosophyQ: `Πόσο επηρεάστηκε η διατύπωση της χριστιανικής πίστης από την αρχαία ελληνική φιλοσοφία και γιατί οι λέξεις έχουν υπαρξιακή βαρύτητα;`,
+        philosophyFocus: `Άξονας: Γλώσσα, φιλοσοφία &amp; πίστη`,
+        guide: `Στον 4ο αιώνα συναντώνται η βιβλική εμπειρία της σωτηρίας με την ελληνική οντολογική σκέψη. Η Εκκλησία δεν συζητούσε μια αφηρημένη μεταφυσική λεπτομέρεια: αν ο Λόγος ήταν κτίσμα, τότε η λατρεία προς τον Χριστό θα ήταν ειδωλολατρία και κανένα κτίσμα δεν θα μπορούσε να θεώσει ένα άλλο κτίσμα.`,
+        votePrompt: `Ποια ήταν η βαθύτερη πρόκληση για την Εκκλησία στις αρχές του 4ου αιώνα, αμέσως μετά την παύση των διωγμών;`,
+        options: [
+          `Η διαφύλαξη της αλήθειας για το πρόσωπο του Χριστού ως αληθινού Θεού και η εσωτερική ενότητα της Εκκλησίας.`,
+          `Η πλήρης απομάκρυνση από την ελληνική γλώσσα και κάθε φιλοσοφικό διάλογο με την κοινωνία.`,
+          `Η ενασχόληση αποκλειστικά με τη διοικητική οργάνωση, αφήνοντας αναπάντητο το ποιος είναι ο Χριστός.`
+        ]
+      },
+      {
+        id: 2,
+        num: `02`,
+        year: `325 μ.Χ.`,
+        shortTitle: `Νίκαια 325 μ.Χ.`,
+        title: `Α΄ Οικουμενική Σύνοδος — Νίκαια (325 μ.Χ.)`,
+        context: `Περίπου 318 Πατέρες συνέρχονται στη Νίκαια της Βιθυνίας. Για να αντικρούσουν με σαφήνεια τον Αρειανισμό, υιοθετούν έναν όρο από τη φιλοσοφική γλώσσα, τον όρο «ὁμοούσιος τῷ Πατρί»: ο Υιός είναι «Φῶς ἐκ Φωτός, Θεὸν ἀληθινὸν ἐκ Θεοῦ ἀληθινοῦ, γεννηθέντα οὐ ποιηθέντα».`,
+        vrInstruction: `Δώστε εντολή για 2 στροφές μανιβέλας στη Νίκαια 325. Ο Field Agent εστιάζει στην εικαστική παράσταση της Συνόδου, στο ανοιχτό Ευαγγέλιο στο κέντρο της αίθουσας και στον όρο «Ὁμοούσιος» στην οθόνη.`,
+        theologyQ: `Πώς το «ὁμοούσιος τῷ Πατρί» διαφυλάσσει ταυτόχρονα την απόλυτη ενότητα του Ενός Θεού και την πλήρη θεότητα του Λόγου;`,
+        theologyFocus: `Άξονας: Νίκαια 325 · Ομοούσιον`,
+        philosophyQ: `Είναι θεμιτό να χρησιμοποιηθεί ένας εξωβιβλικός φιλοσοφικός όρος («οὐσία / ὁμοούσιος») για να προστατευθεί ένα θρησκευτικό βίωμα;`,
+        philosophyFocus: `Άξονας: Αλήθεια &amp; εννοιολογική αναπλαισίωση`,
+        guide: `Η Σύνοδος της Νίκαιας έδωσε στον όρο «ὁμοούσιος» νέο χριστιανικό περιεχόμενο: δεν σημαίνει υλικό διαμελισμό, αλλά κοινή θεία φύση Πατέρα και Υιού (όπως φως από φως, δίχως να λιγοστεύει η πηγή). Έτσι, υπάρχει Ένας Θεός, αλλά ο Πατήρ δεν είναι μόνος — υπάρχει αιωνίως με τον Λόγο Του.`,
+        votePrompt: `Γιατί οι Πατέρες της Νίκαιας επέμειναν στον όρο «ὁμοούσιος τῷ Πατρί» και αρνήθηκαν κάθε συμβιβαστική διατύπωση;`,
+        options: [
+          `Επειδή μόνο αν ο Λόγος έχει την ίδια θεία ουσία με τον Πατέρα, μπορεί να φανερώνει τον Θεό και να σώζει τον άνθρωπο.`,
+          `Επειδή ήθελαν να επιβάλουν έναν περίπλοκο φιλοσοφικό όρο χωρίς σχέση με τη λατρεία και τη ζωή.`,
+          `Επειδή θεώρησαν τον Υιό ένα ανώτερο ενδιάμεσο ον ανάμεσα στον Θεό και την κτίση.`
+        ]
+      },
+      {
+        id: 3,
+        num: `03`,
+        year: `330 μ.Χ.`,
+        shortTitle: `Νέα Πρωτεύουσα 330`,
+        title: `Η Νέα Πρωτεύουσα στον Βόσπορο (330 μ.Χ.)`,
+        context: `Τα εγκαίνια της Κωνσταντινούπολης (Νέας Ρώμης) το 330 μ.Χ. μετατοπίζουν το κέντρο βάρους της αυτοκρατορίας στην ελληνόφωνη Ανατολή. Η πόλη γίνεται σταυροδρόμι ρωμαϊκού δικαίου, ελληνικής παιδείας και χριστιανικής θεολογίας, αλλά φέρνει και τον πειρασμό της αυτοκρατορικής παρέμβασης στα δόγματα.`,
+        vrInstruction: `2 στροφές μανιβέλας για μετάβαση στην Κωνσταντινούπολη του 330 μ.Χ. Ο Field Agent παρατηρεί τη γεωγραφική θέση του Βοσπόρου, τη νέα αρχιτεκτονική και τη σχέση πολιτικής εξουσίας και Εκκλησίας στο βίντεο.`,
+        theologyQ: `Πώς διακρίνεται η αποστολή της Εκκλησίας από την πολιτική εξουσία όταν οι αυτοκράτορες συγκαλούν Συνόδους ή στηρίζουν αντιμαχόμενες παρατάξεις;`,
+        theologyFocus: `Άξονας: Εκκλησία &amp; Ιστορία`,
+        philosophyQ: `Πόσο επηρεάζει το πολιτικό και κοινωνικό περιβάλλον τις πεποιθήσεις μας; Μπορεί η συνείδηση να παραμείνει ελεύθερη μέσα στην εξουσία;`,
+        philosophyFocus: `Άξονας: Πολιτική εξουσία vs εσωτερική ελευθερία`,
+        guide: `Παρότι ο Κωνσταντίνος και οι διάδοχοί του προσπάθησαν συχνά να επιβάλουν συμβιβασμούς (μάλιστα ο Κωνστάντιος στήριξε ημιαρειανικές φόρμουλες), η συνείδηση της Εκκλησίας δεν υποτάχθηκε σε κρατικά διατάγματα. Η Νέα Πρωτεύουσα λειτούργησε ως πνευματικό εργαστήρι συνάντησης της κλασικής παιδείας με το Ευαγγέλιο.`,
+        votePrompt: `Ποια ήταν η κρισιμότερη συνέπεια της ίδρυσης της Κωνσταντινούπολης (330 μ.Χ.) για τη θεολογική πορεία του 4ου αιώνα;`,
+        options: [
+          `Δημιούργησε γόνιμο χώρο συνάντησης ελληνικής παιδείας και πίστης, θέτοντας παράλληλα το ζήτημα ανεξαρτησίας της Εκκλησίας από την εξουσία.`,
+          `Κατήργησε κάθε θεολογικό διάλογο, αφού τα πάντα αποφασίζονταν αποκλειστικά από την αυτοκρατορική αυλή.`,
+          `Απομόνωσε τη χριστιανική κοινότητα από τον υπόλοιπο ελληνορωμαϊκό κόσμο.`
+        ]
+      },
+      {
+        id: 4,
+        num: `04`,
+        year: `4ος αι. (328–373)`,
+        shortTitle: `Μέγας Αθανάσιος`,
+        title: `Μέγας Αθανάσιος — Ο Υπερασπιστής του Ομοουσίου`,
+        context: `Μετά τη Νίκαια, πολλοί επίσκοποι και αυτοκράτορες προσπαθούν να αντικαταστήσουν το «ὁμοούσιος» με ασαφείς συμβιβασμούς. Ο Μέγας Αθανάσιος εξορίζεται πέντε φορές («Athanasius contra mundum»), επιμένοντας ότι η θεότητα του Λόγου είναι η ίδια η καρδιά της σωτηρίας: «Αὐτὸς γὰρ ἐνηνθρώπησεν, ἵνα ἡμεῖς θεοποιηθῶμεν».`,
+        vrInstruction: `2 στροφές μανιβέλας στον σταθμό του Μεγάλου Αθανασίου. Παρατηρήστε τα χειρόγραφα της Αλεξάνδρειας, την εικόνα της πενταπλής εξορίας και το ρητό για τη θέωση του ανθρώπου.`,
+        theologyQ: `Τι σημαίνει η φράση του Αθανασίου «Αὐτὸς ἐνηνθρώπησεν, ἵνα ἡμεῖς θεοποιηθῶμεν» για τη σχέση ανάμεσα στη θεότητα του Χριστού και την ανθρώπινη αξία;`,
+        theologyFocus: `Άξονας: Ενσάρκωση &amp; Θέωση`,
+        philosophyQ: `Όταν η πλειοψηφία ή η εξουσία πιέζει για «εύκολο συμβιβασμό», πότε η στάση ενός ανθρώπου συνιστά ηθική συνέπεια και όχι τυφλό δογματισμό;`,
+        philosophyFocus: `Άξονας: Συνείδηση, θάρρος &amp; αλήθεια`,
+        guide: `Για τον Αθανάσιο, η λέξη «ὁμοούσιος» δεν ήταν θέμα εγωισμού: αν ο Χριστός δεν είναι αληθινός Θεός και αληθινός άνθρωπος, η άβυσσος ανάμεσα στον Θεό και τον θνητό άνθρωπο μένει αγεφύρωτη. Η αντοχή του στην εξορία δείχνει ότι η πίστη βασίζεται στην αλήθεια της σχέσης με τον Θεό και όχι στις μεταβαλλόμενες πολιτικές πλειοψηφίες.`,
+        votePrompt: `Τι αποκαλύπτει η πενταπλή εξορία και η επιμονή του Μεγάλου Αθανασίου στο «ὁμοούσιον»;`,
+        options: [
+          `Ότι η θεολογική αλήθεια δεν διαπραγματεύεται με πολιτικές σκοπιμότητες, γιατί αφορά τη σωτηρία και τη θέωση του ανθρώπου.`,
+          `Ότι επρόκειτο απλώς για μια προσωπική διαμάχη γοήτρου ανάμεσα στις πόλεις Αλεξάνδρεια και Αντιόχεια.`,
+          `Ότι οι πλειοψηφικοί πολιτικοί συμβιβασμοί είναι πάντα προτιμότεροι από την εμμονή στη συνείδηση.`
+        ]
+      },
+      {
+        id: 5,
+        num: `05`,
+        year: `4ος αι. (330–379)`,
+        shortTitle: `Μέγας Βασίλειος`,
+        title: `Μέγας Βασίλειος — Το Άγιο Πνεύμα &amp; η Κοινωνία Προσώπων`,
+        context: `Καθώς το ζήτημα του Λόγου κατασταλάζει, εμφανίζονται οι «Πνευματομάχοι», που αρνούνται τη θεότητα του Αγίου Πνεύματος. Ο Μέγας Βασίλειος (Περὶ τοῦ Ἁγίου Πνεύματος) και οι Καππαδόκες Πατέρες διακρίνουν την «οὐσία» (κοινή θεότητα) από την «ὑπόσταση» (τρία διακριτά Πρόσωπα), ενώ ιδρύει τη «Βασιλειάδα» ως πρότυπο φιλανθρωπίας.`,
+        vrInstruction: `2 στροφές μανιβέλας στον σταθμό του Μεγάλου Βασιλείου. Ο Field Agent παρατηρεί το διάγραμμα «Μία Οὐσία – Τρεῖς Ὑποστάσεις», τα πατερικά κείμενα της Καισάρειας και τη σύνδεση θεολογίας και κοινωνικής φροντίδας.`,
+        theologyQ: `Πώς η διάκριση «μία οὐσία – τρεῖς ὑποστάσεις» λύνει το αδιέξοδο ανάμεσα στον αυστηρό μονοθεϊσμό και την τριαδική εμπειρία του Θεού;`,
+        theologyFocus: `Άξονας: Ουσία &amp; Υπόσταση · Αγ. Πνεύμα`,
+        philosophyQ: `Τι αλλάζει στον τρόπο που βλέπουμε τις ανθρώπινες σχέσεις αν το Απόλυτο (ο Θεός) δεν είναι μοναχική ισχύς, αλλά κοινωνία προσώπων και αγάπης;`,
+        philosophyFocus: `Άξονας: Πρόσωπο, σχέση &amp; κοινότητα`,
+        guide: `Η Καππαδοκική σύνθεση αποτελεί κορυφαία στιγμή της ανθρώπινης σκέψης: «οὐσία» εκφράζει το «τί» είναι ο Θεός (Ένας Θεός), ενώ «ὑπόστασις / πρόσωπον» το «πώς» υπάρχει (Πατήρ, Υιός και Άγιο Πνεύμα σε αιώνια κοινωνία αγάπης). Για τον Βασίλειο, η δογματική εμβάθυνση εκφράζεται αναπόσπαστα στη φροντίδα του πτωχού και του ασθενούς (Βασιλειάδα).`,
+        votePrompt: `Ποια ήταν η αποφασιστική προσφορά του Μεγάλου Βασιλείου στη θεολογία για την ενότητα του Θεού και το Άγιο Πνεύμα;`,
+        options: [
+          `Διέκρινε τη μία θεία Ουσία από τις τρεις Υποστάσεις, θεμελιώνοντας τον Τριαδικό Θεό ως κοινωνία αγάπης και ισότιμης θεότητας.`,
+          `Εισήγαγε την αντίληψη ότι υπάρχουν τρεις ανεξάρτητοι και χωριστοί θεοί.`,
+          `Περιόρισε το Άγιο Πνεύμα σε μια απλή απρόσωπη δύναμη χωρίς θεία υπόσταση.`
+        ]
+      },
+      {
+        id: 6,
+        num: `06`,
+        year: `379–381 μ.Χ.`,
+        shortTitle: `Γρηγόριος Θεολόγος`,
+        title: `Άγιος Γρηγόριος ο Θεολόγος — Οι Πέντε Θεολογικοί Λόγοι`,
+        context: `Στον μικρό ναό της Αναστασίας στην Κωνσταντινούπολη, ο Γρηγόριος ο Ναζιανζηνός εκφωνεί τους πέντε περίφημους «Θεολογικούς Λόγους». Διακηρύσσει καθαρά: «Τὸ Πνεῦμα Θεός; Πάνυ γε» και απαντά στον Απολλιναρισμό (που περιόριζε την ανθρώπινη ψυχή/νου του Χριστού) με το αξίωμα: «Τὸ γὰρ ἀπρόσληπτον ἀθεράπευτον».`,
+        vrInstruction: `2 στροφές μανιβέλας στον σταθμό του Αγίου Γρηγορίου του Θεολόγου. Παρατηρήστε τον ναό της Αναστασίας στην οθόνη, τα φωτεινά σύμβολα του Τριαδικού Φωτός και το απόσπασμα των Θεολογικών Λόγων.`,
+        theologyQ: `Γιατί ο Γρηγόριος συνδέει τη θεότητα του Πνεύματος με το Βάπτισμα και την πλήρη ανθρώπινη φύση του Χριστού με τη θεραπεία όλου του ανθρώπου («τὸ ἀπρόσληπτον ἀθεράπευτον»);`,
+        theologyFocus: `Άξονας: Αποφατισμός &amp; Θεολογία του Πνεύματος`,
+        philosophyQ: `Πού φτάνει το όριο της ανθρώπινης λογικής; Είναι η αδυναμία μας να «ορίσουμε» πλήρως το θείο ένδειξη άγνοιας ή βαθύτερης σοφίας;`,
+        philosophyFocus: `Άξονας: Όρια γνώσης &amp; σοφία (αποφατισμός)`,
+        guide: `Ο Γρηγόριος διδάσκει ότι ο ανθρώπινος νους δεν μπορεί να «εξαντλήσει» τη θεία ουσία (αποφατική θεολογία) — γνωρίζουμε τον Θεό μέσα από την αποκάλυψη και τη σχέση. Αν το Άγιο Πνεύμα δεν ήταν Θεός, το Βάπτισμα στο όνομα Πατρός, Υιού και Αγίου Πνεύματος δεν θα έδινε θεία ζωή. Και αν ο Χριστός δεν προσλάμβανε ολόκληρο τον άνθρωπο (και τον νου), ο ανθρώπινος νους δεν θα θεραπευόταν.`,
+        votePrompt: `Τι υπογραμμίζει η διακήρυξη του Γρηγορίου του Θεολόγου «Τὸ Πνεῦμα Θεός; Πάνυ γε» και το «τὸ ἀπρόσληπτον ἀθεράπευτον»;`,
+        options: [
+          `Ότι μόνο ο αληθινός Θεός (Πατήρ, Υιός, Άγιο Πνεύμα) θεραπεύει και αγιάζει ολόκληρο τον άνθρωπο — σώμα, ψυχή και νου.`,
+          `Ότι η ανθρώπινη λογική μπορεί να κατανοήσει και να περιγράψει εξαντλητικά τη θεία ουσία.`,
+          `Ότι η Εκκλησία θα έπρεπε να αποφεύγει κάθε αναφορά στο Άγιο Πνεύμα στη λατρεία.`
+        ]
+      },
+      {
+        id: 7,
+        num: `07`,
+        year: `381 μ.Χ.`,
+        shortTitle: `Κωνσταντινούπολη 381`,
+        title: `Β΄ Οικουμενική Σύνοδος — Κωνσταντινούπολη (381 μ.Χ.)`,
+        context: `Περίπου 150 Πατέρες συνέρχονται στην Κωνσταντινούπολη (ναός Αγίας Ειρήνης). Επικυρώνουν τη Νίκαια (325) και συμπληρώνουν το Σύμβολο της Πίστεως για το Άγιο Πνεύμα: «Καὶ εἰς τὸ Πνεῦμα τὸ Ἅγιον, τὸ Κύριον, τὸ Ζωοποιόν, τὸ ἐκ τοῦ Πατρὸς ἐκπορευόμενον, τὸ σὺν Πατρὶ καὶ Υἱῷ συμπροσκυνούμενον καὶ συνδοξαζόμενον».`,
+        vrInstruction: `2 στροφές μανιβέλας στην Κωνσταντινούπολη 381. Ο Field Agent συγκρίνει στο αναλόγιο το κείμενο του 325 με το συμπληρωμένο Σύμβολο Νικαίας–Κωνσταντινουπόλεως (381) και παρακολουθεί το βίντεο της Συνόδου.`,
+        theologyQ: `Πώς η προσθήκη «τὸ Κύριον, τὸ Ζωοποιόν… τὸ σὺν Πατρὶ καὶ Υἱῷ συμπροσκυνούμενον καὶ συνδοξαζόμενον» ολοκληρώνει τη διδασκαλία για τη μία θεότητα;`,
+        theologyFocus: `Άξονας: Σύμβολο Νικαίας–Κωνσταντινουπόλεως`,
+        philosophyQ: `Πώς συνδέεται η κοινή διατύπωση της πίστης (ένα κοινό «Πιστεύω») με την ελευθερία και την ευθύνη του κάθε προσώπου μέσα στην κοινότητα;`,
+        philosophyFocus: `Άξονας: Αλήθεια, κοινότητα &amp; ελευθερία`,
+        guide: `Η Σύνοδος του 381 απέφυγε να χρησιμοποιήσει τη λέξη «ὁμοούσιον» για το Πνεύμα μόνο για ποιμαντική προσέγγιση των μετριοπαθών, αλλά εξέφρασε την απόλυτη ισοτιμία Του με το «συμπροσκυνούμενον καὶ συνδοξαζόμενον» και τον βιβλικό τίτλο «Κύριον, Ζωοποιόν». Έτσι γεννήθηκε το ενιαίο Σύμβολο Νικαίας–Κωνσταντινουπόλεως που ψάλλεται έως σήμερα.`,
+        votePrompt: `Τι καθόρισε οριστικά η Β΄ Οικουμενική Σύνοδος (381 μ.Χ.) συμπληρώνοντας το Σύμβολο της Νίκαιας;`,
+        options: [
+          `Την πλήρη και ισότιμη θεότητα του Αγίου Πνεύματος μαζί με τον Πατέρα και τον Υιό, διαμορφώνοντας το ενιαίο Σύμβολο της Πίστεως.`,
+          `Την αναθεώρηση και απόρριψη του όρου «ὁμοούσιος» της Νίκαιας.`,
+          `Τον διαχωρισμό της Παλαιάς Διαθήκης από τη διδασκαλία των Αποστόλων.`
+        ]
+      },
+      {
+        id: 8,
+        num: `08`,
+        year: `398 μ.Χ. – Σήμερα`,
+        shortTitle: `Χρυσόστομος &amp; Παρακαταθήκη`,
+        title: `Άγιος Ιωάννης ο Χρυσόστομος &amp; η Κοινή Παρακαταθήκη`,
+        context: `Ο Ιωάννης ο Χρυσόστομος, αρχιεπίσκοπος Κωνσταντινουπόλεως (398–404 μ.Χ.), μεταφράζει την ορθή θεολογία των δύο Συνόδων σε ζωντανή κοινωνική πράξη: ο Χριστός που λατρεύεται στην Αγία Τράπεζα είναι ο ίδιος που συναντούμε στον φτωχό και περιφρονημένο αδελφό («μυστήριο του αδελφού»). Το Σύμβολο Νικαίας–Κωνσταντινουπόλεως παραμένει κοινή κληρονομιά έως σήμερα.`,
+        vrInstruction: `Τελευταίες 2 στροφές μανιβέλας στον Σταθμό 8. Ο Field Agent εξετάζει τη σύνδεση της Λειτουργίας με την κοινωνική δικαιοσύνη στον λόγο του Χρυσοστόμου και βλέπει την τελική σύνοψη της κοινής παρακαταθήκης.`,
+        theologyQ: `Γιατί για τον Χρυσόστομο η ομολογία του Τριαδικού Θεού (325 &amp; 381) μένει ανολοκλήρωτη αν δεν γίνει φροντίδα, δικαιοσύνη και «μυστήριο του αδελφού»;`,
+        theologyFocus: `Άξονας: Δόγμα &amp; Κοινωνική Ηθική`,
+        philosophyQ: `Μπορεί μια υψηλή ηθική ή θεολογική ιδέα να έχει αξία αν δεν αλλάζει τον τρόπο που φερόμαστε στον διπλανό μας όταν κανείς δεν μας βλέπει;`,
+        philosophyFocus: `Άξονας: Θεωρία, πράξη &amp; ευθύνη`,
+        guide: `Στον Χρυσόστομο, το δόγμα της Αγίας Τριάδας (Θεός = Αγάπη και Κοινωνία) γίνεται κριτήριο της καθημερινής ζωής (όπως και στην παραβολή του Πλουσίου και του Λαζάρου). Η κοινή παρακαταθήκη των Συνόδων του 325 και 381 είναι το αδιάσπαστο τρίπτυχο: αληθινή πίστη στον Τριαδικό Θεό, ενότητα της Εκκλησίας και έμπρακτη αγάπη προς τον πλησίον.`,
+        votePrompt: `Ποια είναι η πιο ζωντανή κοινή παρακαταθήκη των δύο Συνόδων (325 &amp; 381) και του Ιωάννη Χρυσοστόμου για τον σημερινό κόσμο;`,
+        options: [
+          `Ότι η πίστη στον Ένα και Τριαδικό Θεό (Λόγο και Πνεύμα) ενώνει τη θεολογική αλήθεια με την έμπρακτη αγάπη και δικαιοσύνη.`,
+          `Ότι οι αποφάσεις των Συνόδων αποτελούν μόνο ένα μουσειακό αρχείο του 4ου αιώνα χωρίς σύγχρονη σημασία.`,
+          `Ότι αρκεί η τυπική απαγγελία του Συμβόλου χωρίς καμία ευθύνη απέναντι στον συνάνθρωπο.`
+        ]
+      }
+    ];
+
+    const VR_LAYERS = [
+      { id: `env`, label: `1. Περιβάλλον Σκηνής` },
+      { id: `art`, label: `2. Εικαστική Παράσταση` },
+      { id: `video`, label: `3. Οθόνη / Βίντεο` },
+      { id: `pause`, label: `4. Χρόνος Παρατήρησης` }
+    ];
+
+    const VOICE_CUES = [
+      {
+        id: `crank`,
+        phrase: `«Δύο Στροφές Μανιβέλας!»`,
+        action: `Ο Field Agent εκτελεί 2 πλήρεις στροφές στο UnityVR`,
+        outcome: `Ενεργοποίηση του σταθμού, αλλαγή περιβάλλοντος &amp; βίντεο`
+      },
+      {
+        id: `observe`,
+        phrase: `«Πάγωμα &amp; Παρατήρηση!»`,
+        action: `Παύση στην εικαστική παράσταση / χειρόγραφο`,
+        outcome: `Ο παρατηρητής &amp; ο καταγραφέας εντοπίζουν τεκμήρια`
+      },
+      {
+        id: `fingers`,
+        phrase: `«3... 2... 1... Δάκτυλα πάνω!»`,
+        action: `Αναμονή Field Agent · Καταμέτρηση Control Room`,
+        outcome: `100% συμμετοχή τάξης με 1, 2 ή 3 δάκτυλα`
+      },
+      {
+        id: `majority`,
+        phrase: `«Επιλογή Πλειοψηφίας!»`,
+        action: `Αιτιολόγηση της επικρατέστερης επιλογής`,
+        outcome: `Σύγκριση Πριν/Μετά &amp; σύνδεση με πατερικό τεκμήριο`
+      },
+      {
+        id: `next`,
+        phrase: `«Επόμενος Σταθμός!»`,
+        action: `Καταχώριση σημείωσης &amp; μετακίνηση στον χρονοάξονα`,
+        outcome: `Ομαλή μετάβαση στην επόμενη ιστορική φάση`
+      }
+    ];
+
+    function createDefaultState() {
+      const stationData = {};
+      for (let i = 0; i < STATIONS.length; i++) {
+        const s = STATIONS[i];
+        stationData[s.id] = {
+          cranks: 0,
+          layers: { env: false, art: false, video: false, pause: false },
+          preVotes: [0, 0, 0],
+          postVotes: [0, 0, 0],
+          evidence: ``,
+          meaning: ``
+        };
+      }
+      return {
+        activeStationId: 1,
+        votePhase: `pre`,
+        guideOpen: false,
+        activeCueId: null,
+        soundEnabled: true,
+        meta: {
+          className: ``,
+          date: ``,
+          fieldAgent: ``,
+          observer: ``,
+          recorder: ``
+        },
+        stationData: stationData,
+        final: {
+          verdict: ``,
+          adjHelped: ``,
+          adjStuck: ``,
+          adjNext: ``
+        }
+      };
+    }
+
+    let appState = createDefaultState();
+
+    /* Timer runtime state (not persisted mid-tick) */
+    let timerState = {
+      duration: 90,
+      remaining: 90,
+      running: false,
+      label: `Προεπιλογή 1:30`,
+      intervalId: null
+    };
+
+    let persistTimeout = null;
+
+    function schedulePersist() {
+      const statusEl = document.getElementById(`kpi-save-status`);
+      if (statusEl) statusEl.textContent = `Αποθήκευση…`;
+      if (persistTimeout) clearTimeout(persistTimeout);
+      persistTimeout = setTimeout(async function () {
+        await saveAppStateNow();
+      }, 220);
+    }
+
+    async function saveAppStateNow() {
+      const statusEl = document.getElementById(`kpi-save-status`);
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+        if (statusEl) statusEl.textContent = `Αποθηκευμένο`;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `Τοπική μνήμη`;
+      }
+    }
+
+    async function loadSavedAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== `function`) {
+        return null;
+      }
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        return saved;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function mergeSavedState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      const fresh = createDefaultState();
+      if (typeof saved.activeStationId === `number` && saved.activeStationId >= 1 && saved.activeStationId <= 8) {
+        fresh.activeStationId = saved.activeStationId;
+      }
+      if (saved.votePhase === `pre` || saved.votePhase === `post`) {
+        fresh.votePhase = saved.votePhase;
+      }
+      if (typeof saved.guideOpen === `boolean`) fresh.guideOpen = saved.guideOpen;
+      if (typeof saved.activeCueId === `string`) fresh.activeCueId = saved.activeCueId;
+      if (typeof saved.soundEnabled === `boolean`) fresh.soundEnabled = saved.soundEnabled;
+
+      if (saved.meta && typeof saved.meta === `object`) {
+        fresh.meta.className = String(saved.meta.className || ``);
+        fresh.meta.date = String(saved.meta.date || ``);
+        fresh.meta.fieldAgent = String(saved.meta.fieldAgent || ``);
+        fresh.meta.observer = String(saved.meta.observer || ``);
+        fresh.meta.recorder = String(saved.meta.recorder || ``);
+      }
+
+      if (saved.stationData && typeof saved.stationData === `object`) {
+        for (let i = 0; i < STATIONS.length; i++) {
+          const id = STATIONS[i].id;
+          const src = saved.stationData[id];
+          if (src && typeof src === `object`) {
+            fresh.stationData[id].cranks = Math.max(0, Math.min(2, Number(src.cranks) || 0));
+            if (src.layers && typeof src.layers === `object`) {
+              fresh.stationData[id].layers = {
+                env: Boolean(src.layers.env),
+                art: Boolean(src.layers.art),
+                video: Boolean(src.layers.video),
+                pause: Boolean(src.layers.pause)
+              };
+            }
+            if (Array.isArray(src.preVotes) && src.preVotes.length === 3) {
+              fresh.stationData[id].preVotes = src.preVotes.map(function (v) { return Math.max(0, parseInt(v, 10) || 0); });
+            }
+            if (Array.isArray(src.postVotes) && src.postVotes.length === 3) {
+              fresh.stationData[id].postVotes = src.postVotes.map(function (v) { return Math.max(0, parseInt(v, 10) || 0); });
+            }
+            fresh.stationData[id].evidence = String(src.evidence || ``);
+            fresh.stationData[id].meaning = String(src.meaning || ``);
+          }
+        }
+      }
+
+      if (saved.final && typeof saved.final === `object`) {
+        fresh.final.verdict = String(saved.final.verdict || ``);
+        fresh.final.adjHelped = String(saved.final.adjHelped || ``);
+        fresh.final.adjStuck = String(saved.final.adjStuck || ``);
+        fresh.final.adjNext = String(saved.final.adjNext || ``);
+      }
+
+      appState = fresh;
+    }
+
+    function getActiveStation() {
+      for (let i = 0; i < STATIONS.length; i++) {
+        if (STATIONS[i].id === appState.activeStationId) return STATIONS[i];
+      }
+      return STATIONS[0];
+    }
+
+    function getActiveStationData() {
+      return appState.stationData[appState.activeStationId];
+    }
+
+    function selectStation(id) {
+      if (id < 1 || id > STATIONS.length) return;
+      appState.activeStationId = id;
+      renderAll();
+      schedulePersist();
+    }
+
+    function stepStation(delta) {
+      const next = appState.activeStationId + delta;
+      if (next >= 1 && next <= STATIONS.length) {
+        selectStation(next);
+      }
+    }
+
+    function advanceCrankTurn() {
+      const data = getActiveStationData();
+      if (data.cranks < 2) {
+        data.cranks += 1;
+        if (data.cranks === 2) {
+          data.layers.env = true;
+          triggerBroadcastBanner(
+            `«Σταθμός ` + getActiveStation().num + ` Ενεργοποιήθηκε (2/2 Στροφές)!»`,
+            `Ο Field Agent ολοκλήρωσε 2 πλήρεις στροφές μανιβέλας — ξεκινήστε την παρατήρηση περιβάλλοντος, εικόνας και βίντεο.`
+          );
+        } else {
+          triggerBroadcastBanner(
+            `«Στροφή 1/2 στον Σταθμό ` + getActiveStation().num + ` — Συνεχίστε για 2η στροφή!»`,
+            `Χρειάζονται 2 πλήρεις στροφές μανιβέλας για να ανοίξει η σκηνή στο UnityVR.`
+          );
+        }
+        renderAll();
+        schedulePersist();
+      }
+    }
+
+    function resetStationCrank() {
+      const data = getActiveStationData();
+      data.cranks = 0;
+      renderAll();
+      schedulePersist();
+    }
+
+    function toggleLayerCheck(layerId) {
+      const data = getActiveStationData();
+      data.layers[layerId] = !data.layers[layerId];
+      renderAll();
+      schedulePersist();
+    }
+
+    function toggleTeacherGuide() {
+      appState.guideOpen = !appState.guideOpen;
+      renderStationDossier();
+      schedulePersist();
+    }
+
+    function setVotePhase(phase) {
+      if (phase !== `pre` && phase !== `post`) return;
+      appState.votePhase = phase;
+      renderVotingConsole();
+      schedulePersist();
+    }
+
+    function adjustVote(optIndex, delta) {
+      const data = getActiveStationData();
+      const arr = appState.votePhase === `pre` ? data.preVotes : data.postVotes;
+      arr[optIndex] = Math.max(0, (arr[optIndex] || 0) + delta);
+      renderVotingConsole();
+      renderKpis();
+      renderSummaryTable();
+      renderStationRail();
+      schedulePersist();
+    }
+
+    function setVoteDirect(optIndex, val) {
+      const data = getActiveStationData();
+      const arr = appState.votePhase === `pre` ? data.preVotes : data.postVotes;
+      arr[optIndex] = Math.max(0, parseInt(val, 10) || 0);
+      renderVotingConsole();
+      renderKpis();
+      renderSummaryTable();
+      renderStationRail();
+      schedulePersist();
+    }
+
+    function copyPreToPost() {
+      const data = getActiveStationData();
+      data.postVotes = [data.preVotes[0], data.preVotes[1], data.preVotes[2]];
+      appState.votePhase = `post`;
+      renderVotingConsole();
+      renderKpis();
+      renderSummaryTable();
+      renderStationRail();
+      schedulePersist();
+    }
+
+    function clearStationVotes() {
+      const data = getActiveStationData();
+      if (appState.votePhase === `pre`) {
+        data.preVotes = [0, 0, 0];
+      } else {
+        data.postVotes = [0, 0, 0];
+      }
+      renderVotingConsole();
+      renderKpis();
+      renderSummaryTable();
+      renderStationRail();
+      schedulePersist();
+    }
+
+    function updateMetaField(key, value) {
+      appState.meta[key] = value;
+      schedulePersist();
+    }
+
+    function updateStationNote(key, value) {
+      const data = getActiveStationData();
+      data[key] = value;
+      renderKpis();
+      renderSummaryTable();
+      renderStationRail();
+      schedulePersist();
+    }
+
+    function updateFinalField(key, value) {
+      appState.final[key] = value;
+      if (key === `verdict`) renderVerdictCounter();
+      schedulePersist();
+    }
+
+    function triggerBroadcastBanner(titleHtml, detailText) {
+      const titleEl = document.getElementById(`broadcast-cue-title`);
+      const detailEl = document.getElementById(`broadcast-cue-detail`);
+      if (titleEl) titleEl.innerHTML = titleHtml;
+      if (detailEl) detailEl.innerHTML = detailText;
+    }
+
+    function fireVoiceCue(cueId) {
+      let chosen = null;
+      for (let i = 0; i < VOICE_CUES.length; i++) {
+        if (VOICE_CUES[i].id === cueId) chosen = VOICE_CUES[i];
+      }
+      if (!chosen) return;
+      appState.activeCueId = cueId;
+      const now = new Date();
+      const stamp = String(now.getHours()).padStart(2, `0`) + `:` + String(now.getMinutes()).padStart(2, `0`);
+      triggerBroadcastBanner(
+        chosen.phrase,
+        `[` + stamp + `] Ενέργεια Field Agent: ` + chosen.action + ` · Στόχος: ` + chosen.outcome
+      );
+      if (cueId === `fingers`) {
+        setTimerPreset(15, `0:15 · Δάκτυλα πάνω!`);
+      }
+      playSoftCueTone(660, 0.08);
+      renderCueList();
+      schedulePersist();
+    }
+
+    /* Timer Functions */
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, `0`) + `:` + String(r).padStart(2, `0`);
+    }
+
+    function setTimerPreset(seconds, label) {
+      stopTimerInterval();
+      timerState.duration = seconds;
+      timerState.remaining = seconds;
+      timerState.running = false;
+      timerState.label = label;
+      renderTimer();
+    }
+
+    function toggleTimerRun() {
+      if (timerState.running) {
+        stopTimerInterval();
+        timerState.running = false;
+        renderTimer();
+      } else {
+        if (timerState.remaining <= 0) {
+          timerState.remaining = timerState.duration;
+        }
+        timerState.running = true;
+        timerState.intervalId = setInterval(function () {
+          timerState.remaining -= 1;
+          if (timerState.remaining <= 0) {
+            timerState.remaining = 0;
+            stopTimerInterval();
+            timerState.running = false;
+            playSoftCueTone(523.25, 0.22);
+            triggerBroadcastBanner(
+              `«Ο Χρόνος Ολοκληρώθηκε!»`,
+              `Η φάση «` + timerState.label + `» έληξε — προχωρήστε σε ψηφοφορία ή σύνθεση.`
+            );
+          }
+          renderTimer();
+        }, 1000);
+        renderTimer();
+      }
+    }
+
+    function resetTimer() {
+      stopTimerInterval();
+      timerState.running = false;
+      timerState.remaining = timerState.duration;
+      renderTimer();
+    }
+
+    function stopTimerInterval() {
+      if (timerState.intervalId !== null) {
+        clearInterval(timerState.intervalId);
+        timerState.intervalId = null;
+      }
+    }
+
+    function toggleTimerSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      renderTimerSoundBtn();
+      schedulePersist();
+    }
+
+    function playSoftCueTone(freq, durationSec) {
+      if (!appState.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = `sine`;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + durationSec);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + durationSec);
+      } catch (err) {
+        /* Audio blocked or unavailable */
+      }
+    }
+
+    /* Reset with inline two-step confirmation (never confirm/alert) */
+    function resetAllSession(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Κλικ ξανά για επιβεβαίωση`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Επαναφορά Συνεδρίας`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Επαναφορά Συνεδρίας`;
+      stopTimerInterval();
+      appState = createDefaultState();
+      timerState = { duration: 90, remaining: 90, running: false, label: `Προεπιλογή 1:30`, intervalId: null };
+      triggerBroadcastBanner(
+        `«Νέα Συνεδρία Control Room — Όλα τα πεδία μηδενίστηκαν»`,
+        `Έτοιμο για έναρξη από τον Σταθμό 01.`
+      );
+      renderAll();
+      schedulePersist();
+    }
+
+    /* Helper: Majority label */
+    function getMajorityLabel(votes) {
+      const total = votes[0] + votes[1] + votes[2];
+      if (total === 0) return `—`;
+      const max = Math.max(votes[0], votes[1], votes[2]);
+      const winners = [];
+      const letters = [`Α (1 δάκτυλο)`, `Β (2 δάκτυλα)`, `Γ (3 δάκτυλα)`];
+      for (let i = 0; i < 3; i++) {
+        if (votes[i] === max) winners.push(letters[i]);
+      }
+      if (winners.length > 1) return `Ισοπαλία: ` + winners.join(` / `);
+      return winners[0] + ` (` + Math.round((max / total) * 100) + `%)`;
+    }
+
+    /* Export Text Report */
+    function exportClassroomReport() {
+      const lines = [];
+      lines.push(`ΠΑΡΑΤΗΡΗΤΗΡΙΟ ΤΟΥ ΧΡΟΝΟΥ — ΣΕΝΑΡΙΟ Ε΄: ΟΙ ΔΥΟ ΟΙΚΟΥΜΕΝΙΚΕΣ ΣΥΝΟΔΟΙ (325 & 381 μ.Χ.)`);
+      lines.push(`=================================================================================`);
+      lines.push(`Τμήμα / Ομάδα: ` + (appState.meta.className || `-`));
+      lines.push(`Ημερομηνία: ` + (appState.meta.date || `-`));
+      lines.push(`Χειριστής VR (Field Agent): ` + (appState.meta.fieldAgent || `-`));
+      lines.push(`Παρατηρητής: ` + (appState.meta.observer || `-`));
+      lines.push(`Καταγραφέας: ` + (appState.meta.recorder || `-`));
+      lines.push(``);
+
+      for (let i = 0; i < STATIONS.length; i++) {
+        const s = STATIONS[i];
+        const d = appState.stationData[s.id];
+        lines.push(`ΣΤΑΘΜΟΣ ` + s.num + ` (` + s.year + `): ` + s.shortTitle.replace(/&amp;/g, `&`));
+        lines.push(`  Μανιβέλα UnityVR: ` + d.cranks + `/2 στροφές`);
+        lines.push(`  Ψήφοι Πριν (Α/Β/Γ): ` + d.preVotes.join(` / `) + ` -> ` + getMajorityLabel(d.preVotes));
+        lines.push(`  Ψήφοι Μετά (Α/Β/Γ): ` + d.postVotes.join(` / `) + ` -> ` + getMajorityLabel(d.postVotes));
+        lines.push(`  Τεκμήριο Σκηνής VR: ` + (d.evidence || `-`));
+        lines.push(`  Σημείωση Νοήματος: ` + (d.meaning || `-`));
+        lines.push(``);
+      }
+
+      lines.push(`ΤΕΛΙΚΗ ΕΤΥΜΗΓΟΡΙΑ ΣΥΝΘΕΣΗΣ`);
+      lines.push(`--------------------------`);
+      lines.push(appState.final.verdict || `(Δεν καταχωρίστηκε)`);
+      lines.push(``);
+      lines.push(`ΔΕΛΤΙΟ ΠΡΟΣΑΡΜΟΓΗΣ ΔΙΔΑΚΤΙΚΗΣ ΔΟΚΙΜΗΣ`);
+      lines.push(`-------------------------------------`);
+      lines.push(`Τι βοήθησε: ` + (appState.final.adjHelped || `-`));
+      lines.push(`Πού χρειάστηκε βοήθεια: ` + (appState.final.adjStuck || `-`));
+      lines.push(`Αλλαγή για επόμενη δοκιμή: ` + (appState.final.adjNext || `-`));
+
+      const content = lines.join(`\n`);
+      const toast = document.getElementById(`save-toast`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `control-room-synodoi-325-381.txt`
+        });
+        if (toast) toast.textContent = `Η αναφορά εξήχθη επιτυχώς.`;
+      } else {
+        try {
+          const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement(`a`);
+          a.href = url;
+          a.download = `control-room-synodoi-325-381.txt`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          if (toast) toast.textContent = `Η αναφορά εξήχθη επιτυχώς.`;
+        } catch (err) {
+          if (toast) toast.textContent = `Η εξαγωγή δεν υποστηρίζεται σε αυτή την προβολή.`;
+        }
+      }
+      setTimeout(function () {
+        if (toast) toast.textContent = ``;
+      }, 3500);
+    }
+
+    /* Render Functions */
+    function renderKpis() {
+      const s = getActiveStation();
+      let totalCranks = 0;
+      let activeStations = 0;
+      let totalVotes = 0;
+      let notesDone = 0;
+
+      for (let i = 0; i < STATIONS.length; i++) {
+        const d = appState.stationData[STATIONS[i].id];
+        totalCranks += d.cranks;
+        if (d.cranks === 2) activeStations += 1;
+        totalVotes += d.preVotes[0] + d.preVotes[1] + d.preVotes[2];
+        totalVotes += d.postVotes[0] + d.postVotes[1] + d.postVotes[2];
+        if (d.evidence.trim().length > 0 || d.meaning.trim().length > 0) notesDone += 1;
+      }
+
+      const kpiStation = document.getElementById(`kpi-station`);
+      const kpiYear = document.getElementById(`kpi-station-year`);
+      const kpiCranks = document.getElementById(`kpi-cranks`);
+      const kpiCrankStatus = document.getElementById(`kpi-crank-status`);
+      const kpiVotes = document.getElementById(`kpi-votes`);
+      const kpiNotes = document.getElementById(`kpi-notes`);
+
+      if (kpiStation) kpiStation.textContent = s.num + ` / 08`;
+      if (kpiYear) kpiYear.textContent = s.year;
+      if (kpiCranks) kpiCranks.textContent = totalCranks + ` / 16`;
+      if (kpiCrankStatus) kpiCrankStatus.textContent = activeStations + ` σταθμοί ενεργοί`;
+      if (kpiVotes) kpiVotes.textContent = String(totalVotes);
+      if (kpiNotes) kpiNotes.textContent = notesDone + ` / 8`;
+    }
+
+    function renderMetaInputs() {
+      const m = appState.meta;
+      const elClass = document.getElementById(`meta-class`);
+      const elDate = document.getElementById(`meta-date`);
+      const elAgent = document.getElementById(`meta-agent`);
+      const elObserver = document.getElementById(`meta-observer`);
+      const elRecorder = document.getElementById(`meta-recorder`);
+
+      if (elClass && elClass.value !== m.className) elClass.value = m.className;
+      if (elDate && elDate.value !== m.date) elDate.value = m.date;
+      if (elAgent && elAgent.value !== m.fieldAgent) elAgent.value = m.fieldAgent;
+      if (elObserver && elObserver.value !== m.observer) elObserver.value = m.observer;
+      if (elRecorder && elRecorder.value !== m.recorder) elRecorder.value = m.recorder;
+    }
+
+    function renderStationRail() {
+      const rail = document.getElementById(`station-rail`);
+      if (!rail) return;
+
+      let html = ``;
+      for (let i = 0; i < STATIONS.length; i++) {
+        const s = STATIONS[i];
+        const d = appState.stationData[s.id];
+        const isActive = s.id === appState.activeStationId;
+        const voteSum = d.preVotes[0] + d.preVotes[1] + d.preVotes[2] + d.postVotes[0] + d.postVotes[1] + d.postVotes[2];
+        const hasNote = d.evidence.trim().length > 0 || d.meaning.trim().length > 0;
+        let dotClass = ``;
+        if (d.cranks === 2 && voteSum > 0 && hasNote) dotClass = `is-ready`;
+        else if (d.cranks > 0 || voteSum > 0 || hasNote) dotClass = `is-partial`;
+
+        html += `
+          <button type="button"
+            class="station-node ` + (isActive ? `is-active` : ``) + `"
+            role="tab"
+            aria-selected="` + (isActive ? `true` : `false`) + `"
+            onclick="selectStation(` + s.id + `)">
+            <div class="station-node-top">
+              <span class="station-num">` + s.num + `</span>
+              <span class="status-dot ` + dotClass + `" aria-hidden="true"></span>
+            </div>
+            <div class="station-short-title">` + s.shortTitle + `</div>
+            <div class="station-status-row">
+              <span>` + s.year + `</span>
+              <span>` + d.cranks + `/2</span>
+            </div>
+          </button>
+        `;
+      }
+      rail.innerHTML = html;
+
+      const prevBtn = document.getElementById(`btn-prev-station`);
+      const nextBtn = document.getElementById(`btn-next-station`);
+      if (prevBtn) prevBtn.disabled = appState.activeStationId <= 1;
+      if (nextBtn) nextBtn.disabled = appState.activeStationId >= STATIONS.length;
+    }
+
+    function renderStationDossier() {
+      const s = getActiveStation();
+      const d = getActiveStationData();
+
+      const badgeNum = document.getElementById(`station-badge-num`);
+      const badgeEpoch = document.getElementById(`station-badge-epoch`);
+      const badgeVr = document.getElementById(`station-badge-vr`);
+      const titleEl = document.getElementById(`station-title`);
+      const contextEl = document.getElementById(`station-context`);
+      const vrInstEl = document.getElementById(`station-vr-instruction`);
+      const theoQ = document.getElementById(`station-theology-q`);
+      const theoF = document.getElementById(`station-theology-focus`);
+      const philQ = document.getElementById(`station-philosophy-q`);
+      const philF = document.getElementById(`station-philosophy-focus`);
+      const guideDrawer = document.getElementById(`teacher-guide-drawer`);
+      const guideText = document.getElementById(`station-guide-text`);
+      const guideBtn = document.getElementById(`btn-toggle-guide`);
+
+      if (badgeNum) badgeNum.textContent = `ΣΤΑΘΜΟΣ ` + s.num;
+      if (badgeEpoch) badgeEpoch.textContent = s.year;
+      if (badgeVr) {
+        if (d.cranks === 2) {
+          badgeVr.textContent = `Ενεργός (2/2 στροφές)`;
+          badgeVr.className = `badge badge-positive`;
+        } else if (d.cranks === 1) {
+          badgeVr.textContent = `1/2 στροφή (απαιτείται 2η)`;
+          badgeVr.className = `badge badge-brass`;
+        } else {
+          badgeVr.textContent = `Σε αναμονή 2 στροφών`;
+          badgeVr.className = `badge`;
+        }
+      }
+      if (titleEl) titleEl.innerHTML = s.title;
+      if (contextEl) contextEl.textContent = s.context;
+      if (vrInstEl) vrInstEl.textContent = s.vrInstruction;
+      if (theoQ) theoQ.textContent = s.theologyQ;
+      if (theoF) theoF.innerHTML = s.theologyFocus;
+      if (philQ) philQ.textContent = s.philosophyQ;
+      if (philF) philF.innerHTML = s.philosophyFocus;
+      if (guideText) guideText.textContent = s.guide;
+
+      if (guideDrawer) guideDrawer.hidden = !appState.guideOpen;
+      if (guideBtn) {
+        guideBtn.textContent = appState.guideOpen ? `Απόκρυψη Οδηγού` : `Οδηγός Εκπαιδευτικού`;
+      }
+
+      /* Crank rotor & controls */
+      const rotor = document.getElementById(`crank-rotor`);
+      const crankLabel = document.getElementById(`crank-count-label`);
+      const turnBtn = document.getElementById(`btn-crank-turn`);
+      const resetBtn = document.getElementById(`btn-crank-reset`);
+      if (rotor) {
+        const deg = d.cranks * 180;
+        rotor.style.transform = `rotate(` + deg + `deg)`;
+      }
+      if (crankLabel) crankLabel.textContent = d.cranks + ` / 2 στροφές`;
+      if (turnBtn) {
+        turnBtn.disabled = d.cranks >= 2;
+        turnBtn.textContent = d.cranks >= 2 ? `Σταθμός Ενεργός (2/2)` : `+1 Στροφή Μανιβέλας`;
+      }
+      if (resetBtn) resetBtn.disabled = d.cranks === 0;
+
+      /* Observation layers */
+      const layerWrap = document.getElementById(`layer-checklist`);
+      if (layerWrap) {
+        let lHtml = ``;
+        for (let i = 0; i < VR_LAYERS.length; i++) {
+          const l = VR_LAYERS[i];
+          const checked = Boolean(d.layers[l.id]);
+          lHtml += `
+            <button type="button" class="layer-toggle ` + (checked ? `is-checked` : ``) + `" onclick="toggleLayerCheck('` + l.id + `')" aria-pressed="` + (checked ? `true` : `false`) + `">
+              <span aria-hidden="true">` + (checked ? `✓` : `○`) + `</span>
+              <span>` + l.label + `</span>
+            </button>
+          `;
+        }
+        layerWrap.innerHTML = lHtml;
+      }
+
+      /* Station Note Inputs */
+      const evInput = document.getElementById(`station-evidence-input`);
+      const meanInput = document.getElementById(`station-meaning-input`);
+      if (evInput && evInput.value !== d.evidence) evInput.value = d.evidence;
+      if (meanInput && meanInput.value !== d.meaning) meanInput.value = d.meaning;
+    }
+
+    function renderVotingConsole() {
+      const s = getActiveStation();
+      const d = getActiveStationData();
+      const isPre = appState.votePhase === `pre`;
+      const activeVotes = isPre ? d.preVotes : d.postVotes;
+      const total = activeVotes[0] + activeVotes[1] + activeVotes[2];
+      const maxVal = Math.max(activeVotes[0], activeVotes[1], activeVotes[2]);
+
+      const btnPre = document.getElementById(`phase-btn-pre`);
+      const btnPost = document.getElementById(`phase-btn-post`);
+      if (btnPre) btnPre.classList.toggle(`is-active`, isPre);
+      if (btnPost) btnPost.classList.toggle(`is-active`, !isPre);
+
+      const qEl = document.getElementById(`vote-question-text`);
+      if (qEl) qEl.textContent = s.votePrompt;
+
+      const majPill = document.getElementById(`vote-majority-pill`);
+      if (majPill) majPill.textContent = `Πλειοψηφία: ` + getMajorityLabel(activeVotes);
+
+      const totalEl = document.getElementById(`vote-phase-total`);
+      if (totalEl) totalEl.textContent = `Σύνολο ψήφων φάσης (` + (isPre ? `Πριν` : `Μετά`) + `): ` + total;
+
+      const fingerBadges = [`☝️ 1 Δάκτυλο · Α`, `✌️ 2 Δάκτυλα · Β`, `🤟 3 Δάκτυλα · Γ`];
+      const barClasses = [`opt-a`, `opt-b`, `opt-c`];
+
+      const listEl = document.getElementById(`vote-options-list`);
+      if (listEl) {
+        let html = ``;
+        for (let i = 0; i < 3; i++) {
+          const v = activeVotes[i];
+          const pct = total > 0 ? Math.round((v / total) * 100) : 0;
+          const isLeading = total > 0 && v === maxVal;
+          html += `
+            <div class="vote-option-card ` + (isLeading ? `is-leading` : ``) + `">
+              <div class="vote-opt-top">
+                <div class="vote-opt-label-wrap">
+                  <span class="finger-pill">` + fingerBadges[i] + `</span>
+                  <span class="vote-opt-text">` + s.options[i] + `</span>
+                </div>
+                <div class="vote-controls">
+                  <button type="button" class="vote-step-btn" aria-label="Αφαίρεση ψήφου επιλογής ` + (i + 1) + `" onclick="adjustVote(` + i + `, -1)">−</button>
+                  <input type="number" min="0" class="vote-num-input" aria-label="Αριθμός ψήφων επιλογής ` + (i + 1) + `" value="` + v + `" oninput="setVoteDirect(` + i + `, this.value)">
+                  <button type="button" class="vote-step-btn" aria-label="Προσθήκη ψήφου επιλογής ` + (i + 1) + `" onclick="adjustVote(` + i + `, 1)">+</button>
+                </div>
+              </div>
+              <div class="vote-bar-row">
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-fill ` + barClasses[i] + `" style="width: ` + pct + `%;"></div>
+                </div>
+                <span class="vote-pct">` + v + ` (` + pct + `%)</span>
+              </div>
+            </div>
+          `;
+        }
+        listEl.innerHTML = html;
+      }
+
+      /* Before vs After comparison bars */
+      const compEl = document.getElementById(`vote-comparison-bars`);
+      if (compEl) {
+        const preTotal = d.preVotes[0] + d.preVotes[1] + d.preVotes[2];
+        const postTotal = d.postVotes[0] + d.postVotes[1] + d.postVotes[2];
+        const labels = [`Επιλογή Α`, `Επιλογή Β`, `Επιλογή Γ`];
+        let cHtml = ``;
+        for (let i = 0; i < 3; i++) {
+          const prePct = preTotal > 0 ? Math.round((d.preVotes[i] / preTotal) * 100) : 0;
+          const postPct = postTotal > 0 ? Math.round((d.postVotes[i] / postTotal) * 100) : 0;
+          const diff = postPct - prePct;
+          const diffStr = (preTotal > 0 && postTotal > 0) ? (diff > 0 ? `+` + diff + `%` : diff + `%`) : `—`;
+          cHtml += `
+            <div class="comp-row">
+              <span>` + labels[i] + `</span>
+              <div class="comp-bars">
+                <div class="comp-bar-wrap">
+                  <div class="comp-bar-track"><div class="comp-bar-pre" style="width:` + prePct + `%;"></div></div>
+                </div>
+                <div class="comp-bar-wrap">
+                  <div class="comp-bar-track"><div class="comp-bar-post" style="width:` + postPct + `%;"></div></div>
+                </div>
+              </div>
+              <span style="text-align:right; color:var(--on-surface-variant);">` + prePct + `% → ` + postPct + `% (` + diffStr + `)</span>
+            </div>
+          `;
+        }
+        compEl.innerHTML = cHtml;
+      }
+    }
+
+    function renderTimer() {
+      const clock = document.getElementById(`timer-clock`);
+      const fill = document.getElementById(`timer-progress-fill`);
+      const status = document.getElementById(`timer-status-text`);
+      const startBtn = document.getElementById(`btn-timer-start`);
+
+      if (clock) {
+        clock.textContent = formatTime(timerState.remaining);
+        clock.classList.toggle(`is-running`, timerState.running);
+        clock.classList.toggle(`is-urgent`, timerState.remaining > 0 && timerState.remaining <= 10);
+      }
+      if (fill) {
+        const pct = timerState.duration > 0 ? Math.max(0, Math.min(100, (timerState.remaining / timerState.duration) * 100)) : 0;
+        fill.style.width = pct + `%`;
+      }
+      if (status) {
+        if (timerState.remaining === 0) status.textContent = `Ολοκληρώθηκε · ` + timerState.label;
+        else if (timerState.running) status.textContent = `Σε εξέλιξη · ` + timerState.label;
+        else status.textContent = `Έτοιμο · ` + timerState.label;
+      }
+      if (startBtn) {
+        startBtn.textContent = timerState.running ? `Παύση` : (timerState.remaining < timerState.duration && timerState.remaining > 0 ? `Συνέχεια` : `Έναρξη`);
+      }
+    }
+
+    function renderTimerSoundBtn() {
+      const btn = document.getElementById(`btn-sound-toggle`);
+      if (btn) {
+        btn.textContent = appState.soundEnabled ? `Ήχος: Ενεργός` : `Ήχος: Σίγαση`;
+        btn.setAttribute(`aria-pressed`, appState.soundEnabled ? `true` : `false`);
+      }
+    }
+
+    function renderCueList() {
+      const wrap = document.getElementById(`cue-list`);
+      if (!wrap) return;
+      let html = ``;
+      for (let i = 0; i < VOICE_CUES.length; i++) {
+        const c = VOICE_CUES[i];
+        const isActive = appState.activeCueId === c.id;
+        html += `
+          <button type="button" class="cue-btn ` + (isActive ? `is-active` : ``) + `" onclick="fireVoiceCue('` + c.id + `')">
+            <span class="cue-phrase">` + c.phrase + `</span>
+            <span class="badge ` + (isActive ? `badge-brass` : ``) + `">` + (isActive ? `Ενεργό` : `Εκπομπή`) + `</span>
+            <span class="cue-desc">` + c.action + ` — ` + c.outcome + `</span>
+          </button>
+        `;
+      }
+      wrap.innerHTML = html;
+    }
+
+    function renderSummaryTable() {
+      const tbody = document.getElementById(`summary-table-body`);
+      if (!tbody) return;
+      let html = ``;
+      for (let i = 0; i < STATIONS.length; i++) {
+        const s = STATIONS[i];
+        const d = appState.stationData[s.id];
+        const preSum = d.preVotes[0] + d.preVotes[1] + d.preVotes[2];
+        const postSum = d.postVotes[0] + d.postVotes[1] + d.postVotes[2];
+        const hasNote = d.evidence.trim().length > 0 || d.meaning.trim().length > 0;
+        html += `
+          <tr class="is-clickable" onclick="selectStation(` + s.id + `)">
+            <td><strong>` + s.num + `</strong> · ` + s.shortTitle + `</td>
+            <td>` + d.cranks + `/2</td>
+            <td class="num-cell">` + preSum + ` / ` + postSum + `</td>
+            <td>` + getMajorityLabel(d.postVotes) + `</td>
+            <td>` + (hasNote ? `<span style="color:var(--positive);">Καταχωρισμένη</span>` : `<span style="color:var(--on-surface-variant);">Κενή</span>`) + `</td>
+          </tr>
+        `;
+      }
+      tbody.innerHTML = html;
+    }
+
+    function renderFinalInputs() {
+      const v = document.getElementById(`final-verdict-input`);
+      const h = document.getElementById(`adj-helped`);
+      const st = document.getElementById(`adj-stuck`);
+      const nx = document.getElementById(`adj-next`);
+      if (v && v.value !== appState.final.verdict) v.value = appState.final.verdict;
+      if (h && h.value !== appState.final.adjHelped) h.value = appState.final.adjHelped;
+      if (st && st.value !== appState.final.adjStuck) st.value = appState.final.adjStuck;
+      if (nx && nx.value !== appState.final.adjNext) nx.value = appState.final.adjNext;
+      renderVerdictCounter();
+    }
+
+    function renderVerdictCounter() {
+      const el = document.getElementById(`verdict-word-count`);
+      if (!el) return;
+      const text = appState.final.verdict.trim();
+      const count = text.length === 0 ? 0 : text.split(/\s+/).length;
+      el.textContent = count + ` / 80–120 λέξεις`;
+      el.classList.toggle(`is-target`, count >= 80 && count <= 140);
+    }
+
+    function renderAll() {
+      renderKpis();
+      renderMetaInputs();
+      renderStationRail();
+      renderStationDossier();
+      renderVotingConsole();
+      renderTimer();
+      renderTimerSoundBtn();
+      renderCueList();
+      renderSummaryTable();
+      renderFinalInputs();
+    }
+
+    async function initApp() {
+      const saved = await loadSavedAppState();
+      if (saved) {
+        mergeSavedState(saved);
+      } else {
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, `0`);
+        const mm = String(now.getMonth() + 1).padStart(2, `0`);
+        const yyyy = now.getFullYear();
+        appState.meta.date = dd + `/` + mm + `/` + yyyy;
+      }
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      initApp();
+    });
+  </script>
+</body>
+</html>
