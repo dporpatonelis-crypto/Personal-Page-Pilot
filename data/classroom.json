@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "release_id": "52bc302008124c03b1b590d3f2e669a6",
+  "release_id": "8574f16d6f3f4bef9a7b89eb09ccbcf0",
   "grades": [
     "Α΄ Γυμνασίου",
     "Β΄ Γυμνασίου",
@@ -711,7 +711,7 @@
       }
     },
     {
-      "id": "4df0611e-d5b8-4e07-93fb-82645f04cc92",
+      "id": "fb89c195-2e91-4c4f-83b5-1831b0c3af87",
       "document_id": "93badde4-b1d4-5dbc-a734-b6c87275c4fd",
       "kind": "canvas",
       "document": {
@@ -774,7 +774,16 @@
               "h": 0.35
             },
             "hidden": false,
-            "materials": []
+            "materials": [
+              {
+                "id": "7869388d-584f-43ce-a3c1-7b0beaeb5e1b",
+                "label": "Υπαρξιακά ερωτήματα.png",
+                "type": "image",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "b8d641b0f3c521db98a98df9c670e24dc22144faeb6711f5674e8e73522da471"
+              }
+            ]
           },
           {
             "id": "html",
@@ -1317,7 +1326,7 @@
       }
     },
     {
-      "id": "698fbe64-60e0-49a9-b0de-af25269413dc",
+      "id": "680dad54-6fbf-4347-821b-53edaf5d32c7",
       "document_id": "1ec4d521-dde7-5a7c-b839-3c61974487b4",
       "kind": "canvas",
       "document": {
@@ -4650,6 +4659,10 @@
     },
     "e97caccd1e65af92adbe10e86fb0e9ba24f3248c06e26daa6005f71f3f1b5683": {
       "path": "media/e97caccd1e65af92adbe10e86fb0e9ba24f3248c06e26daa6005f71f3f1b5683.png",
+      "mime": "image/png"
+    },
+    "b8d641b0f3c521db98a98df9c670e24dc22144faeb6711f5674e8e73522da471": {
+      "path": "media/b8d641b0f3c521db98a98df9c670e24dc22144faeb6711f5674e8e73522da471.png",
       "mime": "image/png"
     },
     "569dd4d22ad3394fa3e9bac505fef124da10f8498b0db057dd63112ba06411d2": {
