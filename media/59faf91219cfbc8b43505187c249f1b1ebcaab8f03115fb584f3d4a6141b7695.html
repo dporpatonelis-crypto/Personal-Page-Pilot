@@ -1,0 +1,2787 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Ο Σπορέας &amp; το Έδαφος της Καρδιάς — Διαδραστικό Εργαστήριο Τριπλής Προσέγγισης</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta style) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-card-paper: #fdf9f4;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders & Rules */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border-warm: #c98a6b;
+      --tertiary-border: #b5d6c9;
+      --secondary-border: #c4b29e;
+      --brass-light: #d8c3b0;
+      --brass-mid: #b5893e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f4ead6;
+      --on-secondary-container: #5c3f11;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fae8e6;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Greek-first pairing per non-Latin rules) */
+      --font-headline: 'EB Garamond', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans', 'Plus Jakarta Sans', sans-serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.4rem, 1.45rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --focus-ring-soft: 0 0 0 3px rgb(184 74 36 / 0.16);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--brass-light), var(--brass-mid), var(--brass-light));
+
+      /* Spacing scale */
+      --space-2xs: 0.1875rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+    }
+    .title em, .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      letter-spacing: -0.01em;
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      font-weight: 600;
+    }
+    .standfirst {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      line-height: 1.6;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Terracotta Defining Treatments */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+      text-align: center;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border-warm);
+    }
+    .arch-card .arch-num {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+    }
+    .arch-card .arch-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .arch-card .arch-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid var(--secondary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border-warm);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--secondary-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+    .btn-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--on-tertiary-container);
+    }
+    .btn-danger-outline {
+      background: transparent;
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-container);
+    }
+
+    /* Panels & Section Structure */
+    .hero-section {
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .section-band {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-band.is-tonal {
+      background: var(--surface-container);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .panel-paper {
+      background: var(--surface-card-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Scaffolding Progress Ribbon */
+    .scaffolding-strip {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .scaffold-step {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-card-paper);
+      border: 1px solid var(--outline-variant);
+    }
+    .scaffold-step.is-active {
+      border-color: var(--primary-border-warm);
+      background: var(--primary-container);
+    }
+    .scaffold-step.is-done {
+      border-color: var(--tertiary-border);
+      background: var(--tertiary-container);
+    }
+    .scaffold-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: var(--label-size);
+      flex-shrink: 0;
+    }
+    .scaffold-step.is-active .scaffold-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .scaffold-step.is-done .scaffold-badge {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .scaffold-text strong {
+      display: block;
+      font-size: 0.875rem;
+      line-height: 1.3;
+    }
+    .scaffold-text span {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .input-control, .textarea-control, .select-control {
+      width: 100%;
+      background: var(--surface-card-paper);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+    .textarea-control {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .input-control:focus, .textarea-control:focus, .select-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring-soft);
+    }
+
+    /* Stage A: Dilemma & Poll */
+    .dilemma-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .vote-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .vote-option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-card-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 52px;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .vote-option-btn:hover {
+      background: var(--primary-container);
+    }
+    .vote-option-btn.is-selected {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .vote-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .vote-option-btn.is-selected .vote-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .class-tally-box {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .tally-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .tally-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .step-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--secondary-border);
+      background: var(--surface-card-paper);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-btn:hover { background: var(--surface-container-high); }
+    .step-count {
+      min-width: 2.25rem;
+      text-align: center;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Scaffolding Question Callout */
+    .scaffolding-callout {
+      background: var(--secondary-container);
+      border-left: 4px solid var(--secondary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .scaffolding-callout .q-level {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-secondary-container);
+    }
+    .scaffolding-callout .q-text {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Stage B1: Courtroom of Concepts (4 Soils) */
+    .court-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .soil-selector-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .soil-tab {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-card-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2xs);
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .soil-tab:hover {
+      background: var(--primary-container);
+    }
+    .soil-tab.is-active {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .soil-tab.is-good.is-active {
+      background: var(--tertiary-container);
+      box-shadow: inset 0 0 0 2px var(--tertiary);
+    }
+    .soil-tab-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+    }
+    .soil-tab-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .court-stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .soil-diagram-card {
+      background: var(--surface-card-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .soil-svg-wrap {
+      width: 100%;
+      min-height: 240px;
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .soil-metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .mini-metric {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+    .mini-metric-val {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: block;
+    }
+    .mini-metric-val.is-good { color: var(--tertiary); }
+    .mini-metric-lbl {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .court-dossier {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .role-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .role-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-border);
+      background: var(--surface-card-paper);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .role-pill.is-active {
+      background: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+    .three-col-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .three-col-table th {
+      background: var(--surface-container);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .three-col-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-card-paper);
+    }
+
+    /* Stage B2: Decision Tree & Consequence Chain */
+    .decision-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .decision-choices {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .decision-card-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-card-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 54px;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .decision-card-btn:hover {
+      background: var(--primary-container);
+      transform: translateX(2px);
+    }
+    .decision-card-btn strong {
+      color: var(--on-surface);
+      font-size: 1rem;
+    }
+    .decision-card-btn span {
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+    .chain-visual {
+      background: var(--surface-card-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .chain-node {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      display: grid;
+      gap: var(--space-2xs);
+      position: relative;
+    }
+    .chain-node.is-positive {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+    .chain-node.is-risk {
+      background: var(--primary-container);
+      border-color: var(--primary-border-warm);
+    }
+    .chain-arrow {
+      display: flex;
+      justify-content: center;
+      color: var(--secondary);
+    }
+
+    /* Stage B3: Interactive Balance Scale */
+    .scale-stage {
+      background: var(--surface-card-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .scale-svg-container {
+      width: 100%;
+      min-height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--background);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+      padding: var(--space-sm);
+    }
+    .scale-beam-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .scale-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .scale-col {
+      background: var(--surface-card-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .scale-col.is-pos { border-top: 4px solid var(--tertiary); }
+    .scale-col.is-neg { border-top: 4px solid var(--error); }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .preset-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .preset-chip:hover {
+      background: var(--surface-container-high);
+    }
+    .argument-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .argument-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.9375rem;
+    }
+    .argument-item.is-pos { border-left: 3px solid var(--tertiary); }
+    .argument-item.is-neg { border-left: 3px solid var(--error); }
+    .remove-arg-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .remove-arg-btn:hover {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .add-arg-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr) minmax(0, 0.7fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: var(--warm-hairline);
+    }
+
+    /* Stage C: Jury Verdict & Theological Synthesis */
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .verdict-card {
+      background: var(--surface-card-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .verdict-card:hover { background: var(--primary-container); }
+    .verdict-card.is-selected {
+      background: var(--tertiary-container);
+      box-shadow: inset 0 0 0 2px var(--tertiary);
+    }
+
+    .synthesis-box {
+      background: var(--surface-card-paper);
+      border: 1px solid var(--primary-border-warm);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .cloze-paragraph {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      line-height: 1.9;
+      color: var(--on-surface);
+    }
+    .cloze-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 110px;
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      margin: 0 var(--space-2xs);
+      border-bottom: 2px solid var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+    }
+    .cloze-slot.is-filled {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-bottom-color: var(--tertiary);
+    }
+    .word-bank-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-border);
+      background: var(--surface-container-low);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .word-bank-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .word-bank-btn:disabled {
+      opacity: 0.4;
+      text-decoration: line-through;
+    }
+
+    .poll-comparison-bars {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .bar-pair {
+      display: grid;
+      gap: var(--space-2xs);
+    }
+    .bar-track {
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .bar-fill-before {
+      height: 100%;
+      background: var(--data-context);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .bar-fill-after {
+      height: 100%;
+      background: var(--data-2);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .inline-feedback {
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .inline-feedback.is-visible { display: block; }
+    .inline-feedback.is-ok {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .inline-feedback.is-err {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .patristic-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .patristic-card {
+      background: var(--surface-card-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+      border-top: var(--warm-hairline);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Container query for card wrappers */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .soil-metrics-bar { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .dilemma-layout,
+      .court-stage-grid,
+      .decision-layout,
+      .scale-columns,
+      .scaffolding-strip {
+        grid-template-columns: 1fr;
+      }
+      .add-arg-form {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .section-band {
+        padding: var(--space-md);
+      }
+      .soil-selector-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HERO SECTION -->
+    <header class="hero-section">
+      <div class="meta-row">
+        <span class="kicker"><i data-lucide="sprout" aria-hidden="true"></i> Παιδαγωγικό Εργαστήριο · Λουκ. 8,5–15</span>
+        <span class="badge-emerald" id="global-progress-badge">Πρόοδος: 0 / 5 Σταθμοί</span>
+      </div>
+
+      <h1 class="title">Η Παραβολή του <em>Σπορέως</em> &amp; το Έδαφος της Καρδιάς</h1>
+      <p class="standfirst">
+        Από το βιωματικό δίλημμα της ακρόασης στο Δικαστήριο Εννοιών και στη θεολογική σύνθεση: ένα διαδραστικό ταξίδι αυτογνωσίας πάνω στις συνθήκες που επιτρέπουν στην αλήθεια να ριζώσει και να καρποφορήσει.
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">◆ ΤΡΙΠΛΗ ΥΠΑΡΞΙΑΚΗ ΠΡΟΣΕΓΓΙΣΗ &amp; ΚΛΙΜΑΚΩΤΑ ΕΡΩΤΗΜΑΤΑ ◆</div>
+
+      <!-- 4 Arch Cards Overview -->
+      <nav class="arch-grid" aria-label="Πλοήγηση στα στάδια της ενότητας">
+        <a href="#stage-a" class="arch-card is-featured">
+          <span class="arch-num">Α΄</span>
+          <span class="arch-label">Αρχικό Βιωματικό Δίλημμα</span>
+          <span class="arch-caption">Επίπεδο 1 · Εμπειρία</span>
+        </a>
+        <a href="#stage-b-court" class="arch-card">
+          <span class="arch-num">Β1</span>
+          <span class="arch-label">Δικαστήριο Εννοιών</span>
+          <span class="arch-caption">4 Συνθήκες Εδάφους</span>
+        </a>
+        <a href="#stage-b-tree" class="arch-card">
+          <span class="arch-num">Β2</span>
+          <span class="arch-label">Δέντρο Αποφάσεων &amp; Ζυγαριά</span>
+          <span class="arch-caption">Επίπεδο 2 · Διαλεκτική</span>
+        </a>
+        <a href="#stage-c" class="arch-card">
+          <span class="arch-num">Γ΄</span>
+          <span class="arch-label">Ετυμηγορία &amp; Σύνθεση</span>
+          <span class="arch-caption">Επίπεδο 3 · Υπέρβαση</span>
+        </a>
+      </nav>
+
+      <!-- Scaffolding Ribbon -->
+      <div class="scaffolding-strip" aria-label="Επίπεδα κλιμακωτών ερωτημάτων">
+        <div class="scaffold-step is-active" id="scaffold-1">
+          <span class="scaffold-badge">1</span>
+          <div class="scaffold-text">
+            <strong>Αναγνώριση &amp; Εμπειρία</strong>
+            <span>Πού συναντώ την αδιαφορία ή τον ενθουσιασμό;</span>
+          </div>
+        </div>
+        <div class="scaffold-step" id="scaffold-2">
+          <span class="scaffold-badge">2</span>
+          <div class="scaffold-text">
+            <strong>Διαλεκτική &amp; Αμφισβήτηση</strong>
+            <span>Εξωτερικές συνθήκες ή εσωτερική ευθύνη;</span>
+          </div>
+        </div>
+        <div class="scaffold-step" id="scaffold-3">
+          <span class="scaffold-badge">3</span>
+          <div class="scaffold-text">
+            <strong>Αναστοχασμός &amp; Στάση Ζωής</strong>
+            <span>Η δεκτικότητα και η καρποφορία «εν υπομονή»</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- STAGE A: INITIAL DILEMMA -->
+    <section id="stage-a" class="section-band" aria-labelledby="stage-a-title">
+      <div class="section-header">
+        <div class="meta-row">
+          <span class="badge-terracotta">Στάδιο Α΄ · Αποδόμηση της Επιφανειακής Εικόνας</span>
+          <span class="kicker">Χρόνος τάξης: 0–12΄</span>
+        </div>
+        <h2 id="stage-a-title" class="section-title">1. Το Βιωματικό Δίλημμα: Αρκεί να <em>ακούσεις</em> την αλήθεια;</h2>
+        <p>
+          Συχνά πιστεύουμε πως όταν ακούμε μια αλήθεια ή μια καλή συμβουλή και συμφωνούμε μαζί της, η δουλειά έχει γίνει. Όμως στην καθημερινότητά μας, λόγια που μας συγκίνησαν ξεχνιούνται μέσα σε λίγες ώρες, σβήνουν μπροστά στην κριτική των άλλων ή πνίγονται μέσα στο άγχος της ημέρας.
+        </p>
+      </div>
+
+      <div class="scaffolding-callout">
+        <span class="q-level">Κλιμακωτό Ερώτημα Επιπέδου 1 (Βιωματικό)</span>
+        <p class="q-text">«Όταν ένας σημαντικός λόγος πέφτει στην καρδιά μας, τι είναι αυτό που συνήθως καθορίζει αν θα αλλάξει τη ζωή μας ή αν θα χαθεί;»</p>
+      </div>
+
+      <div class="dilemma-layout">
+        <!-- Student Initial Vote -->
+        <div class="panel-paper">
+          <h3 class="subhead">Ατομική Ψηφοφορία (Πριν από την Εξερεύνηση)</h3>
+          <p class="field-hint">Ερώτημα τάξης από το Θέατρο Παραβολών (Ο Σπορέας): Τι θα σύγκρινες και θα εξέταζες πρώτο;</p>
+
+          <div class="vote-options" role="radiogroup" aria-label="Αρχική επιλογή ψηφοφορίας">
+            <button type="button" class="vote-option-btn" id="vote-before-A" onclick="selectInitialVote('A')">
+              <span class="vote-letter">Α</span>
+              <div>
+                <strong>Την πορεία και τη δύναμη του σπόρου</strong>
+                <div class="field-hint">Ο λόγος της αλήθειας έχει από μόνος του αξία, ανεξάρτητα από το πού πέφτει.</div>
+              </div>
+            </button>
+            <button type="button" class="vote-option-btn" id="vote-before-B" onclick="selectInitialVote('B')">
+              <span class="vote-letter">Β</span>
+              <div>
+                <strong>Τις συνθήκες των διαφορετικών εδαφών</strong>
+                <div class="field-hint">Η εσωτερική ετοιμότητα και οι συνθήκες ακρόασης καθορίζουν τι θα ριζώσει.</div>
+              </div>
+            </button>
+            <button type="button" class="vote-option-btn" id="vote-before-C" onclick="selectInitialVote('C')">
+              <span class="vote-letter">Γ</span>
+              <div>
+                <strong>Το αποτέλεσμα της ανάπτυξης στον χρόνο</strong>
+                <div class="field-hint">Μόνο από τον καρπό και τη διάρκεια φαίνεται αν κάτι ήταν γνήσιο.</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="field-group">
+            <label for="initial-rationale" class="field-label">Η αρχική μου αιτιολόγηση (πριν ανοίξει το δικαστήριο)</label>
+            <textarea id="initial-rationale" class="textarea-control" placeholder="Γράψε με δικά σου λόγια γιατί έκανες αυτή την επιλογή..." oninput="saveInitialRationale(this.value)"></textarea>
+          </div>
+          <div id="stage-a-status" class="inline-feedback"></div>
+        </div>
+
+        <!-- Classroom Tally ("Πριν") -->
+        <div class="panel-paper">
+          <div class="meta-row">
+            <h3 class="subhead">Καταγραφή Ψήφων Τάξης (Πριν)</h3>
+            <span class="badge-brass">Χειροκίνητη Καταμέτρηση</span>
+          </div>
+          <p class="field-hint">Για χρήση στην τάξη (με κάρτες Α/Β/Γ ή ανάταση χειρός): καταγράψτε τις ψήφους πριν από τη συζήτηση ώστε να συγκριθούν στο τέλος.</p>
+
+          <div class="class-tally-box">
+            <div class="tally-row">
+              <span><strong>Επιλογή Α:</strong> Πορεία του σπόρου</span>
+              <div class="tally-stepper">
+                <button type="button" class="step-btn" aria-label="Μείωση ψήφων Α πριν" onclick="adjustClassTally('before', 'A', -1)">−</button>
+                <span class="step-count" id="tally-before-A">0</span>
+                <button type="button" class="step-btn" aria-label="Αύξηση ψήφων Α πριν" onclick="adjustClassTally('before', 'A', 1)">+</button>
+              </div>
+            </div>
+            <div class="tally-row">
+              <span><strong>Επιλογή Β:</strong> Συνθήκες εδαφών</span>
+              <div class="tally-stepper">
+                <button type="button" class="step-btn" aria-label="Μείωση ψήφων Β πριν" onclick="adjustClassTally('before', 'B', -1)">−</button>
+                <span class="step-count" id="tally-before-B">0</span>
+                <button type="button" class="step-btn" aria-label="Αύξηση ψήφων Β πριν" onclick="adjustClassTally('before', 'B', 1)">+</button>
+              </div>
+            </div>
+            <div class="tally-row">
+              <span><strong>Επιλογή Γ:</strong> Αποτέλεσμα ανάπτυξης</span>
+              <div class="tally-stepper">
+                <button type="button" class="step-btn" aria-label="Μείωση ψήφων Γ πριν" onclick="adjustClassTally('before', 'C', -1)">−</button>
+                <span class="step-count" id="tally-before-C">0</span>
+                <button type="button" class="step-btn" aria-label="Αύξηση ψήφων Γ πριν" onclick="adjustClassTally('before', 'C', 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="scaffolding-callout">
+            <span class="q-level">Παρατήρηση Αποδόμησης</span>
+            <p style="font-size: 0.9375rem;">Ο σπορέας σκορπίζει τον ίδιο, ακριβώς, σπόρο παντού. Άραγε γιατί το ίδιο μήνυμα αλλού σβήνει αμέσως και αλλού πολλαπλασιάζεται εκατό φορές;</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE B1: COURTROOM OF CONCEPTS (4 SOILS) -->
+    <section id="stage-b-court" class="section-band is-tonal" aria-labelledby="stage-b1-title">
+      <div class="section-header">
+        <div class="meta-row">
+          <span class="badge-brass">Στάδιο Β΄ · Δικαστήριο Εννοιών (Διαλεκτική Αντιπαράθεση)</span>
+          <span class="kicker">Τροχός 4 Εδαφών · Λουκ. 8,5–15</span>
+        </div>
+        <h2 id="stage-b1-title" class="section-title">2. Το Δικαστήριο Εννοιών: Οι <em>Τέσσερις</em> Συνθήκες Ακρόασης</h2>
+        <p>
+          Εξετάζουμε διαλεκτικά τις τέσσερις καταστάσεις της ανθρώπινης καρδιάς. Προσοχή στη βασική παιδαγωγική αρχή: δεν δικάζουμε σταθερούς «τύπους» ανθρώπων, αλλά <strong>μεταβλητές συνθήκες ακρόασης</strong> που συναντούμε όλοι στη ζωή μας.
+        </p>
+      </div>
+
+      <div class="court-controls">
+        <span class="kicker">Επίλεξε Έδαφος ή γύρισε τον τροχό των εδαφών:</span>
+        <div class="footer-actions">
+          <button type="button" class="btn btn-secondary" onclick="rotateSoilWheel(-1)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i> Προηγούμενο Έδαφος
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="rotateSoilWheel(1)">
+            Επόμενο Έδαφος <i data-lucide="rotate-cw" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="soil-selector-tabs" role="tablist" aria-label="Τύποι εδάφους">
+        <button type="button" class="soil-tab is-active" role="tab" aria-selected="true" id="soil-tab-road" onclick="selectSoil('road')">
+          <span class="soil-tab-title">1. Παρά την οδό</span>
+          <span class="soil-tab-sub">Σκληρός, πατημένος δρόμος</span>
+        </button>
+        <button type="button" class="soil-tab" role="tab" aria-selected="false" id="soil-tab-rock" onclick="selectSoil('rock')">
+          <span class="soil-tab-title">2. Πετρώδες έδαφος</span>
+          <span class="soil-tab-sub">Ρηχή ρίζα κάτω από τον ήλιο</span>
+        </button>
+        <button type="button" class="soil-tab" role="tab" aria-selected="false" id="soil-tab-thorns" onclick="selectSoil('thorns')">
+          <span class="soil-tab-title">3. Εν μέσω ακανθών</span>
+          <span class="soil-tab-sub">Συνωστισμός &amp; μέριμνες</span>
+        </button>
+        <button type="button" class="soil-tab is-good" role="tab" aria-selected="false" id="soil-tab-good" onclick="selectSoil('good')">
+          <span class="soil-tab-title">4. Αγαθή γη</span>
+          <span class="soil-tab-sub">Βαθύ έδαφος &amp; υπομονή</span>
+        </button>
+      </div>
+
+      <div class="court-stage-grid">
+        <!-- Left: Dynamic SVG Cross-Section + Metrics -->
+        <div class="soil-diagram-card card-wrapper">
+          <div class="meta-row">
+            <h3 class="subhead" id="soil-diagram-heading">Διατομή Εδάφους: Παρά την οδό</h3>
+            <span class="badge-terracotta" id="soil-verse-badge">Λουκ. 8,5 · 8,12</span>
+          </div>
+
+          <div class="soil-svg-wrap" id="soil-svg-container" aria-label="Οπτική διατομή εδάφους και ριζών">
+            <!-- Rendered dynamically by JS -->
+          </div>
+
+          <div class="soil-metrics-bar">
+            <div class="mini-metric">
+              <span class="mini-metric-val" id="metric-root">0%</span>
+              <span class="mini-metric-lbl">Βάθος Ρίζας</span>
+            </div>
+            <div class="mini-metric">
+              <span class="mini-metric-val" id="metric-threat">Άμεση</span>
+              <span class="mini-metric-lbl">Απώλεια / Φθορά</span>
+            </div>
+            <div class="mini-metric">
+              <span class="mini-metric-val" id="metric-fruit">0×</span>
+              <span class="mini-metric-lbl">Καρποφορία</span>
+            </div>
+          </div>
+
+          <!-- 3-Column Observation Table (from UnityVR Sower Flow) -->
+          <div class="table-scroll">
+            <table class="three-col-table">
+              <thead>
+                <tr>
+                  <th>Τι φαίνεται στην εικόνα</th>
+                  <th>Τι συνέβη εσωτερικά</th>
+                  <th>Ποιο χωρίο το φωτίζει</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td id="col-visible"></td>
+                  <td id="col-happened"></td>
+                  <td id="col-verse"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Courtroom Roles & Dialectical Debate -->
+        <div class="panel-paper court-dossier">
+          <div class="meta-row">
+            <h3 class="subhead">Ακροαματική Διαδικασία Δικαστηρίου</h3>
+            <span class="kicker" id="court-explored-count">Εξετάστηκαν: 1 / 4</span>
+          </div>
+
+          <div class="role-pills" role="tablist" aria-label="Ρόλοι δικαστηρίου">
+            <button type="button" class="role-pill is-active" id="role-prosecution" onclick="selectCourtRole('prosecution')">Κατηγορία (Έλεγχος)</button>
+            <button type="button" class="role-pill" id="role-defense" onclick="selectCourtRole('defense')">Υπεράσπιση (Κατανόηση)</button>
+            <button type="button" class="role-pill" id="role-witness" onclick="selectCourtRole('witness')">Παρατηρητής (Σύγχρονο Βίωμα)</button>
+          </div>
+
+          <div class="panel-paper" style="background: var(--surface-container-low);" id="court-role-content">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="scaffolding-callout">
+            <span class="q-level">Κλιμακωτό Ερώτημα Επιπέδου 2 (Φιλοσοφικό / Διαλεκτικό)</span>
+            <p class="q-text" id="soil-level2-question"></p>
+          </div>
+
+          <div class="field-group">
+            <label for="court-note-input" class="field-label">Σημείωμα Ενόρκου για αυτή τη συνθήκη</label>
+            <input type="text" id="court-note-input" class="input-control" placeholder="Ποιο στοιχείο της στάσης αυτής θεωρείς καθοριστικό;" oninput="saveSoilNote(this.value)">
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparative Table of all 4 behaviors -->
+      <div class="panel-paper">
+        <h3 class="subhead">Συγκριτικός Πίνακας των 4 Συνθηκών Ακρόασης</h3>
+        <div class="table-scroll">
+          <table class="three-col-table">
+            <thead>
+              <tr>
+                <th>Συνθήκη Εδάφους</th>
+                <th>Κύριο Εμπόδιο</th>
+                <th>Διάρκεια &amp; Αντοχή</th>
+                <th>Υπαρξιακή Στάση</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Παρά την οδό</strong></td>
+                <td>Επιφανειακότητα, βιασύνη, πατημένη καρδιά</td>
+                <td>Μηδενική — δεν φυτρώνει καν</td>
+                <td>Κλειστή ακρόαση χωρίς διάθεση εμβάθυνσης</td>
+              </tr>
+              <tr>
+                <td><strong>Πετρώδες έδαφος</strong></td>
+                <td>Έλλειψη ρίζας &amp; υγρασίας, φόβος δοκιμασίας</td>
+                <td>Πρόσκαιρη χαρά · ξεραίνεται στον καύσωνα</td>
+                <td>Συναισθηματικός ενθουσιασμός χωρίς βάθος</td>
+              </tr>
+              <tr>
+                <td><strong>Εν μέσω ακανθών</strong></td>
+                <td>Βιοτικές μέριμνες, πλούτος, ηδονές του βίου</td>
+                <td>Αναπτύσσεται αλλά πνίγεται πριν ωριμάσει</td>
+                <td>Διχασμένη προσοχή ανάμεσα στην αλήθεια και στα πολλά</td>
+              </tr>
+              <tr>
+                <td><strong>Αγαθή γη</strong></td>
+                <td>Ξεπερνά τα εμπόδια με επιλογή &amp; καθαρότητα</td>
+                <td>Σταθερή ανάπτυξη &amp; καρποφορία <em>«ἐν ὑπομονῇ»</em></td>
+                <td>Ενεργή δεκτικότητα, καλλιέργεια και προσφορά</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE B2: DECISION TREE & CONSEQUENCE CHAIN -->
+    <section id="stage-b-tree" class="section-band" aria-labelledby="stage-b2-title">
+      <div class="section-header">
+        <div class="meta-row">
+          <span class="badge-terracotta">Στάδιο Β΄ · Προσομοίωση Επιλογών</span>
+          <span class="kicker">Δέντρο Αποφάσεων (3 Κόμβοι)</span>
+        </div>
+        <h2 id="stage-b2-title" class="section-title">3. Δέντρο Αποφάσεων &amp; <em>Αλυσίδα Συνεπειών</em></h2>
+        <p>
+          Κάθε εμπόδιο της παραβολής —η επιφανειακή βιασύνη, οι διωγμοί/δοκιμασίες και οι βιοτικές μέριμνες με τον πλούτο— θέτει τον άνθρωπο μπροστά σε ένα υπαρξιακό σταυροδρόμι. Πάρε αποφάσεις σε 3 διαδοχικά στάδια και παρακολούθησε πώς χτίζεται η αλυσίδα των συνεπειών.
+        </p>
+      </div>
+
+      <div class="decision-layout">
+        <!-- Left: Active Scenario Node -->
+        <div class="panel-paper">
+          <div class="meta-row">
+            <span class="badge-emerald" id="tree-step-badge">Κόμβος 1 από 3</span>
+            <button type="button" class="btn btn-secondary" onclick="resetDecisionTree()">
+              <i data-lucide="refresh-cw" aria-hidden="true"></i> Νέα Διαδρομή
+            </button>
+          </div>
+
+          <h3 class="subhead" id="tree-node-title"></h3>
+          <p id="tree-node-prompt"></p>
+
+          <div class="decision-choices" id="tree-choices-container">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Right: Dynamic Consequence Chain -->
+        <div class="chain-visual">
+          <div class="meta-row">
+            <h3 class="subhead">Αλυσίδα Συνεπειών</h3>
+            <span class="field-hint" id="chain-status-label">Αναμονή επιλογής…</span>
+          </div>
+          <div id="chain-nodes-container">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE B3: INTERACTIVE BALANCE SCALE -->
+    <section id="stage-b-scale" class="section-band is-tonal" aria-labelledby="stage-b3-title">
+      <div class="section-header">
+        <div class="meta-row">
+          <span class="badge-brass">Στάδιο Β΄ · Συλλογική Ζυγαριά Τάξης</span>
+          <span class="kicker">Καταγραφή Επιχειρημάτων</span>
+        </div>
+        <h2 id="stage-b3-title" class="section-title">4. Διαδραστική Ζυγαριά: Δυνάμεις <em>Καρποφορίας</em> vs. Εμπόδια</h2>
+        <p>
+          Οι μαθητές καταγράφουν θετικά στοιχεία (που καλλιεργούν την αγαθή γη) και αρνητικά στοιχεία (που σκληραίνουν ή πνίγουν τον λόγο). Πρόσθεσε έτοιμα ή δικά σου επιχειρήματα και παρατήρησε πώς γέρνει η ζυγαριά.
+        </p>
+      </div>
+
+      <!-- Visual SVG Balance Scale -->
+      <div class="scale-stage">
+        <div class="meta-row">
+          <span class="badge-emerald" id="scale-pos-score">Θετικό Βάρος: 0</span>
+          <strong id="scale-verdict-text">Η ζυγαριά βρίσκεται σε ισορροπία</strong>
+          <span class="badge-terracotta" id="scale-neg-score">Αρνητικό Βάρος: 0</span>
+        </div>
+        <div class="scale-svg-container" aria-label="Δυναμική ζυγαριά θετικών και αρνητικών στοιχείων">
+          <svg viewBox="0 0 520 200" width="100%" height="195" role="img" aria-label="Οπτική απεικόνιση ζυγαριάς">
+            <!-- Base & Pillar -->
+            <rect x="190" y="176" width="140" height="12" rx="4" fill="var(--secondary)" />
+            <rect x="254" y="42" width="12" height="136" rx="4" fill="var(--secondary)" />
+            <circle cx="260" cy="44" r="9" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
+            <!-- Rotating Beam + Pans -->
+            <g id="scale-beam-group" class="scale-beam-group" style="transform: rotate(0deg);">
+              <line x1="90" y1="44" x2="430" y2="44" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round" />
+              <!-- Left Pan: Positive (Emerald) -->
+              <line x1="90" y1="44" x2="58" y2="112" stroke="var(--outline)" stroke-width="2" />
+              <line x1="90" y1="44" x2="122" y2="112" stroke="var(--outline)" stroke-width="2" />
+              <path d="M 46 112 Q 90 134 134 112 Z" fill="var(--tertiary)" />
+              <text x="90" y="148" text-anchor="middle" fill="var(--tertiary)" font-size="13" font-weight="700">ΘΕΤΙΚΑ (+)</text>
+              <!-- Right Pan: Negative (Terracotta/Error) -->
+              <line x1="430" y1="44" x2="398" y2="112" stroke="var(--outline)" stroke-width="2" />
+              <line x1="430" y1="44" x2="462" y2="112" stroke="var(--outline)" stroke-width="2" />
+              <path d="M 386 112 Q 430 134 474 112 Z" fill="var(--error)" />
+              <text x="430" y="148" text-anchor="middle" fill="var(--error)" font-size="13" font-weight="700">ΑΡΝΗΤΙΚΑ (−)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Custom Student Argument Input Form -->
+      <div class="add-arg-form">
+        <div class="field-group">
+          <label for="arg-text-input" class="field-label">Νέο στοιχείο / παρατήρηση μαθητή</label>
+          <input type="text" id="arg-text-input" class="input-control" placeholder="π.χ. Προσωπική σιωπή και στοχασμός, ή άγχος για αποδοχή...">
+        </div>
+        <div class="field-group">
+          <label for="arg-side-select" class="field-label">Κατηγορία</label>
+          <select id="arg-side-select" class="select-control">
+            <option value="pos">Θετικό στοιχείο (Ενισχύει)</option>
+            <option value="neg">Αρνητικό στοιχείο (Εμποδίζει)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="arg-weight-select" class="field-label">Βαρύτητα</label>
+          <select id="arg-weight-select" class="select-control">
+            <option value="1">Ήπιο (1)</option>
+            <option value="2" selected>Σημαντικό (2)</option>
+            <option value="3">Καθοριστικό (3)</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="addCustomArgument()">
+          <i data-lucide="plus" aria-hidden="true"></i> Προσθήκη
+        </button>
+      </div>
+      <div id="scale-feedback" class="inline-feedback"></div>
+
+      <!-- Two Columns: Positive & Negative Lists + Quick Presets -->
+      <div class="scale-columns">
+        <div class="scale-col is-pos">
+          <div class="meta-row">
+            <h3 class="subhead" style="color: var(--tertiary); display: inline-flex; align-items: center; gap: var(--space-xs);">
+              <i data-lucide="thumbs-up" aria-hidden="true"></i> Θετικά Στοιχεία (Αγαθή Γη)
+            </h3>
+            <span class="badge-emerald" id="pos-count-pill">0 στοιχεία</span>
+          </div>
+          <p class="field-hint">Γρήγορη προσθήκη παρατηρήσεων τάξης:</p>
+          <div class="chip-wrap" id="pos-presets"></div>
+          <ul class="argument-list" id="pos-argument-list" aria-label="Λίστα θετικών στοιχείων"></ul>
+        </div>
+
+        <div class="scale-col is-neg">
+          <div class="meta-row">
+            <h3 class="subhead" style="color: var(--error); display: inline-flex; align-items: center; gap: var(--space-xs);">
+              <i data-lucide="thumbs-down" aria-hidden="true"></i> Αρνητικά Στοιχεία (Εμπόδια)
+            </h3>
+            <span class="badge-terracotta" id="neg-count-pill">0 στοιχεία</span>
+          </div>
+          <p class="field-hint">Γρήγορη προσθήκη παρατηρήσεων τάξης:</p>
+          <div class="chip-wrap" id="neg-presets"></div>
+          <ul class="argument-list" id="neg-argument-list" aria-label="Λίστα αρνητικών στοιχείων"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE C: JURY VERDICT & THEOLOGICAL SYNTHESIS -->
+    <section id="stage-c" class="section-band" aria-labelledby="stage-c-title">
+      <div class="section-header">
+        <div class="meta-row">
+          <span class="badge-emerald">Στάδιο Γ΄ · Βιβλική &amp; Πατερική Προσέγγιση</span>
+          <span class="kicker">Η Θεολογική Ανατροπή</span>
+        </div>
+        <h2 id="stage-c-title" class="section-title">5. Ετυμηγορία Ενόρκων &amp; <em>Θεολογική Σύνθεση</em></h2>
+        <p>
+          Ύστερα από την εξέταση των εδαφών, τη διαδρομή επιλογών και τη ζύγιση των επιχειρημάτων, οι ένορκοι εκδίδουν την τελική ετυμηγορία τους. Εδώ αποκαλύπτεται η θεολογική ανατροπή της παραβολής: η καρποφορία δεν είναι φυσικός καταναγκασμός, αλλά ελεύθερη πνευματική δεκτικότητα <em>«εν υπομονή»</em>.
+        </p>
+      </div>
+
+      <div class="scaffolding-callout">
+        <span class="q-level">Κλιμακωτό Ερώτημα Επιπέδου 3 (Θεολογικό / Υπαρξιακό)</span>
+        <p class="q-text">«Αν ο Σπορέας δεν επιλέγει προνομιακά εδάφη, αλλά σκορπίζει τον λόγο παντού, πώς μεταμορφώνεται η ευθύνη μας από φόβο αποτυχίας σε ελεύθερη καλλιέργεια υπομονής και δεκτικότητας;»</p>
+      </div>
+
+      <!-- Jury Verdict Selection -->
+      <div class="panel-paper">
+        <h3 class="subhead">Α. Η Ετυμηγορία των Ενόρκων</h3>
+        <p class="field-hint">Επίλεξε το συμπέρασμα που εκφράζει καλύτερα την κρίση της ομάδας σου:</p>
+        <div class="verdict-grid" role="radiogroup" aria-label="Επιλογή ετυμηγορίας ενόρκων">
+          <button type="button" class="verdict-card" id="verdict-opt-1" onclick="selectVerdict('1')">
+            <span class="kicker">Ετυμηγορία 01</span>
+            <strong>Η κρίση είναι κάλεσμα καλλιέργειας, όχι καταδίκη</strong>
+            <span class="field-hint">Το έδαφος της καρδιάς δεν είναι αμετάβλητη μοίρα: η πέτρα σπάει, τα αγκάθια καθαρίζονται, ο δρόμος οργώνεται.</span>
+          </button>
+          <button type="button" class="verdict-card" id="verdict-opt-2" onclick="selectVerdict('2')">
+            <span class="kicker">Ετυμηγορία 02</span>
+            <strong>Η αληθινή ελευθερία απαιτεί ρίζα και υπομονή</strong>
+            <span class="field-hint">Όποιος κυνηγά μόνο τη στιγμιαία χαρά μένει άρριζος. Ο καρπός ωριμάζει μέσα από την αντοχή στον χρόνο.</span>
+          </button>
+          <button type="button" class="verdict-card" id="verdict-opt-3" onclick="selectVerdict('3')">
+            <span class="kicker">Ετυμηγορία 03</span>
+            <strong>Η δεκτικότητα νικά τον εγωκεντρισμό και τις μέριμνες</strong>
+            <span class="field-hint">Τα αγκάθια του πλούτου και της βιασύνης πνίγουν τη ζωή όταν αντικαθιστούν την αγάπη με την αυτοαναφορικότητα.</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Theological / Patristic Pillars -->
+      <div class="patristic-cards">
+        <article class="patristic-card">
+          <span class="badge-terracotta">1. Η Θεία Κένωση του Σπορέως</span>
+          <h3 class="subhead">Αγαπητική προσφορά χωρίς αποκλεισμούς</h3>
+          <p style="font-size: 0.9375rem;">
+            Κατά τους Πατέρες (π.χ. Ιωάννης Χρυσόστομος), ένας γεωργός θα απέφευγε να σπείρει στον δρόμο ή στα αγκάθια. Ο Θεός όμως «σπέρνει» σε όλους με γενναιοδωρία, σεβόμενος απολύτως την ανθρώπινη ελευθερία και δίνοντας σε κάθε καρδιά τη δυνατότητα μεταστροφής.
+          </p>
+        </article>
+        <article class="patristic-card">
+          <span class="badge-brass">2. Υπομονή vs. Επιφανειακή Χαρά</span>
+          <h3 class="subhead">Η πνευματική ωρίμανση στον χρόνο</h3>
+          <p style="font-size: 0.9375rem;">
+            Η παραβολή ξεχωρίζει τη «χαρά της στιγμής» (πετρώδες έδαφος) από την καρποφορία <em>«ἐν ὑπομονῇ»</em> (Λουκ. 8,15). Η υπομονή δεν είναι παθητική αναμονή, αλλά σταθερή προσήλωση όταν φυσούν οι άνεμοι των δοκιμασιών.
+          </p>
+        </article>
+        <article class="patristic-card">
+          <span class="badge-emerald">3. Πνευματική Δεκτικότητα</span>
+          <h3 class="subhead">Η ανατροπή της φύσης από την ελευθερία</h3>
+          <p style="font-size: 0.9375rem;">
+            Στη φύση το πετρώδες έδαφος δεν μπορεί να γίνει εύφορο από μόνο του. Στον άνθρωπο όμως η «καλὴ καὶ ἀγαθὴ καρδία» είναι έργο συνεχούς ελευθερίας, νήψης και αποκάθαρσης από τις μέριμνες.
+          </p>
+        </article>
+      </div>
+
+      <!-- Second Vote & Before/After Comparison -->
+      <div class="dilemma-layout">
+        <div class="panel-paper">
+          <h3 class="subhead">Β. Δεύτερη Ψηφοφορία (Μετά το Δικαστήριο)</h3>
+          <p class="field-hint">Μετά την εξερεύνηση των 4 εδαφών και των συνεπειών, ποια είναι τώρα η στάση σου στο αρχικό ερώτημα;</p>
+          <div class="vote-options" role="radiogroup" aria-label="Δεύτερη επιλογή ψηφοφορίας">
+            <button type="button" class="vote-option-btn" id="vote-after-A" onclick="selectFinalVote('A')">
+              <span class="vote-letter">Α</span>
+              <div><strong>Η πορεία του σπόρου</strong></div>
+            </button>
+            <button type="button" class="vote-option-btn" id="vote-after-B" onclick="selectFinalVote('B')">
+              <span class="vote-letter">Β</span>
+              <div><strong>Οι συνθήκες των διαφορετικών εδαφών</strong></div>
+            </button>
+            <button type="button" class="vote-option-btn" id="vote-after-C" onclick="selectFinalVote('C')">
+              <span class="vote-letter">Γ</span>
+              <div><strong>Το αποτέλεσμα της ανάπτυξης («εν υπομονή»)</strong></div>
+            </button>
+          </div>
+          <div class="class-tally-box">
+            <span class="field-label">Ψήφοι Τάξης (Μετά τη Συζήτηση)</span>
+            <div class="tally-row">
+              <span>Επιλογή Α</span>
+              <div class="tally-stepper">
+                <button type="button" class="step-btn" aria-label="Μείωση ψήφων Α μετά" onclick="adjustClassTally('after', 'A', -1)">−</button>
+                <span class="step-count" id="tally-after-A">0</span>
+                <button type="button" class="step-btn" aria-label="Αύξηση ψήφων Α μετά" onclick="adjustClassTally('after', 'A', 1)">+</button>
+              </div>
+            </div>
+            <div class="tally-row">
+              <span>Επιλογή Β</span>
+              <div class="tally-stepper">
+                <button type="button" class="step-btn" aria-label="Μείωση ψήφων Β μετά" onclick="adjustClassTally('after', 'B', -1)">−</button>
+                <span class="step-count" id="tally-after-B">0</span>
+                <button type="button" class="step-btn" aria-label="Αύξηση ψήφων Β μετά" onclick="adjustClassTally('after', 'B', 1)">+</button>
+              </div>
+            </div>
+            <div class="tally-row">
+              <span>Επιλογή Γ</span>
+              <div class="tally-stepper">
+                <button type="button" class="step-btn" aria-label="Μείωση ψήφων Γ μετά" onclick="adjustClassTally('after', 'C', -1)">−</button>
+                <span class="step-count" id="tally-after-C">0</span>
+                <button type="button" class="step-btn" aria-label="Αύξηση ψήφων Γ μετά" onclick="adjustClassTally('after', 'C', 1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-paper">
+          <h3 class="subhead">Σύγκριση Τάξης: Πριν vs. Μετά</h3>
+          <p class="field-hint" id="personal-shift-note">Επίλεξε τόσο την αρχική όσο και την τελική ψήφο σου για να καταγραφεί η μετατόπιση άποψης.</p>
+          <div class="poll-comparison-bars" id="poll-comparison-bars">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="field-group">
+            <label for="final-shift-reason" class="field-label">Τι επηρέασε την απόφασή μου (κράτησα ή άλλαξα άποψη;)</label>
+            <textarea id="final-shift-reason" class="textarea-control" placeholder="Ποιο στοιχείο από το Δικαστήριο Εννοιών, το Δέντρο Αποφάσεων ή τη Ζυγαριά άλλαξε τη ματιά σου;" oninput="saveShiftReason(this.value)"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Theological Synthesis Cloze Exercise -->
+      <div class="synthesis-box">
+        <div class="meta-row">
+          <h3 class="subhead">Γ. Συνθέτουμε τη Θεολογική Ερμηνεία</h3>
+          <button type="button" class="btn btn-secondary" onclick="clearSynthesisSlots()">Καθαρισμός Κενών</button>
+        </div>
+        <p class="field-hint">Πάτησε μια λέξη από την Τράπεζα Λέξεων για να συμπληρώσεις το επόμενο κενό (ή πάτησε πάνω σε συμπληρωμένο κενό για να το αφαιρέσεις):</p>
+
+        <p class="cloze-paragraph" id="cloze-paragraph">
+          Ο Σπορέας χαρίζει απλόχερα τον λόγο σε κάθε άνθρωπο, δείχνοντας ότι καθοριστικές δεν είναι οι σταθερές ταμπέλες, αλλά οι
+          <button type="button" class="cloze-slot" id="slot-0" onclick="clearSlot(0)">[1]</button>
+          ακρόασης. Στον δρόμο ο λόγος χάνεται από τη βιασύνη, ενώ στο πετρώδες έδαφος μαραίνεται επειδή του λείπει η βαθιά
+          <button type="button" class="cloze-slot" id="slot-1" onclick="clearSlot(1)">[2]</button>.
+          Αντίστοιχα, οι βιοτικές
+          <button type="button" class="cloze-slot" id="slot-2" onclick="clearSlot(2)">[3]</button>
+          και ο πλούτος λειτουργούν σαν αγκάθια που πνίγουν τη ζωή. Όμως η ελεύθερη πνευματική
+          <button type="button" class="cloze-slot" id="slot-3" onclick="clearSlot(3)">[4]</button>
+          μεταμορφώνει τον άνθρωπο σε αγαθή
+          <button type="button" class="cloze-slot" id="slot-4" onclick="clearSlot(4)">[5]</button>,
+          όπου ο λόγος ωριμάζει με σταθερή
+          <button type="button" class="cloze-slot" id="slot-5" onclick="clearSlot(5)">[6]</button>
+          και αποδίδει πλούσια
+          <button type="button" class="cloze-slot" id="slot-6" onclick="clearSlot(6)">[7]</button>.
+        </p>
+
+        <div class="chip-wrap" id="word-bank-container" aria-label="Τράπεζα λέξεων σύνθεσης"></div>
+        <div class="footer-actions">
+          <button type="button" class="btn btn-emerald" onclick="checkSynthesis()">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i> Έλεγχος Σύνθεσης
+          </button>
+        </div>
+        <div id="synthesis-feedback" class="inline-feedback"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER & SOURCES -->
+    <footer class="footer-bar">
+      <div>
+        <strong>Πηγές &amp; Μεθοδολογία:</strong> Οδηγός «Παιδαγωγική Μεθοδολογία: Κλιμακωτά Ερωτήματα &amp; Τριπλή Υπαρξιακή Προσέγγιση», κατάλογος «MindPalaceVR — Ο Σπορέας (Λουκ. 8,5–15)» και Πατερικές ερμηνείες (Ιωάννης Χρυσόστομος).
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="btn btn-secondary" onclick="exportWorksheet()">
+          <i data-lucide="download" aria-hidden="true"></i> Εξαγωγή Φύλλου Εργασίας
+        </button>
+        <button type="button" class="btn btn-danger-outline" id="reset-all-btn" onclick="resetAllState(this)">
+          <i data-lucide="trash-2" aria-hidden="true"></i> Επαναφορά Όλων
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ===========================
+       1. DATA DEFINITIONS (Backticks for safety)
+       =========================== */
+    const SOILS = {
+      road: {
+        id: `road`,
+        title: `1. Παρά την οδό`,
+        verseBadge: `Λουκ. 8,5 · 8,12`,
+        rootDepth: `0%`,
+        threat: `Άμεση`,
+        fruit: `0×`,
+        visible: `Ο σπόρος πέφτει πάνω σε σκληρό, πατημένο δρόμο. Δεν καλύπτεται από χώμα και έρχονται τα πουλιά και τον τρώνε.`,
+        happened: `Η καρδιά είναι κλειστή από βιασύνη, προκατάληψη ή θόρυβο. Ο λόγος ακούγεται επιδερμικά και χάνεται πριν καν ριζώσει.`,
+        verseText: `«οἱ δὲ παρὰ τὴν ὁδὸν εἰσὶν οἱ ἀκούσαντες, εἶτα ἔρχεται ὁ διάβολος καὶ αἴρει τὸν λόγον ἀπὸ τῆς καρδίας αὐτῶν» (Λουκ. 8,12).`,
+        prosecution: `Κατηγορία (Έλεγχος): Η συνήθεια και η πνευματική αδιαφορία έχουν «πατήσει» την καρδιά σαν πολυσύχναστο δρόμο. Δεν δίνεται ούτε ένας ελάχιστος χώρος σιωπής για να αναπνεύσει η αλήθεια.`,
+        defense: `Υπεράσπιση (Κατανόηση): Ο σύγχρονος άνθρωπος βομβαρδίζεται από αμέτρητα ερεθίσματα, ειδοποιήσεις και υποχρεώσεις. Η επιφανειακή ακρόαση συχνά ξεκινά από κούραση, όχι από κακή πρόθεση.`,
+        witness: `Παρατηρητής (Σύγχρονο Βίωμα): Θυμήσου μια σημαντική συμβουλή ή μάθημα που άκουσες βιαστικά κοιτώντας το κινητό σου — λίγη ώρα μετά δεν θυμόσουν ούτε το νόημά του.`,
+        level2Question: `«Πώς η συνεχής διάσπαση της προσοχής μετατρέπει την ελεύθερη κρίση μας σε παθητική διέλευση πληροφοριών;»`
+      },
+      rock: {
+        id: `rock`,
+        title: `2. Πετρώδες έδαφος`,
+        verseBadge: `Λουκ. 8,6 · 8,13`,
+        rootDepth: `25%`,
+        threat: `Καύσωνας`,
+        fruit: `0×`,
+        visible: `Ο σπόρος φυτρώνει γρήγορα σε λεπτό στρώμα χώματος πάνω από πέτρα, αλλά η διατομή δείχνει ρηχή ρίζα που ξεραίνεται μόλις βγει ο ήλιος.`,
+        happened: `Υπάρχει στιγμιαίος ενθουσιασμός και συναισθηματική χαρά, χωρίς όμως εσωτερικό βάθος. Στην πρώτη δοκιμασία ή χλευασμό, η πίστη υποχωρεί.`,
+        verseText: `«οἱ δὲ ἐπὶ τῆς πέτρας οἳ ὅταν ἀκούσωσι μετὰ χαρᾶς δέχονται τὸν λόγον, καὶ οὗτοι ῥίζαν οὐκ ἔχουσιν... ἐν καιρῷ πειρασμοῦ ἀφίστανται» (Λουκ. 8,13).`,
+        prosecution: `Κατηγορία (Έλεγχος): Συγχέεται η εύκολη συγκίνηση με τη βαθιά πεποίθηση. Μόλις η αλήθεια ζητήσει κόπο, θυσία ή αντίσταση στην πίεση της παρέας, εγκαταλείπεται αμέσως.`,
+        defense: `Υπεράσπιση (Κατανόηση): Ο φόβος της απόρριψης και των δυσκολιών είναι ανθρώπινος. Η αρχική χαρά ήταν αληθινή, απλώς δεν πρόλαβε να γίνει σταθερή συνήθεια ζωής.`,
+        witness: `Παρατηρητής (Σύγχρονο Βίωμα): Ένας μαθητής ενθουσιάζεται με μια αξία (π.χ. ειλικρίνεια ή στήριξη ενός αδύναμου), αλλά σιωπά μόλις φοβηθεί την ειρωνεία των υπολοίπων.`,
+        level2Question: `«Γιατί ο ενθουσιασμός χωρίς εσωτερική ρίζα μοιάζει δυνατός στην αρχή, αλλά αποδεικνύεται πιο εύθραυστος από τη σιωπηλή αντοχή;»`
+      },
+      thorns: {
+        id: `thorns`,
+        title: `3. Εν μέσω ακανθών`,
+        verseBadge: `Λουκ. 8,7 · 8,14`,
+        rootDepth: `55%`,
+        threat: `Συμπνιγμός`,
+        fruit: `Ατελής`,
+        visible: `Το φυτό μεγαλώνει κανονικά, όμως γύρω του υψώνονται πυκνά αγκάθια που του κλέβουν το νερό, το φως και τον χώρο.`,
+        happened: `Ο άνθρωπος δεν απορρίπτει την αλήθεια· απλώς αφήνει τις βιοτικές μέριμνες, το κυνήγι του πλούτου και τις επιφανειακές ηδονές να την πνίξουν.`,
+        verseText: `«ὑπὸ μεριμνῶν καὶ πλούτου καὶ ἡδονῶν τοῦ βίου πορευόμενοι συμπνίγονται καὶ οὐ τελεσφοροῦσι» (Λουκ. 8,14).`,
+        prosecution: `Κατηγορία (Έλεγχος): Εδώ η παγίδα είναι ύπουλη: δεν υπάρχει άρνηση, υπάρχει διχασμός. Θέλουμε και την αλήθεια και όλα όσα γεμίζουν τη ζωή με άγχος, επίδειξη και κτήση.`,
+        defense: `Υπεράσπιση (Κατανόηση): Η φροντίδα για την επιβίωση και το μέλλον είναι αναγκαία. Το πρόβλημα αρχίζει όταν η μέριμνα γίνεται αγωνιώδης κυριαρχία που δεν αφήνει χώρο για τίποτε άλλο.`,
+        witness: `Παρατηρητής (Σύγχρονο Βίωμα): Όταν η επιτυχία, οι αγορές, το κύρος και η συνεχή διασκέδαση γεμίζουν κάθε ώρα μας, η προσφορά στον συνάνθρωπο αναβάλλεται διαρκώς «για αύριο».`,
+        level2Question: `«Μπορούν οι "βιοτικές μέριμνες" και ο πλούτος να γίνουν αόρατα δεσμά που στερούν την ελευθερία της συνείδησής μας;»`
+      },
+      good: {
+        id: `good`,
+        title: `4. Αγαθή γη`,
+        verseBadge: `Λουκ. 8,8 · 8,15`,
+        rootDepth: `100%`,
+        threat: `Καθαρισμένη`,
+        fruit: `100×`,
+        visible: `Ο σπόρος πέφτει σε βαθύ, καλλιεργημένο χώμα, ριζώνει δυνατά, αντέχει στις αλλαγές του καιρού και οδηγεί σε πλούσια συγκομιδή.`,
+        happened: `Η καρδιά ακούει με καθαρή πρόθεση, συγκρατεί τον λόγο μέσα της, τον επεξεργάζεται και καρποφορεί με υπομονή στον χρόνο.`,
+        verseText: `«οἵτινες ἐν καρδίᾳ καλῇ καὶ ἀγαθῇ ἀκούσαντες τὸν λόγον κατέχουσι καὶ καρποφοροῦσιν ἐν ὑπομονῇ» (Λουκ. 8,15).`,
+        prosecution: `Κατηγορία (Έλεγχος της αυταπάτης): Ακόμη και η αγαθή γη δεν καρποφορεί χωρίς κόπο· αν σταματήσει να καλλιεργείται, κινδυνεύει ξανά να χορταριάσει.`,
+        defense: `Υπεράσπιση (Τεκμηρίωση): Η «καλή και αγαθή καρδιά» δεν είναι προνόμιο λίγων· είναι αποτέλεσμα διαρκούς επιλογής να κρατάς τον λόγο ζωντανό μέσα από πράξεις αγάπης και συνέπειας.`,
+        witness: `Παρατηρητής (Σύγχρονο Βίωμα): Κάποιος ακούει μια αλήθεια, τη μελετά, την εφαρμόζει σταθερά στις μικρές καθημερινές επιλογές και γίνεται στήριγμα για τους γύρω του.`,
+        level2Question: `«Πώς η "υπομονή" μετατρέπει μια ιδέα από απλή θεωρία σε πράξη ζωής που ωφελεί και τους άλλους;»`
+      }
+    };
+
+    const SOIL_ORDER = [`road`, `rock`, `thorns`, `good`];
+
+    const DECISION_NODES = {
+      1: {
+        stepLabel: `Κόμβος 1 από 3 · Η Στιγμή της Ακρόασης & οι Μέριμνες`,
+        title: `Ένας λόγος αλήθειας αγγίζει τη συνείδησή σου`,
+        prompt: `Σε μια συζήτηση συνειδητοποιείς μια αλήθεια που σου δείχνει ότι χρειάζεται να αλλάξεις στάση απέναντι σε έναν άνθρωπο που αδικήθηκε. Όμως το πρόγραμμά σου είναι γεμάτο υποχρεώσεις και άγχη. Τι επιλέγεις;`,
+        options: [
+          {
+            label: `Το προσπερνώ γρήγορα — δεν έχω χρόνο τώρα`,
+            desc: `Παρά την οδό: αφήνω τη βιασύνη να σβήσει τη σκέψη πριν προλάβει να με απασχολήσει.`,
+            outcomeTitle: `Επιλογή Βιασύνης (Παρά την οδό)`,
+            outcomeDetail: `Η σκέψη μένει στην επιφάνεια και χάνεται μέσα στον θόρυβο της ημέρας. Δεν αλλάζει τίποτα στην πράξη.`,
+            type: `risk`,
+            nextNode: 2
+          },
+          {
+            label: `Ενθουσιάζομαι στιγμιαία, αλλά το αναβάλλω`,
+            desc: `Πετρώδης παρόρμηση: υπόσχομαι στον εαυτό μου να το δω αργότερα, χωρίς συγκεκριμένο βήμα.`,
+            outcomeTitle: `Επιφανειακός Ενθουσιασμός`,
+            outcomeDetail: `Νιώθεις μια πρόσκαιρη ικανοποίηση ότι «συμφώνησες με το σωστό», αλλά δεν έριξες ρίζα.`,
+            type: `risk`,
+            nextNode: 2
+          },
+          {
+            label: `Σταματώ για λίγο, το κρατώ μέσα μου και σχεδιάζω πράξη`,
+            desc: `Καλλιέργεια εδάφους: δίνω χώρο σιωπής στον λόγο και αναλαμβάνω ευθύνη.`,
+            outcomeTitle: `Ενεργή Δεκτικότητα (Βάθος)`,
+            outcomeDetail: `Ο λόγος καλύπτεται με φροντίδα και αρχίζει να ριζώνει στη συνείδηση.`,
+            type: `positive`,
+            nextNode: 2
+          }
+        ]
+      },
+      2: {
+        stepLabel: `Κόμβος 2 από 3 · Διωγμοί, Κριτική & Δοκιμασία`,
+        title: `Έρχεται η πίεση του περιβάλλοντος («ο καύσωνας»)`,
+        prompt: `Η στάση που πήρες ενοχλεί μια παρέα ή φέρνει ειρωνικά σχόλια και δυσκολίες. Η επιλογή της αλήθειας έχει τώρα κόστος. Πώς αντιδράς;`,
+        options: [
+          {
+            label: `Υποχωρώ αμέσως για να μην χαλάσω την εικόνα μου`,
+            desc: `Πετρώδες έδαφος: στον καιρό της δοκιμασίας προτιμώ την αποδοχή από τη συνέπεια.`,
+            outcomeTitle: `Ξήρανση στον Καύσωνα (Πέτρα)`,
+            outcomeDetail: `Η έλλειψη βαθιάς ρίζας φανερώνεται. Η στάση καταρρέει μπροστά στον φόβο της κριτικής.`,
+            type: `risk`,
+            nextNode: 3
+          },
+          {
+            label: `Μένω σταθερός/ή με πραότητα και υπομονή`,
+            desc: `Βαθιά ρίζα: αντέχω την πίεση χωρίς θυμό, μένοντας πιστός/ή σε όσα αναγνώρισα ως αληθινά.`,
+            outcomeTitle: `Αντοχή στη Δοκιμασία (Υπομονή)`,
+            outcomeDetail: `Η κρίση γίνεται αφορμή να δυναμώσει η εσωτερική ελευθερία και η σταθερότητα.`,
+            type: `positive`,
+            nextNode: 3
+          }
+        ]
+      },
+      3: {
+        stepLabel: `Κόμβος 3 από 3 · Πλούτος, Απολαύσεις & Βιοτικές Μέριμνες`,
+        title: `Η γοητεία της άνεσης και του «φαίνεσθαι»`,
+        prompt: `Αφού πέρασε η πρώτη κρίση, εμφανίζονται νέες ευκαιρίες για προσωπικό όφελος, κατανάλωση, άνεση και διαρκή απασχόληση με τα υλικά. Πώς διαχειρίζεσαι τα «αγκάθια»;`,
+        options: [
+          {
+            label: `Αφήνω το άγχος της επιτυχίας και της απόλαυσης να γίνουν προτεραιότητα`,
+            desc: `Αγκάθια: δεν απορρίπτω το καλό, αλλά του αφήνω ελάχιστο χώρο ανάμεσα στα πολλά.`,
+            outcomeTitle: `Συμπνιγμός από τα Αγκάθια`,
+            outcomeDetail: `Η ζωή γεμίζει με άγχη, κτήση και διάσπαση. Η αλήθεια μένει άκαρπη, πνιγμένη από τα δευτερεύοντα.`,
+            type: `risk`,
+            nextNode: null
+          },
+          {
+            label: `Βάζω όριο στις μέριμνες και μετατρέπω τα αγαθά σε προσφορά`,
+            desc: `Αγαθή γη: ξεκαθαρίζω τι αξίζει πραγματικά και καρποφορώ με υπομονή.`,
+            outcomeTitle: `Καρποφορία Εκατονταπλάσια (Αγαθή Γη)`,
+            outcomeDetail: `Η αλήθεια δεν μένει ιδέα· γίνεται πράξη αγάπης, εσωτερική ειρήνη και καρπός που τρέφει και τους άλλους.`,
+            type: `positive`,
+            nextNode: null
+          }
+        ]
+      }
+    };
+
+    const PRESET_POS = [
+      { text: `Υπομονή στις δυσκολίες`, weight: 3 },
+      { text: `Εσωτερική σιωπή και ακρόαση`, weight: 2 },
+      { text: `Συνέπεια λόγων και πράξεων`, weight: 3 },
+      { text: `Διάθεση αυτοκριτικής`, weight: 2 }
+    ];
+
+    const PRESET_NEG = [
+      { text: `Βιοτικές μέριμνες & διαρκές άγχος`, weight: 3 },
+      { text: `Φόβος της κριτικής (πέτρα)`, weight: 2 },
+      { text: `Επιφανειακή βιασύνη (δρόμος)`, weight: 2 },
+      { text: `Κυνήγι πλούτου και εντυπώσεων`, weight: 3 }
+    ];
+
+    const CLOZE_ANSWERS = [
+      `συνθήκες`,
+      `ρίζα`,
+      `μέριμνες`,
+      `δεκτικότητα`,
+      `γη`,
+      `υπομονή`,
+      `καρποφορία`
+    ];
+
+    const WORD_BANK = [
+      `υπομονή`,
+      `μέριμνες`,
+      `συνθήκες`,
+      `καρποφορία`,
+      `δεκτικότητα`,
+      `ρίζα`,
+      `γη`
+    ];
+
+    /* ===========================
+       2. APPLICATION STATE
+       =========================== */
+    let appState = {
+      voteBefore: null,
+      initialRationale: ``,
+      classTally: {
+        before: { A: 0, B: 0, C: 0 },
+        after: { A: 0, B: 0, C: 0 }
+      },
+      activeSoil: `road`,
+      activeRole: `prosecution`,
+      exploredSoils: [`road`],
+      soilNotes: { road: ``, rock: ``, thorns: ``, good: `` },
+      treeStep: 1,
+      treeHistory: [],
+      treeCompleted: false,
+      scaleArgs: [
+        { id: `init-1`, side: `pos`, text: `Καθαρή πρόθεση ακρόασης («καρδία ἀγαθή»)`, weight: 2 },
+        { id: `init-2`, side: `neg`, text: `Βιοτικές μέριμνες και άγχος της καθημερινότητας`, weight: 2 }
+      ],
+      verdict: null,
+      voteAfter: null,
+      shiftReason: ``,
+      synthesisSlots: [null, null, null, null, null, null, null],
+      synthesisChecked: false
+    };
+
+    let persistTimeout = null;
+
+    function schedulePersist() {
+      if (persistTimeout) clearTimeout(persistTimeout);
+      persistTimeout = setTimeout(async function () {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          try {
+            await window.notebookAppApi.setAppState(appState);
+          } catch (err) {
+            /* Graceful fallback in standalone viewer */
+          }
+        }
+      }, 150);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    /* ===========================
+       3. PROGRESS & SCAFFOLDING
+       =========================== */
+    function updateProgressUI() {
+      let completedStations = 0;
+      if (appState.voteBefore) completedStations += 1;
+      if (appState.exploredSoils.length >= 4) completedStations += 1;
+      if (appState.treeCompleted) completedStations += 1;
+      if (appState.scaleArgs.length >= 3) completedStations += 1;
+      if (appState.verdict && appState.voteAfter) completedStations += 1;
+
+      const badge = document.getElementById(`global-progress-badge`);
+      if (badge) {
+        badge.textContent = `Πρόοδος: ${completedStations} / 5 Σταθμοί`;
+      }
+
+      const s1 = document.getElementById(`scaffold-1`);
+      const s2 = document.getElementById(`scaffold-2`);
+      const s3 = document.getElementById(`scaffold-3`);
+      if (s1 && s2 && s3) {
+        s1.className = `scaffold-step ${appState.voteBefore ? `is-done` : `is-active`}`;
+        const stageBDone = appState.exploredSoils.length >= 4 && appState.treeCompleted;
+        s2.className = `scaffold-step ${stageBDone ? `is-done` : (appState.voteBefore ? `is-active` : ``)}`;
+        const stageCDone = Boolean(appState.verdict && appState.voteAfter);
+        s3.className = `scaffold-step ${stageCDone ? `is-done` : (stageBDone ? `is-active` : ``)}`;
+      }
+    }
+
+    /* ===========================
+       4. STAGE A: VOTES & TALLY
+       =========================== */
+    function selectInitialVote(choice) {
+      appState.voteBefore = choice;
+      renderVotes();
+      const statusEl = document.getElementById(`stage-a-status`);
+      if (statusEl) {
+        statusEl.textContent = `Η αρχική επιλογή (${choice}) καταγράφηκε. Προχώρησε στο Δικαστήριο Εννοιών για να τη δοκιμάσεις.`;
+        statusEl.className = `inline-feedback is-visible is-ok`;
+      }
+      updateProgressUI();
+      schedulePersist();
+    }
+
+    function saveInitialRationale(val) {
+      appState.initialRationale = val;
+      schedulePersist();
+    }
+
+    function selectFinalVote(choice) {
+      appState.voteAfter = choice;
+      renderVotes();
+      renderPollComparison();
+      updateProgressUI();
+      schedulePersist();
+    }
+
+    function saveShiftReason(val) {
+      appState.shiftReason = val;
+      schedulePersist();
+    }
+
+    function adjustClassTally(phase, option, delta) {
+      if (!appState.classTally[phase]) return;
+      const current = appState.classTally[phase][option] || 0;
+      const next = Math.max(0, current + delta);
+      appState.classTally[phase][option] = next;
+      renderClassTally();
+      renderPollComparison();
+      schedulePersist();
+    }
+
+    function renderVotes() {
+      [`A`, `B`, `C`].forEach(function (opt) {
+        const bBtn = document.getElementById(`vote-before-${opt}`);
+        if (bBtn) bBtn.classList.toggle(`is-selected`, appState.voteBefore === opt);
+        const aBtn = document.getElementById(`vote-after-${opt}`);
+        if (aBtn) aBtn.classList.toggle(`is-selected`, appState.voteAfter === opt);
+      });
+      const ratEl = document.getElementById(`initial-rationale`);
+      if (ratEl && ratEl.value !== appState.initialRationale) {
+        ratEl.value = appState.initialRationale;
+      }
+      const shiftEl = document.getElementById(`final-shift-reason`);
+      if (shiftEl && shiftEl.value !== appState.shiftReason) {
+        shiftEl.value = appState.shiftReason;
+      }
+    }
+
+    function renderClassTally() {
+      [`before`, `after`].forEach(function (phase) {
+        [`A`, `B`, `C`].forEach(function (opt) {
+          const el = document.getElementById(`tally-${phase}-${opt}`);
+          if (el) el.textContent = String(appState.classTally[phase][opt] || 0);
+        });
+      });
+    }
+
+    function renderPollComparison() {
+      const noteEl = document.getElementById(`personal-shift-note`);
+      if (noteEl) {
+        if (appState.voteBefore && appState.voteAfter) {
+          if (appState.voteBefore === appState.voteAfter) {
+            noteEl.textContent = `Διατήρησες την επιλογή (${appState.voteAfter}) από την αρχή έως το τέλος — εξήγησε παρακάτω ποιο τεκμήριο τη στήριξε.`;
+          } else {
+            noteEl.textContent = `Μετατόπιση άποψης: από την επιλογή (${appState.voteBefore}) στην επιλογή (${appState.voteAfter}) ύστερα από τη συζήτηση!`;
+          }
+        } else {
+          noteEl.textContent = `Επίλεξε τόσο την αρχική όσο και την τελική ψήφο σου για να καταγραφεί η μετατόπιση άποψης.`;
+        }
+      }
+
+      const container = document.getElementById(`poll-comparison-bars`);
+      if (!container) return;
+
+      const b = appState.classTally.before;
+      const a = appState.classTally.after;
+      const totalBefore = (b.A + b.B + b.C) || 0;
+      const totalAfter = (a.A + a.B + a.C) || 0;
+
+      const labels = {
+        A: `Α. Πορεία σπόρου`,
+        B: `Β. Συνθήκες εδαφών`,
+        C: `Γ. Αποτέλεσμα ανάπτυξης`
+      };
+
+      let html = ``;
+      [`A`, `B`, `C`].forEach(function (opt) {
+        const pctB = totalBefore > 0 ? Math.round((b[opt] / totalBefore) * 100) : 0;
+        const pctA = totalAfter > 0 ? Math.round((a[opt] / totalAfter) * 100) : 0;
+        html += `
+          <div class="bar-pair">
+            <div class="meta-row" style="margin-bottom: 0;">
+              <strong style="font-size: 0.875rem;">${labels[opt]}</strong>
+              <span class="field-hint">Πριν: ${b[opt]} (${pctB}%) · Μετά: ${a[opt]} (${pctA}%)</span>
+            </div>
+            <div class="bar-track" title="Πριν">
+              <div class="bar-fill-before" style="width: ${pctB}%;"></div>
+            </div>
+            <div class="bar-track" title="Μετά">
+              <div class="bar-fill-after" style="width: ${pctA}%;"></div>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    /* ===========================
+       5. STAGE B1: COURTROOM & 4 SOILS
+       =========================== */
+    function selectSoil(soilId) {
+      if (!SOILS[soilId]) return;
+      appState.activeSoil = soilId;
+      if (!appState.exploredSoils.includes(soilId)) {
+        appState.exploredSoils.push(soilId);
+      }
+      renderSoilStage();
+      updateProgressUI();
+      schedulePersist();
+    }
+
+    function rotateSoilWheel(direction) {
+      const idx = SOIL_ORDER.indexOf(appState.activeSoil);
+      const nextIdx = (idx + direction + SOIL_ORDER.length) % SOIL_ORDER.length;
+      selectSoil(SOIL_ORDER[nextIdx]);
+    }
+
+    function selectCourtRole(role) {
+      appState.activeRole = role;
+      renderSoilStage();
+      schedulePersist();
+    }
+
+    function saveSoilNote(val) {
+      appState.soilNotes[appState.activeSoil] = val;
+      schedulePersist();
+    }
+
+    function buildSoilSVG(soilId) {
+      if (soilId === `road`) {
+        return `
+          <svg viewBox="0 0 420 220" width="100%" height="220" role="img" aria-label="Διατομή εδάφους παρά την οδό">
+            <rect x="0" y="0" width="420" height="125" fill="var(--primary-container)" />
+            <circle cx="360" cy="40" r="22" fill="var(--data-3)" opacity="0.7" />
+            <!-- Hard packed road layer -->
+            <rect x="0" y="125" width="420" height="24" fill="var(--outline)" />
+            <rect x="0" y="149" width="420" height="71" fill="var(--surface-container-high)" />
+            <!-- Seed sitting exposed on top -->
+            <ellipse cx="195" cy="119" rx="9" ry="5" fill="var(--primary)" />
+            <ellipse cx="222" cy="119" rx="8" ry="5" fill="var(--primary)" />
+            <!-- Stylised bird silhouettes swooping -->
+            <path d="M 110 68 Q 130 50 148 66 Q 162 50 180 68" fill="none" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round" />
+            <path d="M 240 52 Q 254 40 266 52 Q 278 40 290 52" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round" />
+            <text x="210" y="185" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">Σκληρό, πατημένο στρώμα — 0% διείσδυση</text>
+          </svg>
+        `;
+      }
+      if (soilId === `rock`) {
+        return `
+          <svg viewBox="0 0 420 220" width="100%" height="220" role="img" aria-label="Διατομή πετρώδους εδάφους">
+            <rect x="0" y="0" width="420" height="125" fill="var(--secondary-container)" />
+            <!-- Fierce sun -->
+            <circle cx="355" cy="42" r="26" fill="var(--primary)" />
+            <line x1="318" y1="42" x2="304" y2="42" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
+            <line x1="326" y1="70" x2="314" y2="82" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
+            <!-- Thin topsoil over solid rock -->
+            <rect x="0" y="125" width="420" height="18" fill="var(--data-1)" opacity="0.5" />
+            <path d="M 0 143 L 75 138 L 155 144 L 245 139 L 330 145 L 420 140 L 420 220 L 0 220 Z" fill="var(--outline)" />
+            <!-- Wilted stem + shallow roots hitting rock -->
+            <path d="M 210 125 Q 212 92 235 84" fill="none" stroke="var(--data-3)" stroke-width="4" stroke-linecap="round" />
+            <path d="M 210 125 L 200 139 M 210 125 L 222 138" fill="none" stroke="var(--on-surface)" stroke-width="2" />
+            <text x="210" y="185" text-anchor="middle" fill="var(--surface-card-paper)" font-size="13" font-weight="700">Συμπαγής βράχος — Ρηχές ρίζες, ξήρανση στον ήλιο</text>
+          </svg>
+        `;
+      }
+      if (soilId === `thorns`) {
+        return `
+          <svg viewBox="0 0 420 220" width="100%" height="220" role="img" aria-label="Διατομή εδάφους με αγκάθια">
+            <rect x="0" y="0" width="420" height="125" fill="var(--primary-container)" />
+            <rect x="0" y="125" width="420" height="95" fill="var(--surface-container-high)" />
+            <!-- Struggling central wheat stalk -->
+            <path d="M 210 125 L 210 66" stroke="var(--tertiary)" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M 210 125 L 195 162 M 210 125 L 225 165" stroke="var(--on-surface-variant)" stroke-width="2" />
+            <!-- Tangled thorny bushes crowding -->
+            <path d="M 145 125 Q 168 72 204 86 Q 174 102 186 125" fill="none" stroke="var(--error)" stroke-width="3.5" />
+            <path d="M 275 125 Q 252 68 214 84 Q 244 100 232 125" fill="none" stroke="var(--error)" stroke-width="3.5" />
+            <line x1="168" y1="84" x2="180" y2="76" stroke="var(--error)" stroke-width="2.5" />
+            <line x1="252" y1="82" x2="240" y2="74" stroke="var(--error)" stroke-width="2.5" />
+            <text x="210" y="192" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">Αγκάθια (μέριμνες &amp; πλούτος) πνίγουν τον σπόρο</text>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 420 220" width="100%" height="220" role="img" aria-label="Διατομή αγαθής γης">
+          <rect x="0" y="0" width="420" height="125" fill="var(--tertiary-container)" />
+          <circle cx="355" cy="40" r="20" fill="var(--data-3)" />
+          <rect x="0" y="125" width="420" height="95" fill="var(--on-surface-variant)" opacity="0.22" />
+          <!-- Deep rich roots -->
+          <path d="M 210 125 L 210 185 M 210 142 L 175 178 M 210 145 L 245 178 M 192 162 L 182 192 M 228 162 L 238 192" fill="none" stroke="var(--on-tertiary-container)" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Tall thriving stalks & golden wheat heads -->
+          <path d="M 210 125 L 210 42" stroke="var(--tertiary)" stroke-width="4" stroke-linecap="round" />
+          <path d="M 185 125 Q 190 78 175 56" fill="none" stroke="var(--tertiary)" stroke-width="3" stroke-linecap="round" />
+          <path d="M 235 125 Q 230 78 245 56" fill="none" stroke="var(--tertiary)" stroke-width="3" stroke-linecap="round" />
+          <ellipse cx="210" cy="38" rx="8" ry="15" fill="var(--data-3)" />
+          <ellipse cx="174" cy="52" rx="6" ry="12" fill="var(--data-3)" />
+          <ellipse cx="246" cy="52" rx="6" ry="12" fill="var(--data-3)" />
+          <text x="210" y="208" text-anchor="middle" fill="var(--on-tertiary-container)" font-size="13" font-weight="700">Βαθύ έδαφος — Ρίζα 100% &amp; Καρπός εν υπομονή</text>
+        </svg>
+      `;
+    }
+
+    function renderSoilStage() {
+      const soil = SOILS[appState.activeSoil];
+      if (!soil) return;
+
+      SOIL_ORDER.forEach(function (id) {
+        const tab = document.getElementById(`soil-tab-${id}`);
+        if (tab) {
+          const active = id === appState.activeSoil;
+          tab.classList.toggle(`is-active`, active);
+          tab.setAttribute(`aria-selected`, active ? `true` : `false`);
+        }
+      });
+
+      const headingEl = document.getElementById(`soil-diagram-heading`);
+      if (headingEl) headingEl.textContent = `Διατομή Εδάφους: ${soil.title}`;
+      const badgeEl = document.getElementById(`soil-verse-badge`);
+      if (badgeEl) badgeEl.textContent = soil.verseBadge;
+
+      const svgWrap = document.getElementById(`soil-svg-container`);
+      if (svgWrap) svgWrap.innerHTML = buildSoilSVG(soil.id);
+
+      const mRoot = document.getElementById(`metric-root`);
+      const mThreat = document.getElementById(`metric-threat`);
+      const mFruit = document.getElementById(`metric-fruit`);
+      const isGood = soil.id === `good`;
+      if (mRoot) {
+        mRoot.textContent = soil.rootDepth;
+        mRoot.classList.toggle(`is-good`, isGood);
+      }
+      if (mThreat) {
+        mThreat.textContent = soil.threat;
+        mThreat.classList.toggle(`is-good`, isGood);
+      }
+      if (mFruit) {
+        mFruit.textContent = soil.fruit;
+        mFruit.classList.toggle(`is-good`, isGood);
+      }
+
+      const cVis = document.getElementById(`col-visible`);
+      const cHap = document.getElementById(`col-happened`);
+      const cVer = document.getElementById(`col-verse`);
+      if (cVis) cVis.textContent = soil.visible;
+      if (cHap) cHap.textContent = soil.happened;
+      if (cVer) cVer.textContent = soil.verseText;
+
+      const expEl = document.getElementById(`court-explored-count`);
+      if (expEl) expEl.textContent = `Εξετάστηκαν: ${appState.exploredSoils.length} / 4`;
+
+      [`prosecution`, `defense`, `witness`].forEach(function (role) {
+        const pill = document.getElementById(`role-${role}`);
+        if (pill) pill.classList.toggle(`is-active`, appState.activeRole === role);
+      });
+
+      const roleBox = document.getElementById(`court-role-content`);
+      if (roleBox) {
+        roleBox.innerHTML = `<p>${escapeHtml(soil[appState.activeRole])}</p>`;
+      }
+
+      const qEl = document.getElementById(`soil-level2-question`);
+      if (qEl) qEl.textContent = soil.level2Question;
+
+      const noteIn = document.getElementById(`court-note-input`);
+      if (noteIn) noteIn.value = appState.soilNotes[soil.id] || ``;
+    }
+
+    /* ===========================
+       6. STAGE B2: DECISION TREE
+       =========================== */
+    function chooseDecisionOption(optionIndex) {
+      const node = DECISION_NODES[appState.treeStep];
+      if (!node || !node.options[optionIndex]) return;
+      const opt = node.options[optionIndex];
+
+      appState.treeHistory.push({
+        step: appState.treeStep,
+        choiceLabel: opt.label,
+        outcomeTitle: opt.outcomeTitle,
+        outcomeDetail: opt.outcomeDetail,
+        type: opt.type
+      });
+
+      if (opt.nextNode) {
+        appState.treeStep = opt.nextNode;
+      } else {
+        appState.treeCompleted = true;
+      }
+      renderDecisionTree();
+      updateProgressUI();
+      schedulePersist();
+    }
+
+    function resetDecisionTree() {
+      appState.treeStep = 1;
+      appState.treeHistory = [];
+      appState.treeCompleted = false;
+      renderDecisionTree();
+      updateProgressUI();
+      schedulePersist();
+    }
+
+    function renderDecisionTree() {
+      const stepBadge = document.getElementById(`tree-step-badge`);
+      const titleEl = document.getElementById(`tree-node-title`);
+      const promptEl = document.getElementById(`tree-node-prompt`);
+      const choicesEl = document.getElementById(`tree-choices-container`);
+      const chainEl = document.getElementById(`chain-nodes-container`);
+      const statusLbl = document.getElementById(`chain-status-label`);
+
+      if (!choicesEl || !chainEl) return;
+
+      if (appState.treeCompleted) {
+        if (stepBadge) stepBadge.textContent = `Ολοκληρώθηκε (3 / 3)`;
+        if (titleEl) titleEl.textContent = `Η Διαδρομή Ολοκληρώθηκε`;
+        const posCount = appState.treeHistory.filter(function (h) { return h.type === `positive`; }).length;
+        if (promptEl) {
+          promptEl.textContent = posCount === 3
+            ? `Κράτησες σταθερή στάση απέναντι στη βιασύνη, στον φόβο της κριτικής και στις μέριμνες — η πορεία σου οδηγεί στην καρποφορία της αγαθής γης.`
+            : `Η διαδρομή σου έδειξε πώς οι μέριμνες ή οι δοκιμασίες επηρέασαν την πορεία του λόγου. Πάτησε «Νέα Διαδρομή» για να δοκιμάσεις μια διαφορετική στάση.`;
+        }
+        choicesEl.innerHTML = `
+          <div class="scaffolding-callout">
+            <span class="q-level">Συμπέρασμα Διαδρομής</span>
+            <p style="font-size: 0.9375rem;">Θετικές επιλογές βάθους: ${posCount} από 3. Καμία στάση δεν είναι μόνιμη — κάθε νέο σταυροδρόμι επιτρέπει αλλαγή πορείας.</p>
+          </div>
+        `;
+      } else {
+        const node = DECISION_NODES[appState.treeStep];
+        if (node) {
+          if (stepBadge) stepBadge.textContent = node.stepLabel;
+          if (titleEl) titleEl.textContent = node.title;
+          if (promptEl) promptEl.textContent = node.prompt;
+          choicesEl.innerHTML = node.options.map(function (opt, idx) {
+            return `
+              <button type="button" class="decision-card-btn" onclick="chooseDecisionOption(${idx})">
+                <strong>${escapeHtml(opt.label)}</strong>
+                <span>${escapeHtml(opt.desc)}</span>
+              </button>
+            `;
+          }).join(``);
+        }
+      }
+
+      if (statusLbl) {
+        statusLbl.textContent = `${appState.treeHistory.length} / 3 κρίκοι`;
+      }
+
+      if (appState.treeHistory.length === 0) {
+        chainEl.innerHTML = `
+          <div class="chain-node">
+            <span class="field-hint">Η αλυσίδα συνεπειών είναι ακόμη άδεια. Επίλεξε μια απόφαση στα αριστερά για να δεις τη συνέπειά της.</span>
+          </div>
+        `;
+      } else {
+        chainEl.innerHTML = appState.treeHistory.map(function (item, idx) {
+          const arrow = idx > 0 ? `<div class="chain-arrow" aria-hidden="true"><i data-lucide="arrow-down"></i></div>` : ``;
+          return `
+            ${arrow}
+            <div class="chain-node ${item.type === `positive` ? `is-positive` : `is-risk`}">
+              <span class="kicker">Βήμα ${item.step} · ${escapeHtml(item.outcomeTitle)}</span>
+              <strong style="font-size: 0.9375rem;">Επιλογή: ${escapeHtml(item.choiceLabel)}</strong>
+              <span style="font-size: 0.875rem; color: var(--on-surface-variant);">${escapeHtml(item.outcomeDetail)}</span>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    /* ===========================
+       7. STAGE B3: BALANCE SCALE
+       =========================== */
+    function addPresetArgument(side, index) {
+      const list = side === `pos` ? PRESET_POS : PRESET_NEG;
+      const item = list[index];
+      if (!item) return;
+      appState.scaleArgs.push({
+        id: `arg-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        side: side,
+        text: item.text,
+        weight: item.weight
+      });
+      renderScale();
+      updateProgressUI();
+      schedulePersist();
+    }
+
+    function addCustomArgument() {
+      const inputEl = document.getElementById(`arg-text-input`);
+      const sideEl = document.getElementById(`arg-side-select`);
+      const weightEl = document.getElementById(`arg-weight-select`);
+      const feedbackEl = document.getElementById(`scale-feedback`);
+
+      if (!inputEl || !sideEl || !weightEl) return;
+      const text = inputEl.value.trim();
+      if (text.length < 3) {
+        if (feedbackEl) {
+          feedbackEl.textContent = `Γράψε ένα σύντομο επιχείρημα (τουλάχιστον 3 χαρακτήρες) πριν το προσθέσεις στη ζυγαριά.`;
+          feedbackEl.className = `inline-feedback is-visible is-err`;
+        }
+        return;
+      }
+
+      appState.scaleArgs.push({
+        id: `arg-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        side: sideEl.value,
+        text: text,
+        weight: Number(weightEl.value) || 2
+      });
+      inputEl.value = ``;
+      if (feedbackEl) {
+        feedbackEl.textContent = `Το στοιχείο προστέθηκε στη ζυγαριά.`;
+        feedbackEl.className = `inline-feedback is-visible is-ok`;
+      }
+      renderScale();
+      updateProgressUI();
+      schedulePersist();
+    }
+
+    function removeArgument(id) {
+      appState.scaleArgs = appState.scaleArgs.filter(function (a) { return a.id !== id; });
+      renderScale();
+      updateProgressUI();
+      schedulePersist();
+    }
+
+    function renderScale() {
+      const posPresetsEl = document.getElementById(`pos-presets`);
+      const negPresetsEl = document.getElementById(`neg-presets`);
+      if (posPresetsEl && !posPresetsEl.hasChildNodes()) {
+        posPresetsEl.innerHTML = PRESET_POS.map(function (p, i) {
+          return `<button type="button" class="preset-chip" onclick="addPresetArgument('pos', ${i})">+ ${escapeHtml(p.text)} (${p.weight})</button>`;
+        }).join(``);
+      }
+      if (negPresetsEl && !negPresetsEl.hasChildNodes()) {
+        negPresetsEl.innerHTML = PRESET_NEG.map(function (p, i) {
+          return `<button type="button" class="preset-chip" onclick="addPresetArgument('neg', ${i})">+ ${escapeHtml(p.text)} (${p.weight})</button>`;
+        }).join(``);
+      }
+
+      const posItems = appState.scaleArgs.filter(function (a) { return a.side === `pos`; });
+      const negItems = appState.scaleArgs.filter(function (a) { return a.side === `neg`; });
+
+      const posWeight = posItems.reduce(function (sum, a) { return sum + (Number(a.weight) || 1); }, 0);
+      const negWeight = negItems.reduce(function (sum, a) { return sum + (Number(a.weight) || 1); }, 0);
+
+      const posScoreEl = document.getElementById(`scale-pos-score`);
+      const negScoreEl = document.getElementById(`scale-neg-score`);
+      const verdictEl = document.getElementById(`scale-verdict-text`);
+      const beamEl = document.getElementById(`scale-beam-group`);
+
+      if (posScoreEl) posScoreEl.textContent = `Θετικό Βάρος: ${posWeight}`;
+      if (negScoreEl) negScoreEl.textContent = `Αρνητικό Βάρος: ${negWeight}`;
+
+      const diff = negWeight - posWeight;
+      const angle = Math.max(-14, Math.min(14, diff * 2.2));
+      if (beamEl) {
+        beamEl.style.transform = `rotate(${angle}deg)`;
+      }
+
+      if (verdictEl) {
+        if (posWeight > negWeight) {
+          verdictEl.textContent = `Η ζυγαριά κλίνει προς την Καρποφορία (+${posWeight - negWeight})`;
+        } else if (negWeight > posWeight) {
+          verdictEl.textContent = `Κυριαρχούν τα Εμπόδια Ακαρπίας (+${negWeight - posWeight})`;
+        } else {
+          verdictEl.textContent = `Η ζυγαριά βρίσκεται σε ισορροπία εντάσεως`;
+        }
+      }
+
+      const posPill = document.getElementById(`pos-count-pill`);
+      const negPill = document.getElementById(`neg-count-pill`);
+      if (posPill) posPill.textContent = `${posItems.length} στοιχεία`;
+      if (negPill) negPill.textContent = `${negItems.length} στοιχεία`;
+
+      const posListEl = document.getElementById(`pos-argument-list`);
+      const negListEl = document.getElementById(`neg-argument-list`);
+
+      if (posListEl) {
+        posListEl.innerHTML = posItems.length === 0
+          ? `<li class="field-hint">Κανένα θετικό στοιχείο ακόμη — πρόσθεσε από πάνω.</li>`
+          : posItems.map(function (a) {
+              return `
+                <li class="argument-item is-pos">
+                  <span><strong>[${a.weight}]</strong> ${escapeHtml(a.text)}</span>
+                  <button type="button" class="remove-arg-btn" aria-label="Αφαίρεση στοιχείου" onclick="removeArgument('${escapeHtml(a.id)}')">
+                    <i data-lucide="x" aria-hidden="true"></i>
+                  </button>
+                </li>
+              `;
+            }).join(``);
+      }
+
+      if (negListEl) {
+        negListEl.innerHTML = negItems.length === 0
+          ? `<li class="field-hint">Κανένα αρνητικό στοιχείο ακόμη — πρόσθεσε από πάνω.</li>`
+          : negItems.map(function (a) {
+              return `
+                <li class="argument-item is-neg">
+                  <span><strong>[${a.weight}]</strong> ${escapeHtml(a.text)}</span>
+                  <button type="button" class="remove-arg-btn" aria-label="Αφαίρεση στοιχείου" onclick="removeArgument('${escapeHtml(a.id)}')">
+                    <i data-lucide="x" aria-hidden="true"></i>
+                  </button>
+                </li>
+              `;
+            }).join(``);
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    /* ===========================
+       8. STAGE C: VERDICT & CLOZE
+       =========================== */
+    function selectVerdict(num) {
+      appState.verdict = num;
+      [`1`, `2`, `3`].forEach(function (n) {
+        const el = document.getElementById(`verdict-opt-${n}`);
+        if (el) el.classList.toggle(`is-selected`, appState.verdict === n);
+      });
+      updateProgressUI();
+      schedulePersist();
+    }
+
+    function pickWordForCloze(word) {
+      const nextEmpty = appState.synthesisSlots.findIndex(function (s) { return s === null; });
+      if (nextEmpty === -1) return;
+      appState.synthesisSlots[nextEmpty] = word;
+      appState.synthesisChecked = false;
+      renderSynthesis();
+      schedulePersist();
+    }
+
+    function clearSlot(idx) {
+      if (appState.synthesisSlots[idx] === null) return;
+      appState.synthesisSlots[idx] = null;
+      appState.synthesisChecked = false;
+      renderSynthesis();
+      schedulePersist();
+    }
+
+    function clearSynthesisSlots() {
+      appState.synthesisSlots = [null, null, null, null, null, null, null];
+      appState.synthesisChecked = false;
+      renderSynthesis();
+      schedulePersist();
+    }
+
+    function checkSynthesis() {
+      const feedbackEl = document.getElementById(`synthesis-feedback`);
+      const unfilled = appState.synthesisSlots.some(function (s) { return s === null; });
+      if (unfilled) {
+        if (feedbackEl) {
+          feedbackEl.textContent = `Συμπλήρωσε πρώτα και τα 7 κενά από την Τράπεζα Λέξεων.`;
+          feedbackEl.className = `inline-feedback is-visible is-err`;
+        }
+        return;
+      }
+
+      let correct = 0;
+      for (let i = 0; i < CLOZE_ANSWERS.length; i += 1) {
+        if (appState.synthesisSlots[i] === CLOZE_ANSWERS[i]) correct += 1;
+      }
+
+      appState.synthesisChecked = true;
+      if (feedbackEl) {
+        if (correct === CLOZE_ANSWERS.length) {
+          feedbackEl.textContent = `Άριστη θεολογική σύνθεση! (${correct}/${CLOZE_ANSWERS.length} σωστές έννοιες).`;
+          feedbackEl.className = `inline-feedback is-visible is-ok`;
+        } else {
+          feedbackEl.textContent = `Έχεις ${correct} από ${CLOZE_ANSWERS.length} σωστές τοποθετήσεις. Πάτησε πάνω στα κενά που θέλεις να αναθεωρήσεις.`;
+          feedbackEl.className = `inline-feedback is-visible is-err`;
+        }
+      }
+      schedulePersist();
+    }
+
+    function renderSynthesis() {
+      for (let i = 0; i < 7; i += 1) {
+        const slotBtn = document.getElementById(`slot-${i}`);
+        if (slotBtn) {
+          const val = appState.synthesisSlots[i];
+          slotBtn.textContent = val ? val : `[${i + 1}]`;
+          slotBtn.classList.toggle(`is-filled`, Boolean(val));
+        }
+      }
+
+      const bankEl = document.getElementById(`word-bank-container`);
+      if (bankEl) {
+        bankEl.innerHTML = WORD_BANK.map(function (word) {
+          const used = appState.synthesisSlots.includes(word);
+          return `<button type="button" class="word-bank-btn" ${used ? `disabled` : ``} onclick="pickWordForCloze('${escapeHtml(word)}')">${escapeHtml(word)}</button>`;
+        }).join(``);
+      }
+
+      const feedbackEl = document.getElementById(`synthesis-feedback`);
+      if (feedbackEl && !appState.synthesisChecked) {
+        feedbackEl.className = `inline-feedback`;
+        feedbackEl.textContent = ``;
+      }
+    }
+
+    /* ===========================
+       9. EXPORT & RESET
+       =========================== */
+    function exportWorksheet() {
+      const lines = [
+        `ΦΥΛΛΟ ΕΡΓΑΣΙΑΣ — Η ΠΑΡΑΒΟΛΗ ΤΟΥ ΣΠΟΡΕΩΣ (ΤΡΙΠΛΗ ΠΡΟΣΕΓΓΙΣΗ)`,
+        `=============================================================`,
+        `1. Αρχική Επιλογή (Πριν): ${appState.voteBefore || `Δεν επιλέχθηκε`}`,
+        `   Αιτιολόγηση: ${appState.initialRationale || `-`}`,
+        ``,
+        `2. Σημειώσεις Δικαστηρίου Εννοιών:`,
+        `   - Παρά την οδό: ${appState.soilNotes.road || `-`}`,
+        `   - Πετρώδες έδαφος: ${appState.soilNotes.rock || `-`}`,
+        `   - Εν μέσω ακανθών: ${appState.soilNotes.thorns || `-`}`,
+        `   - Αγαθή γη: ${appState.soilNotes.good || `-`}`,
+        ``,
+        `3. Διαδραστική Ζυγαριά (${appState.scaleArgs.length} στοιχεία):`,
+        ...appState.scaleArgs.map(function (a) {
+          return `   [${a.side === `pos` ? `+` : `-`} | Βάρος ${a.weight}] ${a.text}`;
+        }),
+        ``,
+        `4. Ετυμηγορία Ενόρκων: Επιλογή ${appState.verdict || `-`}`,
+        `5. Δεύτερη Ψηφοφορία (Μετά): ${appState.voteAfter || `Δεν επιλέχθηκε`}`,
+        `   Μετατόπιση άποψης: ${appState.shiftReason || `-`}`,
+        `   Ψηφοφορία Τάξης Πριν (Α/Β/Γ): ${appState.classTally.before.A}/${appState.classTally.before.B}/${appState.classTally.before.C}`,
+        `   Ψηφοφορία Τάξης Μετά (Α/Β/Γ): ${appState.classTally.after.A}/${appState.classTally.after.B}/${appState.classTally.after.C}`
+      ];
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `fyllo-ergasias-sporeas.txt`
+        });
+      }
+    }
+
+    function resetAllState(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Πάτησε ξανά για οριστική επαναφορά`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="trash-2" aria-hidden="true"></i> Επαναφορά Όλων`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="trash-2" aria-hidden="true"></i> Επαναφορά Όλων`;
+
+      appState = {
+        voteBefore: null,
+        initialRationale: ``,
+        classTally: {
+          before: { A: 0, B: 0, C: 0 },
+          after: { A: 0, B: 0, C: 0 }
+        },
+        activeSoil: `road`,
+        activeRole: `prosecution`,
+        exploredSoils: [`road`],
+        soilNotes: { road: ``, rock: ``, thorns: ``, good: `` },
+        treeStep: 1,
+        treeHistory: [],
+        treeCompleted: false,
+        scaleArgs: [
+          { id: `init-1`, side: `pos`, text: `Καθαρή πρόθεση ακρόασης («καρδία ἀγαθή»)`, weight: 2 },
+          { id: `init-2`, side: `neg`, text: `Βιοτικές μέριμνες και άγχος της καθημερινότητας`, weight: 2 }
+        ],
+        verdict: null,
+        voteAfter: null,
+        shiftReason: ``,
+        synthesisSlots: [null, null, null, null, null, null, null],
+        synthesisChecked: false
+      };
+
+      const statusEl = document.getElementById(`stage-a-status`);
+      if (statusEl) {
+        statusEl.className = `inline-feedback`;
+        statusEl.textContent = ``;
+      }
+      renderAll();
+      schedulePersist();
+    }
+
+    function renderAll() {
+      renderVotes();
+      renderClassTally();
+      renderPollComparison();
+      renderSoilStage();
+      renderDecisionTree();
+      renderScale();
+      [`1`, `2`, `3`].forEach(function (n) {
+        const el = document.getElementById(`verdict-opt-${n}`);
+        if (el) el.classList.toggle(`is-selected`, appState.verdict === n);
+      });
+      renderSynthesis();
+      updateProgressUI();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    /* ===========================
+       10. INITIALIZATION
+       =========================== */
+    document.addEventListener(`DOMContentLoaded`, async function () {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          /* Ignore load error and use defaults */
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>

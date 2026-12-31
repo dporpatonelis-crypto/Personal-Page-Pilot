@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Η Δίκη των 4 Εδαφών — Διαδραστική Μελέτη της Παραβολής του Σπορέως</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Terracotta style palette */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders & hairlines */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --border-featured: #c98a6b;
+      --border-emerald: #b5d6c9;
+      --border-btn-secondary: #c4b29e;
+      --border-terracotta-soft: #e0b7a6;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9c3c1b;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-hover: #144a40;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+      --soil-rock: #cfc1b2;
+      --soil-earth: #d8c3b0;
+
+      /* Fonts (Greek-native serif & humanist sans) */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Noto Sans', sans-serif;
+      --font-label: 'Noto Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+      --focus-shadow: 0 0 0 3px rgb(184 74 36 / 0.25);
+
+      /* Shared semantic tokens */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: var(--primary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.35rem, 1.5rem + 3.6vw, 4rem);
+      --headline-size: clamp(1.65rem, 1.25rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.38rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 600;
+    }
+    h1.hero-title {
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+    }
+    h1.hero-title em, h2 em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.2rem);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      line-height: 1.65;
+    }
+
+    /* Labels & badges (Greek-safe: no uppercase clipping or wide artificial tracking on accented letters) */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+      text-transform: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--border-emerald);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--border-terracotta-soft);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Brass diamond ornamental divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Hero & Navigation */
+    .hero-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+    }
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--border-btn-secondary);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Riad Arch Metric Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      min-height: 44px;
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      box-shadow: var(--soft-shadow-raised);
+      transform: translateY(-2px);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--border-featured);
+    }
+    .arch-card.is-active {
+      box-shadow: var(--soft-shadow-raised), var(--focus-shadow);
+      border-color: var(--primary);
+    }
+    .arch-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .arch-figure {
+      font-family: var(--font-headline);
+      font-size: clamp(2.1rem, 1.7rem + 1.4vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .arch-name {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .arch-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .arch-card.is-risk .arch-caption {
+      color: var(--on-primary-container);
+    }
+
+    /* Sections & Plaster Bands */
+    .story-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+    }
+    .plaster-band {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+    }
+    .plaster-band-deep {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+
+    /* Dual Axis Framing */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .axis-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .axis-card.theological {
+      border-top: 3px solid var(--tertiary);
+    }
+    .axis-card.existential {
+      border-top: 3px solid var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--border-btn-secondary);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--tertiary-hover);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    /* Soil Selector Row */
+    .soil-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .soil-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--border-btn-secondary);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .soil-tab:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .soil-tab[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .soil-tab .tab-pct {
+      font-variant-numeric: tabular-nums;
+      font-size: var(--label-size);
+      opacity: 0.85;
+    }
+
+    /* Cross-Examination Panel */
+    .dossier-wrapper {
+      container-type: inline-size;
+    }
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    @container (max-width: 780px) {
+      .dossier-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .soil-visual-panel {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .soil-svg-box {
+      width: 100%;
+      min-height: 270px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .viability-bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .viability-bar-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .testimony-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .debate-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .debate-box {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .debate-box.prosecution {
+      border-left: 3px solid var(--primary);
+    }
+    .debate-box.defense {
+      border-left: 3px solid var(--tertiary);
+    }
+    .info-callout {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .info-callout.cross-focus {
+      background: var(--primary-container);
+      border-color: var(--border-featured);
+    }
+    .roadmap-step {
+      background: var(--tertiary-container);
+      border: 1px solid var(--border-emerald);
+      color: var(--on-tertiary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Comparison Table */
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: var(--rounded-lg);
+      border: var(--warm-hairline);
+      background: var(--surface-container-low);
+    }
+    table.court-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.court-table thead th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+    table.court-table tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.court-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    table.court-table tbody tr.is-highlighted {
+      background: var(--primary-container);
+    }
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Interactive Jury Scale */
+    .scale-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .scale-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .scale-stage {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .scale-svg-wrap {
+      width: 100%;
+      min-height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scale-beam-group {
+      transform-origin: 180px 84px;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .scale-pan-group {
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .scale-readout {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-md);
+      text-align: center;
+    }
+    .readout-val {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .readout-val.pos { color: var(--tertiary); }
+    .readout-val.neg { color: var(--primary); }
+
+    .weights-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .weights-panel {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .weights-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .weight-toggle {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .weight-toggle:hover {
+      border-color: var(--outline);
+    }
+    .weight-toggle.pos[aria-pressed="true"] {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .weight-toggle.neg[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .weight-pts {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Inline Form Controls */
+    .custom-weight-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 200px;
+    }
+    .field-group.compact {
+      flex: 0 1 170px;
+    }
+    label.field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    input[type="text"], select, textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    input[type="text"]:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-shadow);
+    }
+    .inline-feedback {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--error);
+      min-height: 1.25em;
+    }
+    .inline-feedback.ok {
+      color: var(--tertiary);
+    }
+
+    /* Tiered Questions */
+    .level-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+    .question-card.is-hidden {
+      display: none;
+    }
+    .hint-box {
+      background: var(--background);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .hint-box[hidden] {
+      display: none;
+    }
+
+    /* Decision Tree & Chain of Consequences */
+    .tree-stage-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .branch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .branch-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .branch-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .branch-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .chain-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .chain-step {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      position: relative;
+    }
+    .verdict-tradeoffs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .tradeoff-box {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .tradeoff-box.pros {
+      background: var(--tertiary-container);
+      border: 1px solid var(--border-emerald);
+      color: var(--on-tertiary-container);
+    }
+    .tradeoff-box.cons {
+      background: var(--primary-container);
+      border: 1px solid var(--border-terracotta-soft);
+      color: var(--on-primary-container);
+    }
+    .tradeoff-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Final Juror Verdict */
+    .quote-panel {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .juror-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .verdict-banner {
+      background: var(--tertiary-container);
+      border: 1px solid var(--border-emerald);
+      color: var(--on-tertiary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Footer */
+    .sources-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .plaster-band, .plaster-band-deep, .tree-stage-card {
+        padding: var(--space-md);
+      }
+      .scale-readout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO & CASE HEADER -->
+    <header class="hero-block">
+      <div class="kicker-row">
+        <span class="kicker">
+          <i data-lucide="scale" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Δικαστήριο Εννοιών · Κατά Ματθαίον 13, 1–23
+        </span>
+        <span class="badge-emerald">Φάκελος Ακροαματικής Διαδικασίας</span>
+      </div>
+
+      <h1 class="hero-title">Η Δίκη των <em>Τεσσάρων Εδαφών</em></h1>
+
+      <p class="lede">
+        Αξιότιμοι ένορκοι, ανοίγουμε τον φάκελο της Παραβολής του Σπορέως. Εδώ δεν δικάζουμε
+        μόνιμους χαρακτήρες ούτε προδιαγεγραμμένα πεπρωμένα· εξετάζουμε τις μεταβλητές
+        συνθήκες της ανθρώπινης καρδιάς — από τον Λόγο του Θεού και τη δοκιμασία του Σταυρού
+        έως την εργασία, την οικογένεια και τη διαχείριση της επιτυχίας και της αποτυχίας.
+      </p>
+
+      <nav class="quick-nav" aria-label="Ενότητες του φακέλου">
+        <a class="nav-pill" href="#trial">1. Δικαστήριο Εννοιών</a>
+        <a class="nav-pill" href="#scale">2. Ζυγαριά Ενόρκων</a>
+        <a class="nav-pill" href="#questions">3. Κλιμακωτά Ερωτήματα</a>
+        <a class="nav-pill" href="#tree">4. Δέντρο Αποφάσεων</a>
+        <a class="nav-pill" href="#verdict">5. Τελική Ετυμηγορία</a>
+      </nav>
+
+      <div class="ornament-rule">◆ Σκληρά Δεδομένα: Βάθος Ρίζας &amp; Βιωσιμότητα ◆</div>
+
+      <!-- 4 Riad Arch Key-Figure Cards -->
+      <div class="arch-grid" role="group" aria-label="Σύνοψη των τεσσάρων συνθηκών εδάφους">
+        <button type="button" class="arch-card is-risk" id="arch-road" onclick="selectSoil('road', true)">
+          <span class="arch-label">Συνθήκη 1 · Βάθος Ρίζας</span>
+          <span class="arch-figure">0%</span>
+          <span class="arch-name">Παρά την Οδόν</span>
+          <span class="arch-caption">Επιφανειακή ρουτίνα</span>
+        </button>
+
+        <button type="button" class="arch-card is-risk" id="arch-rocky" onclick="selectSoil('rocky', true)">
+          <span class="arch-label">Συνθήκη 2 · Βάθος Ρίζας</span>
+          <span class="arch-figure">25%</span>
+          <span class="arch-name">Πετρώδες Έδαφος</span>
+          <span class="arch-caption">Επιφανειακός ενθουσιασμός</span>
+        </button>
+
+        <button type="button" class="arch-card is-risk" id="arch-thorns" onclick="selectSoil('thorns', true)">
+          <span class="arch-label">Συνθήκη 3 · Βάθος Ρίζας</span>
+          <span class="arch-figure">75%</span>
+          <span class="arch-name">Άκανθες</span>
+          <span class="arch-caption">Μέριμνα &amp; άγχος επιτυχίας</span>
+        </button>
+
+        <button type="button" class="arch-card is-featured is-active" id="arch-good" onclick="selectSoil('good', true)">
+          <span class="arch-label">Συνθήκη 4 · Βάθος Ρίζας</span>
+          <span class="arch-figure">100%</span>
+          <span class="arch-name">Αγαθή Γη</span>
+          <span class="arch-caption">Ενεργή δεκτικότητα &amp; υπομονή</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- INTRODUCTORY PARADOX & DUAL AXIS -->
+    <section class="story-section" aria-labelledby="intro-heading">
+      <div class="section-head">
+        <span class="kicker">Εισαγωγικό Βιωματικό Έναυσμα (Επίπεδο 1)</span>
+        <h2 id="intro-heading">Το Παράδοξο του Σπορέως: Γιατί ο ίδιος σπόρος άλλοτε χάνεται και άλλοτε καρποφορεί;</h2>
+        <p>
+          Ο Σπορέας ρίχνει παντού τον ίδιο ακριβώς σπόρο — το μήνυμα είναι ολόιδιο. Κι όμως,
+          κάποιες αλήθειες ξεχνιούνται μέσα σε λίγες ώρες, άλλες εξατμίζονται στην πρώτη
+          κοινωνική κριτική και άλλες πνίγονται στο καθημερινό άγχος. Άρα το κρίσιμο ερώτημα
+          δεν είναι η ποιότητα του σπόρου, αλλά το εσωτερικό περιβάλλον που επιλέγουμε να καλλιεργήσουμε.
+        </p>
+      </div>
+
+      <div class="dual-grid">
+        <article class="axis-card theological">
+          <span class="badge-emerald">Θεολογική Διάσταση</span>
+          <h3>Ο Σπόρος ως Λόγος του Θεού, Πίστη &amp; Σταυρός</h3>
+          <p>
+            Κατά τον Χριστό, ο σπόρος είναι ο <strong>Λόγος της Βασιλείας</strong>. Η αληθινή
+            πίστη δεν μετριέται από τον στιγμιαίο ενθουσιασμό, αλλά από την αντοχή της στον
+            «καύσωνα» των θλίψεων — εκεί όπου αποκαλύπτεται η σημασία του <strong>Σταυρού</strong>:
+            όχι ως καταδίκη, αλλά ως κένωση, βαθύ ρίζωμα και «όργωμα» που σπάει τη σκληρότητα της καρδιάς.
+          </p>
+        </article>
+
+        <article class="axis-card existential">
+          <span class="badge-terracotta">Βιωματική Επέκταση</span>
+          <h3>Εργασία, Οικογένεια &amp; Διαχείριση Επιτυχίας / Αποτυχίας</h3>
+          <p>
+            Κάθε άνθρωπος θέτει υψηλούς στόχους: επαγγελματική εξέλιξη, οικογένεια, προσφορά.
+            Πότε οι επιδιώξεις αυτές μένουν πηγή χαράς και πότε γίνονται αφόρητο άγχος; Η
+            παραβολή φωτίζει πώς στεκόμαστε απέναντι στη ρουτίνα, στον φόβο της απόρριψης,
+            στην επιτυχία χωρίς αλαζονεία και στην αποτυχία χωρίς απελπισία.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 1: COURTROOM OF CONCEPTS -->
+    <section id="trial" class="story-section" aria-labelledby="trial-heading">
+      <div class="section-head">
+        <span class="kicker">Στάδιο Β΄ · Ακροαματική Διαδικασία</span>
+        <h2 id="trial-heading">Το Δικαστήριο Εννοιών: Αντεξέταση των 4 Στάσεων Ζωής</h2>
+        <p>
+          Επίλεξε μία από τις τέσσερις συνθήκες εδάφους για να εξετάσεις το βάθος της ρίζας,
+          τη σύγκρουση Κατηγορίας και Υπεράσπισης («Τροχός της Ελευθερίας»), τη θεολογική
+          σύνδεση με τον Σταυρό και την αντανάκλαση στην εργασία και την οικογένεια.
+        </p>
+      </div>
+
+      <div class="plaster-band dossier-wrapper">
+        <div class="soil-selector" role="group" aria-label="Επιλογή στάσης εδάφους για αντεξέταση">
+          <button type="button" class="soil-tab" id="tab-road" aria-pressed="false" onclick="selectSoil('road', false)">
+            <span>1. Παρά την Οδόν</span>
+            <span class="tab-pct">0%</span>
+          </button>
+          <button type="button" class="soil-tab" id="tab-rocky" aria-pressed="false" onclick="selectSoil('rocky', false)">
+            <span>2. Πετρώδες Έδαφος</span>
+            <span class="tab-pct">25%</span>
+          </button>
+          <button type="button" class="soil-tab" id="tab-thorns" aria-pressed="false" onclick="selectSoil('thorns', false)">
+            <span>3. Άκανθες</span>
+            <span class="tab-pct">75%</span>
+          </button>
+          <button type="button" class="soil-tab" id="tab-good" aria-pressed="true" onclick="selectSoil('good', false)">
+            <span>4. Αγαθή Γη</span>
+            <span class="tab-pct">100%</span>
+          </button>
+        </div>
+
+        <div class="ornament-rule" id="dossier-divider">◆ Φάκελος Κατάθεσης: Αγαθή Γη ◆</div>
+
+        <div class="dossier-grid">
+          <!-- Left: Soil Cross-Section SVG -->
+          <div class="soil-visual-panel">
+            <div class="kicker-row" style="margin-bottom:0;">
+              <span class="kicker" id="soil-code-label">Τομή Εδάφους &amp; Ρίζας</span>
+              <span class="badge-emerald" id="soil-viability-badge">Βιωσιμότητα: 100%</span>
+            </div>
+
+            <div class="soil-svg-box" id="soil-svg-container" aria-live="polite"></div>
+
+            <div>
+              <div class="kicker-row" style="margin-bottom: var(--space-xs);">
+                <span class="arch-label">Βάθος Ρίζας &amp; Αντοχή στον Καύσωνα</span>
+                <span class="num-cell" id="soil-pct-text">100%</span>
+              </div>
+              <div class="viability-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="soil-progressbar">
+                <div class="viability-bar-fill" id="soil-bar-fill" style="width:100%;"></div>
+              </div>
+            </div>
+
+            <p id="soil-summary-note" style="font-size:0.9375rem; color:var(--on-surface-variant);"></p>
+          </div>
+
+          <!-- Right: Structured Cross-Examination -->
+          <div class="testimony-stack">
+            <div>
+              <h3 id="soil-title" style="font-size:1.65rem;">Αγαθή Γη — Ενεργή Δεκτικότητα &amp; Υπομονή</h3>
+              <p id="soil-attitude" style="color:var(--on-surface-variant); margin-top:var(--space-xs);"></p>
+            </div>
+
+            <div class="debate-pair">
+              <div class="debate-box prosecution">
+                <span class="kicker">Κατηγορία (Πολιτική Αγωγή)</span>
+                <p id="soil-prosecution" style="font-size:0.9375rem;"></p>
+              </div>
+              <div class="debate-box defense">
+                <span class="kicker" style="color:var(--tertiary);">Υπεράσπιση (Τροχός Ελευθερίας)</span>
+                <p id="soil-defense" style="font-size:0.9375rem;"></p>
+              </div>
+            </div>
+
+            <div class="info-callout cross-focus">
+              <span class="kicker">Θεολογική Διάσταση: Πίστη, Λόγος Θεού &amp; Σημασία του Σταυρού</span>
+              <p id="soil-theology" style="font-size:0.95rem;"></p>
+            </div>
+
+            <div class="info-callout">
+              <span class="kicker" style="color:var(--secondary);">Βιωματική Επέκταση: Εργασία, Οικογένεια &amp; Επιτυχία / Αποτυχία</span>
+              <p id="soil-existential" style="font-size:0.95rem;"></p>
+            </div>
+
+            <div class="roadmap-step">
+              <span class="kicker" style="color:var(--on-tertiary-container);">Πρακτικό Βήμα Καλλιέργειας (Οδικός Χάρτης)</span>
+              <p id="soil-roadmap" style="font-size:0.95rem;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparative Table -->
+      <div class="table-scroll" aria-label="Συγκριτικός πίνακας των τεσσάρων εδαφών">
+        <table class="court-table">
+          <thead>
+            <tr>
+              <th scope="col">Συνθήκη Εδάφους</th>
+              <th scope="col">Βάθος Ρίζας</th>
+              <th scope="col">Εργασία, Οικογένεια &amp; Στόχοι</th>
+              <th scope="col">Θεολογικό Ρίσκο &amp; Σταυρός</th>
+              <th scope="col">Βήμα Υπέρβασης</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-tbody">
+            <tr id="row-road">
+              <td><strong>1. Παρά την Οδόν</strong><br><span style="color:var(--on-surface-variant);font-size:0.85rem;">Επιφανειακή ρουτίνα</span></td>
+              <td class="num-cell">0%</td>
+              <td>Διεκπεραιωτική στάση χωρίς εσωτερικό νόημα· η αξία χάνεται στη συνήθεια.</td>
+              <td>Ο Λόγος μένει απρόσιτος· η αποτυχία παγώνει την καρδιά σε κυνισμό.</td>
+              <td>Όργωμα του μονοπατιού· σπάσιμο της μηχανικής ακρόασης.</td>
+            </tr>
+            <tr id="row-rocky">
+              <td><strong>2. Πετρώδες Έδαφος</strong><br><span style="color:var(--on-surface-variant);font-size:0.85rem;">Επιφανειακός ενθουσιασμός</span></td>
+              <td class="num-cell">25%</td>
+              <td>Μεγάλη αρχική ορμή σε νέα σχέδια, που σβήνει στις πρώτες δυσκολίες.</td>
+              <td>Ο «καύσωνας» και ο φόβος της απόρριψης προκαλούν εγκατάλειψη προ του Σταυρού.</td>
+              <td>Καθαρισμός πετρών· ανάπτυξη ρίζας για αντοχή στην κριτική.</td>
+            </tr>
+            <tr id="row-thorns">
+              <td><strong>3. Άκανθες</strong><br><span style="color:var(--on-surface-variant);font-size:0.85rem;">Μέριμνα &amp; άγχος επιτυχίας</span></td>
+              <td class="num-cell">75%</td>
+              <td>Εργασία και οικογένεια πνίγονται στον θόρυβο, στις ειδοποιήσεις και στο κυνήγι του status.</td>
+              <td>Οι καλές προθέσεις συμπνίγονται από την υπερβολική μέριμνα και το κοσμικό κέρδος.</td>
+              <td>Εκρίζωση αγκαθιών· απόρριψη του άγχους προβολής υπέρ της ουσίας.</td>
+            </tr>
+            <tr id="row-good" class="is-highlighted">
+              <td><strong>4. Αγαθή Γη</strong><br><span style="color:var(--on-surface-variant);font-size:0.85rem;">Ενεργή δεκτικότητα</span></td>
+              <td class="num-cell">100%</td>
+              <td>Εργασία ως διακονία, οικογένεια ως χώρος αποδοχής· διαχείριση επιτυχίας με ταπείνωση.</td>
+              <td>Η δοκιμασία του Σταυρού καθαρίζει το κίνητρο και φέρνει καρπό υπομονής (30, 60, 100×).</td>
+              <td>Καθημερινή συνειδητή καλλιέργεια, σιωπή και αναστοχασμός.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE JURY BALANCE SCALE -->
+    <section id="scale" class="story-section" aria-labelledby="scale-heading">
+      <div class="section-head">
+        <span class="kicker">Διδακτικός Μηχανισμός Ενόρκων · Σμαραγδένιες Δυνάμεις vs. Τερακότα</span>
+        <h2 id="scale-heading">Η Διαδραστική Ζυγαριά των Ενόρκων: Θετικά &amp; Αρνητικά κάθε Στάσης</h2>
+        <p>
+          Στη δίκη αυτή καμία στάση δεν κρίνεται μονοδιάστατα. Ενεργοποίησε ή απενεργοποίησε
+          τα «σμαραγδένια» (θετικά στοιχεία &amp; δυνατότητες) και τις δυνάμεις «τερακότα»
+          (αρνητικά στοιχεία, πειρασμοί &amp; ρίσκα) για κάθε έδαφος, παρατηρώντας πώς γέρνει
+          η ζυγαριά της εσωτερικής ελευθερίας. Μπορείς να προσθέσεις και δικό σου επιχείρημα.
+        </p>
+      </div>
+
+      <div class="plaster-band">
+        <div class="soil-selector" role="group" aria-label="Επιλογή εδάφους για ζύγιση">
+          <button type="button" class="soil-tab" id="scale-tab-road" aria-pressed="false" onclick="selectScaleSoil('road')">1. Παρά την Οδόν</button>
+          <button type="button" class="soil-tab" id="scale-tab-rocky" aria-pressed="false" onclick="selectScaleSoil('rocky')">2. Πετρώδες</button>
+          <button type="button" class="soil-tab" id="scale-tab-thorns" aria-pressed="false" onclick="selectScaleSoil('thorns')">3. Άκανθες</button>
+          <button type="button" class="soil-tab" id="scale-tab-good" aria-pressed="true" onclick="selectScaleSoil('good')">4. Αγαθή Γη</button>
+        </div>
+
+        <div class="ornament-rule" id="scale-divider">◆ Ζυγαριά Ενόρκων: Αγαθή Γη ◆</div>
+
+        <div class="scale-layout">
+          <!-- Left: Live Tilting SVG Balance Scale -->
+          <div class="scale-stage">
+            <div class="kicker-row" style="margin-bottom:0;">
+              <span class="kicker">Δυναμική Ισορροπίας</span>
+              <span id="scale-status-badge" class="badge-emerald">Ενεργή Καρποφορία</span>
+            </div>
+
+            <div class="scale-svg-wrap">
+              <svg viewBox="0 0 360 220" width="100%" height="220" aria-hidden="true">
+                <!-- Base & Pillar in Burnished Brass & Cedarwood -->
+                <rect x="110" y="196" width="140" height="10" rx="3" fill="var(--secondary)" />
+                <rect x="145" y="186" width="70" height="10" rx="2" fill="var(--on-surface-variant)" />
+                <rect x="175" y="78" width="10" height="110" fill="var(--secondary)" />
+                <circle cx="180" cy="76" r="10" fill="var(--on-surface)" stroke="var(--data-3)" stroke-width="3" />
+
+                <!-- Tilting Beam -->
+                <g id="scale-beam-group" class="scale-beam-group" transform="rotate(0)">
+                  <line x1="65" y1="84" x2="295" y2="84" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round" />
+                  <circle cx="65" cy="84" r="5" fill="var(--tertiary)" />
+                  <circle cx="295" cy="84" r="5" fill="var(--primary)" />
+
+                  <!-- Left Pan (Emerald / Positive) -->
+                  <g id="scale-left-pan" class="scale-pan-group" transform="translate(0,0)">
+                    <line x1="65" y1="84" x2="35" y2="148" stroke="var(--outline)" stroke-width="1.5" />
+                    <line x1="65" y1="84" x2="95" y2="148" stroke="var(--outline)" stroke-width="1.5" />
+                    <path d="M 27 148 Q 65 170 103 148 Z" fill="var(--tertiary)" opacity="0.92" />
+                    <text x="65" y="142" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-tertiary-container)">Θετικά</text>
+                  </g>
+
+                  <!-- Right Pan (Terracotta / Negative) -->
+                  <g id="scale-right-pan" class="scale-pan-group" transform="translate(0,0)">
+                    <line x1="295" y1="84" x2="265" y2="148" stroke="var(--outline)" stroke-width="1.5" />
+                    <line x1="295" y1="84" x2="325" y2="148" stroke="var(--outline)" stroke-width="1.5" />
+                    <path d="M 257 148 Q 295 170 333 148 Z" fill="var(--primary)" opacity="0.92" />
+                    <text x="295" y="142" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary-container)">Αρνητικά</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="scale-readout">
+              <div>
+                <div class="arch-label">Σμαραγδένια (+)</div>
+                <div class="readout-val pos" id="scale-pos-score">+9</div>
+              </div>
+              <div>
+                <div class="arch-label">Καθαρό Ισοζύγιο</div>
+                <div class="readout-val" id="scale-net-score">+7</div>
+              </div>
+              <div>
+                <div class="arch-label">Τερακότα (−)</div>
+                <div class="readout-val neg" id="scale-neg-score">−2</div>
+              </div>
+            </div>
+
+            <p id="scale-interpretation" style="font-size:0.9375rem; color:var(--on-surface-variant);"></p>
+          </div>
+
+          <!-- Right: Interactive Positive & Negative Weights -->
+          <div>
+            <div class="weights-columns">
+              <div class="weights-panel">
+                <span class="badge-emerald">
+                  <i data-lucide="thumbs-up" aria-hidden="true" style="width:14px;height:14px;"></i>
+                  Θετικά / Δυνατότητες
+                </span>
+                <div class="weights-list" id="scale-pos-list"></div>
+              </div>
+
+              <div class="weights-panel">
+                <span class="badge-terracotta">
+                  <i data-lucide="thumbs-down" aria-hidden="true" style="width:14px;height:14px;"></i>
+                  Αρνητικά / Ρίσκα
+                </span>
+                <div class="weights-list" id="scale-neg-list"></div>
+              </div>
+            </div>
+
+            <!-- Add Custom Juror Weight Form -->
+            <form class="custom-weight-form" onsubmit="addCustomWeight(event)" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="custom-weight-text">Νέο στοιχείο ενόρκου (παράδειγμα ζωής)</label>
+                <input type="text" id="custom-weight-text" placeholder="π.χ. Αφήνω το κινητό εκτός οικογενειακού τραπεζιού" maxlength="90">
+              </div>
+              <div class="field-group compact">
+                <label class="field-label" for="custom-weight-type">Κατηγορία</label>
+                <select id="custom-weight-type">
+                  <option value="pos">Θετικό (+2)</option>
+                  <option value="neg">Αρνητικό (−2)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-secondary">Προσθήκη στη ζυγαριά</button>
+            </form>
+            <div class="inline-feedback" id="custom-weight-feedback" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TIERED SCAFFOLDING QUESTIONS -->
+    <section id="questions" class="story-section" aria-labelledby="questions-heading">
+      <div class="section-head">
+        <span class="kicker">Παιδαγωγική Μεθοδολογία · Κλιμάκωση 3 Επιπέδων</span>
+        <h2 id="questions-heading">Κλιμακωτά Ερωτήματα: Από το Καθημερινό Βίωμα στη Θεολογική Σύνθεση</h2>
+        <p>
+          Σύμφωνα με την τριφασική μεθοδολογία της τάξης, τα ερωτήματα κλιμακώνονται από την
+          άμεση εμπειρία (Επίπεδο 1) στη διαλεκτική αμφισβήτηση (Επίπεδο 2) και τον υπαρξιακό
+          και θεολογικό αναστοχασμό (Επίπεδο 3). Κατέγραψε τις σκέψεις σου στα πεδία.
+        </p>
+      </div>
+
+      <div class="level-filter-row">
+        <div class="soil-selector" role="group" aria-label="Φίλτρο επιπέδου ερωτημάτων">
+          <button type="button" class="soil-tab" id="qfilter-all" aria-pressed="true" onclick="filterQuestions('all')">Όλα τα Επίπεδα (6)</button>
+          <button type="button" class="soil-tab" id="qfilter-1" aria-pressed="false" onclick="filterQuestions('1')">Επίπεδο 1 · Βιωματικά</button>
+          <button type="button" class="soil-tab" id="qfilter-2" aria-pressed="false" onclick="filterQuestions('2')">Επίπεδο 2 · Διαλεκτικά</button>
+          <button type="button" class="soil-tab" id="qfilter-3" aria-pressed="false" onclick="filterQuestions('3')">Επίπεδο 3 · Θεολογικά</button>
+        </div>
+        <span class="badge-brass" id="questions-progress-badge">Καταχωρημένες απαντήσεις: 0 / 6</span>
+      </div>
+
+      <div class="questions-grid" id="questions-container"></div>
+    </section>
+
+    <!-- SECTION 4: DECISION TREE & CHAIN OF CONSEQUENCES -->
+    <section id="tree" class="story-section" aria-labelledby="tree-heading">
+      <div class="section-head">
+        <span class="kicker">Διδακτικός Μηχανισμός · 3 Στάδια Απόφασης</span>
+        <h2 id="tree-heading">Δέντρο Αποφάσεων, Αλυσίδα Συνεπειών &amp; Ετυμηγορία</h2>
+        <p>
+          Διάλεξε ένα υπαρξιακό δίλημμα από την εργασία, την οικογένεια ή την πίστη (Στάδιο 1),
+          επίλεξε έναν κλάδο απόφασης για να δεις την αλυσίδα των συνεπειών του (Στάδιο 2)
+          και εξέτασε την αντικειμενική ετυμηγορία με τα Θετικά και τα Αρνητικά της επιλογής (Στάδιο 3).
+        </p>
+      </div>
+
+      <div class="tree-stage-card">
+        <div>
+          <span class="kicker" style="margin-bottom:var(--space-sm);">Στάδιο 1Α · Επίλεξε Υπαρξιακό Δίλημμα</span>
+          <div class="soil-selector" role="group" aria-label="Επιλογή διλήμματος" style="margin-top:var(--space-xs);">
+            <button type="button" class="soil-tab" id="dilemma-btn-work" aria-pressed="true" onclick="selectDilemma('work')">Εργασία &amp; Επιτυχία</button>
+            <button type="button" class="soil-tab" id="dilemma-btn-family" aria-pressed="false" onclick="selectDilemma('family')">Οικογένεια &amp; Αποτυχία</button>
+            <button type="button" class="soil-tab" id="dilemma-btn-cross" aria-pressed="false" onclick="selectDilemma('cross')">Πίστη &amp; Ο Σταυρός</button>
+          </div>
+        </div>
+
+        <div class="info-callout" id="dilemma-prompt-box">
+          <span class="kicker" id="dilemma-kicker">Κόμβος Αφετηρίας</span>
+          <h3 id="dilemma-title"></h3>
+          <p id="dilemma-context"></p>
+        </div>
+
+        <div>
+          <span class="kicker" style="margin-bottom:var(--space-sm);">Στάδιο 1Β · Διακλάδωση στο Δέντρο Αποφάσεων (Επίλεξε Στάση)</span>
+          <div class="branch-grid" id="branch-options-grid" style="margin-top:var(--space-xs);"></div>
+        </div>
+
+        <div class="ornament-rule">◆ Στάδιο 2: Αλυσίδα Συνεπειών ◆</div>
+
+        <div class="chain-row" id="consequences-chain"></div>
+
+        <div class="ornament-rule">◆ Στάδιο 3: Ετυμηγορία &amp; Αξιολόγηση Επιλογής ◆</div>
+
+        <div id="branch-verdict-box" style="display:flex;flex-direction:column;gap:var(--space-md);">
+          <div>
+            <span class="badge-brass" id="branch-verdict-tag">Ετυμηγορία</span>
+            <h3 id="branch-verdict-title" style="margin-top:var(--space-xs);font-size:1.45rem;"></h3>
+          </div>
+
+          <div class="verdict-tradeoffs">
+            <div class="tradeoff-box pros">
+              <strong style="display:inline-flex;align-items:center;gap:6px;">
+                <i data-lucide="thumbs-up" aria-hidden="true" style="width:16px;height:16px;"></i>
+                Θετικά (Πλεονεκτήματα)
+              </strong>
+              <ul class="tradeoff-list" id="branch-pros-list"></ul>
+            </div>
+
+            <div class="tradeoff-box cons">
+              <strong style="display:inline-flex;align-items:center;gap:6px;">
+                <i data-lucide="thumbs-down" aria-hidden="true" style="width:16px;height:16px;"></i>
+                Αρνητικά (Μειονεκτήματα &amp; Ρίσκα)
+              </strong>
+              <ul class="tradeoff-list" id="branch-cons-list"></ul>
+            </div>
+          </div>
+
+          <div class="roadmap-step">
+            <span class="kicker" style="color:var(--on-tertiary-container);">Τρόπος Υπέρβασης &amp; Μεταμόρφωσης</span>
+            <p id="branch-overcome-text"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: THEOLOGICAL TWIST & FINAL JUROR VERDICT -->
+    <section id="verdict" class="story-section" aria-labelledby="verdict-heading">
+      <div class="section-head">
+        <span class="kicker">Στάδιο Γ΄ · Θεολογική Ανατροπή &amp; Τελική Ψηφοφορία</span>
+        <h2 id="verdict-heading">Η Αγάπη του Σπορέως Χωρίς Όρους &amp; Η Επίσημη Ετυμηγορία</h2>
+        <p>
+          Πριν εκδώσουν οι ένορκοι την τελική ετυμηγορία, η Υπεράσπιση παρουσιάζει τη μεγαλύτερη
+          ανατροπή της δίκης: ο Σπορέας δεν κάνει διακρίσεις. Σκορπίζει τον σπόρο ακόμη και πάνω
+          σε πέτρες, αγκάθια και πατημένο δρόμο, γιατί σέβεται απόλυτα την ανθρώπινη ελευθερία.
+        </p>
+      </div>
+
+      <blockquote class="quote-panel" style="margin:0;">
+        <p class="quote-text">
+          «Ο Σπορέας σέβεται απόλυτα την ελευθερία μας. Δίνει σε κάθε καρδιά, όσο σκληρή κι αν έχει γίνει από τη ζωή, την ευκαιρία να αλλάξει. Καμία καρδιά δεν θεωρείται μόνιμα ακατάλληλη· η αποτυχία γίνεται το όργωμα που σπάει τη σκληρότητα και ανοίγει χώρο για μια νέα αρχή.»
+        </p>
+        <footer style="font-size:var(--label-size);font-weight:700;color:var(--secondary);">
+          — Πατερική έμπνευση (Άγιος Ιωάννης ο Χρυσόστομος) &amp; Υπαρξιακή Σύνθεση Μαθήματος
+        </footer>
+      </blockquote>
+
+      <div class="plaster-band-deep" style="display:flex;flex-direction:column;gap:var(--space-lg);">
+        <div>
+          <span class="kicker">Ψηφοφορία Ενόρκου</span>
+          <h3 style="margin-top:var(--space-xs);">Εφόσον ο Σπορέας δεν σταματά να ρίχνει τον σπόρο, τι επιλέγεις να καλλιεργήσεις σήμερα;</h3>
+        </div>
+
+        <div class="juror-choice-grid" role="group" aria-label="Τελική επιλογή ενόρκου">
+          <button type="button" class="branch-btn" id="pledge-opt-plow" aria-pressed="false" onclick="selectVerdictOption('plow')">
+            <span class="kicker">Βήμα 1 · Κατά του Πατημένου Δρόμου</span>
+            <strong>Οργώνω το μονοπάτι</strong>
+            <span style="font-size:0.88rem;color:var(--on-surface-variant);">Σπάω τη διεκπεραιωτική ρουτίνα στην εργασία και στην προσευχή.</span>
+          </button>
+
+          <button type="button" class="branch-btn" id="pledge-opt-stone" aria-pressed="false" onclick="selectVerdictOption('stone')">
+            <span class="kicker">Βήμα 2 · Κατά του Πετρώδους</span>
+            <strong>Καθαρίζω τις πέτρες</strong>
+            <span style="font-size:0.88rem;color:var(--on-surface-variant);">Βαθαίνω τη ρίζα για να αντέχω την κριτική και τον Σταυρό.</span>
+          </button>
+
+          <button type="button" class="branch-btn" id="pledge-opt-thorns" aria-pressed="false" onclick="selectVerdictOption('thorns')">
+            <span class="kicker">Βήμα 3 · Κατά των Αγκαθιών</span>
+            <strong>Βγάζω τα αγκάθια</strong>
+            <span style="font-size:0.88rem;color:var(--on-surface-variant);">Περιορίζω τον θόρυβο και το άγχος του status στην οικογένεια.</span>
+          </button>
+
+          <button type="button" class="branch-btn" id="pledge-opt-patience" aria-pressed="false" onclick="selectVerdictOption('patience')">
+            <span class="kicker">Βήμα 4 · Προς την Αγαθή Γη</span>
+            <strong>Καλλιεργώ υπομονή</strong>
+            <span style="font-size:0.88rem;color:var(--on-surface-variant);">Δέχομαι την επιτυχία με ταπείνωση και την αποτυχία ως νέα αρχή.</span>
+          </button>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="juror-pledge-input">Προσωπικό σημείωμα ετυμηγορίας (μία συγκεκριμένη απόφαση για αυτή την εβδομάδα)</label>
+          <textarea id="juror-pledge-input" placeholder="π.χ. Στην επόμενη δυσκολία στην εργασία ή στο σπίτι, δεν θα κλειστώ στον φόβο της αποτυχίας, αλλά θα δώσω χρόνο στη σιωπή και στον διάλογο..."></textarea>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" onclick="submitJurorVerdict()">Καταχώρηση Ετυμηγορίας Ενόρκου</button>
+          <button type="button" class="btn btn-emerald" onclick="exportTrialRecord()">Εξαγωγή Πρακτικού (.txt)</button>
+          <button type="button" class="btn btn-secondary" id="reset-btn" onclick="resetTrialState(this)">Επαναφορά Φακέλου</button>
+        </div>
+        <div class="inline-feedback" id="verdict-feedback" role="status" aria-live="polite"></div>
+
+        <div class="verdict-banner" id="official-verdict-banner" hidden>
+          <span class="kicker" style="color:var(--on-tertiary-container);">Επίσημη Ετυμηγορία της Δίκης</span>
+          <h3>Τέλος στις μόνιμες ταμπέλες — Η δεκτικότητα είναι επιλογή και όχι πεπρωμένο</h3>
+          <p id="official-verdict-summary"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <strong>Πηγές &amp; Διδακτικό Πλαίσιο</strong>
+      <span>
+        Βασισμένο στο Ευαγγέλιο κατά Ματθαίον (13, 1–23), στην πατερική ερμηνεία του Αγίου Ιωάννου
+        του Χρυσοστόμου και στο εκπαιδευτικό υλικό της τάξης: «Η Δίκη των 4 Εδαφών», «Βιωματική
+        Προσέγγιση: Υπαρξιακοί Στόχοι, Εργασία, Οικογένεια &amp; Διαχείριση Επιτυχίας/Αποτυχίας»,
+        «Παιδαγωγική Μεθοδολογία: Κλιμακωτά Ερωτήματα» και «Διδακτικός Μηχανισμός Ενόρκων».
+      </span>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const SOILS = {
+      road: {
+        id: 'road',
+        name: `Παρά την Οδόν (Πατημένος Δρόμος)`,
+        shortName: `Παρά την Οδόν`,
+        pct: 0,
+        subtitle: `Επιφανειακή ρουτίνα, συνήθεια και αδράνεια ακρόασης`,
+        summary: `Η επιφάνεια έχει σκληρυνθεί από το διαρκές πάτημα. Ο σπόρος μένει ακάλυπτος στο φως και χάνεται πριν καν ριζώσει.`,
+        prosecution: `Η σκληρότητα του εδάφους δείχνει καρδιά απολύτως αδιάφορη και κλειστή στην αλήθεια. Ό,τι κι αν ειπωθεί, απλώς γλιστρά στην επιφάνεια.`,
+        defense: `Το έδαφος δεν γεννήθηκε δρόμος — έγινε σκληρό από τα αμέτρητα «πατήματα» της βιασύνης, της ρουτίνας και των παλιών τραυμάτων. Ό,τι πατήθηκε μπορεί να οργωθεί.`,
+        theology: `Ο Λόγος του Θεού ακούγεται μηχανικά χωρίς εσωτερική κατανόηση και «έρχεται ο πονηρός και αρπάζει το εσπαρμένο». Χωρίς υπέρβαση της αδράνειας, το μήνυμα του Σταυρού μένει εξωτερικό έθιμο και δεν αγγίζει την ύπαρξη.`,
+        existential: `Στην εργασία και στις οικογενειακές σχέσεις κυριαρχεί η διεκπεραιωτική ρουτίνα: κάνουμε ό,τι «πρέπει» χωρίς παρόν νόημα. Οποιαδήποτε ουσιαστική συμβουλή ή αφορμή διόρθωσης χάνεται μέσα στη συνήθεια.`,
+        roadmap: `Οργώνουμε το μονοπάτι: σπάμε συνειδητά τη μηχανική ρουτίνα, αφιερώνοντας χρόνο πραγματικής προσοχής σε ένα πρόσωπο ή σε μια ουσιαστική αλήθεια.`,
+        scaleNote: `Στον Πατημένο Δρόμο τα αρνητικά της ρουτίνας κυριαρχούν αν δεν υπάρξει ρήξη με τη συνήθεια. Ακόμη και λίγες σμαραγδένιες επιλογές αρκούν για να ξεκινήσει το όργωμα.`,
+        posWeights: [
+          { id: 'r_p1', label: `Αναγνώριση της μηχανικής ρουτίνας («ξυπνάω» από τον αυτόματο πιλότο)`, pts: 3 },
+          { id: 'r_p2', label: `Ευκαιρία επαναλαμβανόμενης σποράς (ο Σπορέας δεν αποκλείει τον δρόμο)`, pts: 2 },
+          { id: 'r_p3', label: `Συνειδητή παύση 10 λεπτών σιωπής μέσα στη μέρα`, pts: 3 }
+        ],
+        negWeights: [
+          { id: 'r_n1', label: `Διεκπεραιωτική στάση σε εργασία, μελέτη και σχέσεις`, pts: 3 },
+          { id: 'r_n2', label: `Προκατάληψη και άμυνα απέναντι σε κάθε συμβουλή`, pts: 3 },
+          { id: 'r_n3', label: `Κυνισμός μετά από παλιές αποτυχίες («τίποτα δεν αλλάζει»)`, pts: 2 }
+        ]
+      },
+      rocky: {
+        id: 'rocky',
+        name: `Πετρώδες Έδαφος`,
+        shortName: `Πετρώδες Έδαφος`,
+        pct: 25,
+        subtitle: `Επιφανειακός ενθουσιασμός χωρίς βάθος ρίζας`,
+        summary: `Υπάρχει λεπτό στρώμα χώματος που θερμαίνεται γρήγορα, αλλά κάτω από την επιφάνεια κρύβεται συμπαγής πέτρα που εμποδίζει τη ρίζα.`,
+        prosecution: `Αυτός ο ρηχός συναισθηματικός ενθουσιασμός είναι μοιραίο ελάττωμα. Μόλις χτυπήσει η κοινωνική πίεση ή η πρώτη θλίψη, όλα καταρρέουν.`,
+        defense: `Η αρχική χαρά ήταν αληθινή! Δεν πρόκειται για υποκρισία, αλλά για έλλειψη χρόνου και εσωτερικής προετοιμασίας. Ο φόβος της απόρριψης φρέναρε τη ρίζα.`,
+        theology: `Όταν έρχεται «θλίψη ή διωγμός διά τον λόγον», ο άνθρωπος σκανδαλίζεται. Εδώ αποκαλύπτεται η σημασία του Σταυρού: ο χριστιανισμός δεν είναι μόνο συγκίνηση, αλλά αντοχή στον καύσωνα και σταθερή εμπιστοσύνη όταν λείπουν τα χειροκροτήματα.`,
+        existential: `Εκδηλώνεται ως έντονος ενθουσιασμός σε ένα νέο επαγγελματικό σχέδιο ή μια σχέση, που όμως εγκαταλείπεται μόλις φανούν οι πρώτες δυσκολίες, η κόπωση ή ο φόβος της απόρριψης και της αποτυχίας.`,
+        roadmap: `Καθαρίζουμε τις πέτρες: απομακρύνουμε τα κρυφά «σκληρά» κομμάτια φόβου και επιφανειακής προβολής, χτίζοντας σταθερές καθημερινές συνήθειες βάθους.`,
+        scaleNote: `Στο Πετρώδες Έδαφος υπάρχει γνήσια χαρά, αλλά η ρηχότητα την καθιστά ευάλωτη στον καύσωνα. Κάθε «πέτρα» που αφαιρείται μετατρέπει τη συγκίνηση σε αντοχή.`,
+        posWeights: [
+          { id: 'k_p1', label: `Γνήσια αρχική χαρά και ετοιμότητα να δεχτώ το καλό`, pts: 3 },
+          { id: 'k_p2', label: `Σταθερή καθημερινή συνέπεια πέρα από τη διάθεση της στιγμής`, pts: 3 },
+          { id: 'k_p3', label: `Αποδοχή της δυσκολίας ως δοκιμασίας ωρίμανσης`, pts: 2 }
+        ],
+        negWeights: [
+          { id: 'k_n1', label: `Φόβος της κοινωνικής κριτικής και της απόρριψης`, pts: 3 },
+          { id: 'k_n2', label: `Εγκατάλειψη προσπάθειας στον πρώτο «καύσωνα» εμποδίων`, pts: 3 },
+          { id: 'k_n3', label: `Αναζήτηση μόνο εύκολης επιβράβευσης και συναισθηματισμού`, pts: 2 }
+        ]
+      },
+      thorns: {
+        id: 'thorns',
+        name: `Άκανθες (Ανάμεσα στα Αγκάθια)`,
+        shortName: `Άκανθες`,
+        pct: 75,
+        subtitle: `Η μέριμνα του αιώνος τούτου και το άγχος της επιτυχίας`,
+        summary: `Το χώμα είναι βαθύ και η ρίζα κατεβαίνει, όμως τα αγκάθια μεγαλώνουν παράλληλα και κλέβουν φως, χώρο και οξυγόνο.`,
+        prosecution: `Εδώ δεν φταίει η έλλειψη ρίζας, αλλά η απληστία και ο εγωισμός: η καρδιά θέλει και τον Θεό και την κοσμική κυριαρχία ταυτόχρονα.`,
+        defense: `Δεν υπάρχει απαραίτητα κακία, αλλά ο σύγχρονος τρελός ρυθμός: το άγχος της επιβίωσης, οι ατελείωτες ειδοποιήσεις, ο θόρυβος και οι πιέσεις γίνονται αόρατα δεσμά.`,
+        theology: `Η «μέριμνα του αιώνος τούτου και η απάτη του πλούτου» συμπνίγουν τον Λόγο ώστε να μένει άκαρπος. Ο Σταυρός καλεί σε ιεράρχηση: να μην επιτρέψουμε στα δευτερεύοντα να πνίξουν το «ενός εστί χρεία».`,
+        existential: `Η εργασία και η φροντίδα της οικογένειας κατακλύζονται από υπερωρίες, οικονομικό άγχος και την ανάγκη κοινωνικής προβολής (status). Οι καλές προθέσεις αγάπης πνίγονται μέσα στον θόρυβο.`,
+        roadmap: `Βγάζουμε τα αγκάθια: ξεκαθαρίζουμε προτεραιότητες, πετάμε το άγχος του status και προστατεύουμε τον χώρο της οικογένειας και της εσωτερικής ειρήνης.`,
+        scaleNote: `Στις Άκανθες υπάρχει βαθιά ρίζα (75%), γι’ αυτό η μάχη είναι στοχευμένη: δεν λείπει η καλή πρόθεση, αλλά η αποσυμφόρηση από τις μέριμνες.`,
+        posWeights: [
+          { id: 't_p1', label: `Υπάρχει ήδη 75% βάθος ρίζας και ειλικρινές ενδιαφέρον`, pts: 3 },
+          { id: 't_p2', label: `Συνειδητή ιεράρχηση: η προσφορά πάνω από την προβολή`, pts: 3 },
+          { id: 't_p3', label: `Αποτοξίνωση από τον θόρυβο και τις περιττές υποχρεώσεις`, pts: 2 }
+        ],
+        negWeights: [
+          { id: 't_n1', label: `Υπερβολική μέριμνα επιβίωσης και ατελείωτο στρες`, pts: 3 },
+          { id: 't_n2', label: `Κυνήγι κοινωνικού status στην εργασία ή στο σχολείο`, pts: 3 },
+          { id: 't_n3', label: `Συνεχής διάσπαση προσοχής (ειδοποιήσεις, βιασύνη)`, pts: 2 }
+        ]
+      },
+      good: {
+        id: 'good',
+        name: `Αγαθή Γη (Καλή Γη)`,
+        shortName: `Αγαθή Γη`,
+        pct: 100,
+        subtitle: `Ενεργή δεκτικότητα, βάθος ρίζας και καρποφορία εν υπομονή`,
+        summary: `Βαθύ, καθαρό και δουλεμένο χώμα. Ο σπόρος κατεβαίνει, αντέχει στον ήλιο, ξεπερνά τις διακυμάνσεις και αποδίδει 30, 60 και 100 φορές.`,
+        prosecution: `Είναι άραγε μια προνομιούχα ελίτ καρδιών που γεννήθηκαν «τέλειες», αφήνοντας τις υπόλοιπες χωρίς ελπίδα;`,
+        defense: `Όχι! Η καλή γη δεν είναι μαγεία ούτε τυχερό DNA. Είναι το αποτέλεσμα καθημερινής επιλογής, καλλιέργειας, σιωπής, αναστοχασμού και μεγάλης υπομονής.`,
+        theology: `Είναι εκείνοι που ακούν τον Λόγο, τον κατανοούν και «καρποφορούσιν εν υπομονή». Ο Σταυρός γίνεται ο τόπος όπου η επιτυχία μένει ταπεινή και η αποτυχία μετατρέπεται σε γόνιμο όργωμα χάριτος.`,
+        existential: `Η εργασία βιώνεται ως διακονία και η οικογένεια ως χώρος αποδοχής. Η επιτυχία δεν γεννά αλαζονεία και καμία αποτυχία δεν σφραγίζει τον άνθρωπο ως ακατάλληλο — γίνεται αφετηρία ωρίμανσης.`,
+        roadmap: `Καλλιεργούμε την υπομονή: συντηρούμε το έδαφος με σιωπή, διάκριση, ευγνωμοσύνη στην επιτυχία και ελπίδα στη δοκιμασία.`,
+        scaleNote: `Η Αγαθή Γη δεν στερείται πειρασμών, αλλά οι σμαραγδένιες δυνάμεις της σιωπής, της υπομονής και της διακονίας υπερισχύουν καθαρά.`,
+        posWeights: [
+          { id: 'g_p1', label: `Σιωπή, αναστοχασμός και βαθιά κατανόηση του Λόγου`, pts: 3 },
+          { id: 'g_p2', label: `Υπομονή στον χρόνο της καρποφορίας (30, 60, 100×)`, pts: 3 },
+          { id: 'g_p3', label: `Εργασία ως διακονία & οικογένεια ως χώρος αποδοχής`, pts: 3 }
+        ],
+        negWeights: [
+          { id: 'g_n1', label: `Κίνδυνος εφησυχασμού ή αλαζονείας στην επιτυχία`, pts: 2 },
+          { id: 'g_n2', label: `Πίεση εξωτερικών δυσκολιών και κόπωση αναμονής`, pts: 2 }
+        ]
+      }
+    };
+
+    const QUESTIONS = [
+      {
+        id: 'q1',
+        level: '1',
+        levelLabel: `Επίπεδο 1 · Βιωματικό`,
+        title: `Προσφορά ή άγχος προβολής (status);`,
+        prompt: `Όταν προσπαθούμε να πετύχουμε στην εργασία, στο σχολείο ή στους στόχους μας, πότε κινούμαστε από διάθεση προσφοράς και πότε από το άγχος της κοινωνικής προβολής;`,
+        hint: `Παιδαγωγική Νύξη: Παρατήρησε πώς αντιδράς όταν η προσπάθειά σου δεν αναγνωρίζεται δημόσια. Αν χάνεται η χαρά σου αμέσως, ίσως κυριαρχούν οι «άκανθες» του status.`,
+        placeholder: `Σημείωσε ένα παράδειγμα από την καθημερινότητά σου...`
+      },
+      {
+        id: 'q2',
+        level: '1',
+        levelLabel: `Επίπεδο 1 · Βιωματικό`,
+        title: `Αποτυχία στην οικογένεια & στις σχέσεις`,
+        prompt: `Πώς αντιδρούμε όταν μια προσπάθειά μας στην οικογένεια ή στις σχέσεις αποτυγχάνει; Νιώθουμε ότι αποτύχαμε ως πρόσωπα ή ότι χρειάζεται να αλλάξουμε εσωτερικές συνθήκες;`,
+        hint: `Παιδαγωγική Νύξη: Η Υπεράσπιση θυμίζει ότι καμία αποτυχία δεν είναι μόνιμη καταδίκη· είναι το «όργωμα» που αποκαλύπτει πού χρειάζεται βαθύτερη ρίζα.`,
+        placeholder: `Κατέγραψε πώς διαχειρίζεσαι μια δυσκολία σε σχέση ή οικογένεια...`
+      },
+      {
+        id: 'q3',
+        level: '2',
+        levelLabel: `Επίπεδο 2 · Διαλεκτικό`,
+        title: `Σύγχρονος θόρυβος: ελάττωμα ή αόρατα δεσμά;`,
+        prompt: `Είναι οι «άκανθες» (ειδοποιήσεις, βιασύνη, άγχος επιβίωσης) απόδειξη εγωισμού, όπως λέει η Κατηγορία, ή παγίδα ενός ρυθμού ζωής που πνίγει τις καλές μας προθέσεις;`,
+        hint: `Παιδαγωγική Νύξη: Ζύγισε και τις δύο οπτικές — την προσωπική ευθύνη των επιλογών μας αλλά και τη συμπάθεια για την πίεση της εποχής.`,
+        placeholder: `Διατύπωσε τη θέση σου ως ένορκος...`
+      },
+      {
+        id: 'q4',
+        level: '2',
+        levelLabel: `Επίπεδο 2 · Διαλεκτικό`,
+        title: `Μόνιμοι χαρακτήρες ή μεταβλητές συνθήκες;`,
+        prompt: `Αν ο ίδιος άνθρωπος μπορεί τη Δευτέρα να ακούει σαν «πατημένος δρόμος», την Τετάρτη σαν «άκανθες» και την Παρασκευή σαν «αγαθή γη», τι αλλάζει στην έννοια της ευθύνης;`,
+        hint: `Παιδαγωγική Νύξη: Ο «Τροχός της Ελευθερίας» μεταφέρει το βάρος από τις ταμπέλες («είμαι έτσι») στη συνειδητή καθημερινή στάση («πώς ακούω σήμερα»).`,
+        placeholder: `Σκέψου πώς μεταβάλλεται το εσωτερικό σου έδαφος μέσα στην εβδομάδα...`
+      },
+      {
+        id: 'q5',
+        level: '3',
+        levelLabel: `Επίπεδο 3 · Θεολογικό`,
+        title: `Ο Σπορέας χωρίς διακρίσεις & η ελευθερία`,
+        prompt: `Γιατί ο Σπορέας ρίχνει πολύτιμο σπόρο ακόμη και πάνω στις πέτρες και στον δρόμο, παρόλο που γνωρίζει τον κίνδυνο; Τι αποκαλύπτει αυτό για τον Θεό και την ελευθερία μας;`,
+        hint: `Πατερική Νύξη (Ιωάννης Χρυσόστομος): Ο Θεός δεν προδικάζει καμία καρδιά ως ακατάλληλη· προσφέρει σε όλους την ίδια χάρη, περιμένοντας τη δική μας ελεύθερη καλλιέργεια.`,
+        placeholder: `Πώς ερμηνεύεις αυτή τη θεϊκή «σπατάλη» αγάπης;...`
+      },
+      {
+        id: 'q6',
+        level: '3',
+        levelLabel: `Επίπεδο 3 · Θεολογικό`,
+        title: `Ο «καύσωνας» και η σημασία του Σταυρού`,
+        prompt: `Πώς η λογική του Σταυρού μεταμορφώνει τόσο τον ενθουσιασμό της επιτυχίας (ώστε να μη γίνει αλαζονεία) όσο και τον πόνο της αποτυχίας (ώστε να γίνει γόνιμο όργωμα);`,
+        hint: `Πατερική Νύξη: Ο Σταυρός είναι η απόλυτη κένωση και υπομονή· δείχνει ότι ο καρπός ωριμάζει μέσα από τη θυσία και τη διάρκεια, όχι από τη στιγμιαία λάμψη.`,
+        placeholder: `Σύνδεσε την έννοια του Σταυρού με έναν προσωπικό σου στόχο...`
+      }
+    ];
+
+    const DILEMMAS = {
+      work: {
+        id: 'work',
+        kicker: `Δίλημμα Α΄ · Εργασία, Σχολείο & Επιτυχία`,
+        title: `Μεγάλη ευκαιρία διάκρισης με τίμημα την εξάντληση και τον ανταγωνισμό`,
+        context: `Σου παρουσιάζεται μια σπουδαία επαγγελματική ή σχολική ευκαιρία. Όμως ο φόρτος απαιτεί να θυσιάσεις κάθε εσωτερική σιωπή, να συγκρίνεσαι διαρκώς και να μετράς την αξία σου μόνο με την κοινωνική προβολή.`,
+        branches: [
+          {
+            id: 'w_b1',
+            tag: `Κλάδος Α΄ · Πατημένος Δρόμος`,
+            label: `Διεκπεραιωτική ρουτίνα χωρίς ψυχή`,
+            summary: `Κάνεις τα ελάχιστα μηχανικά, αποφεύγοντας τόσο το ρίσκο όσο και το βάθος.`,
+            chain: [
+              { step: `1. Άμεση Στάση`, text: `Αποφεύγεις την πίεση δουλεύοντας «στον αυτόματο πιλότο», χωρίς προσωπικό ενδιαφέρον.` },
+              { step: `2. Εργασιακή Συνέπεια`, text: `Η δουλειά γίνεται βαρετό βάρος· κάθε δημιουργική συμβουλή περνά απαρατήρητη.` },
+              { step: `3. Πνευματική Έκβαση`, text: `Η καρδιά σκληραίνει στην αδιαφορία και χάνει την αίσθηση του έργου ως διακονίας.` }
+            ],
+            verdictTitle: `Ετυμηγορία: «Ασφάλεια χωρίς Καρπό»`,
+            pros: [
+              `Άμεση αποφυγή του έντονου στρες και του φόβου της έκθεσης.`,
+              `Διατήρηση μιας επιφανειακής καθημερινής ηρεμίας.`
+            ],
+            cons: [
+              `Απώλεια νοήματος, χαράς και δημιουργικότητας στην εργασία.`,
+              `Πνευματική νάρκωση: ο «σπόρος» κάθε νέας ευκαιρίας μένει ασυγκόμιστος.`
+            ],
+            overcome: `Σπάσε τη μηχανική στάση θέτοντας έναν μικρό, ανιδιοτελή στόχο προσφοράς υπέρ ενός συναδέλφου ή συμμαθητή.`
+          },
+          {
+            id: 'w_b2',
+            tag: `Κλάδος Β΄ · Άκανθες`,
+            label: `Απεριόριστο κυνήγι status & επιτυχίας`,
+            summary: `Αποδέχεσαι τα πάντα με υπερβολική μέριμνα, θυσιάζοντας σχέσεις και ανάπαυση για την προβολή.`,
+            chain: [
+              { step: `1. Άμεση Στάση`, text: `Ξεκινάς με υψηλή ένταση, διαρκή έλεγχο ειδοποιήσεων και άγχος επιβεβαίωσης.` },
+              { step: `2. Εργασιακή & Οικογενειακή Συνέπεια`, text: `Αποκτάς εξωτερική αναγνώριση, αλλά αποξενώνεσαι από τους οικείους σου.` },
+              { step: `3. Πνευματική Έκβαση`, text: `Τα «αγκάθια» της μέριμνας πνίγουν την εσωτερική ειρήνη· η επιτυχία γεννά αλαζονεία ή εξάντληση.` }
+            ],
+            verdictTitle: `Ετυμηγορία: «Κοσμική Λάμψη με Εσωτερική Ασφυξία»`,
+            pros: [
+              `Υψηλή παραγωγικότητα και γρήγορη εξωτερική επιβράβευση.`,
+              `Ανάπτυξη φιλοδοξίας και τεχνικής ετοιμότητας.`
+            ],
+            cons: [
+              `Χρόνιο άγχος, σύγκριση και εξάρτηση της αυτοεκτίμησης από τη γνώμη των άλλων.`,
+              `Συμπνιγμός της αγάπης και της ευγνωμοσύνης κάτω από τη βιασύνη.`
+            ],
+            overcome: `Όρισε «άβατο» χρόνου για σιωπή και οικογένεια, μετατοπίζοντας το κέντρο από το «τι κερδίζω» στο «τι προσφέρω».`
+          },
+          {
+            id: 'w_b3',
+            tag: `Κλάδος Γ΄ · Αγαθή Γη`,
+            label: `Εργασία ως διακονία με όρια & υπομονή`,
+            summary: `Επιδιώκεις την αριστεία με ήθος προσφοράς, κρατώντας ταπεινότητα και σταθερά όρια.`,
+            chain: [
+              { step: `1. Άμεση Στάση`, text: `Δουλεύεις με επιμέλεια και αίσθημα ευθύνης, αλλά αρνείσαι να θυσιάσεις την αξιοπρέπεια και τους ανθρώπους.` },
+              { step: `2. Εργασιακή & Οικογενειακή Συνέπεια`, text: `Χτίζεις σχέσεις εμπιστοσύνης· η επιτυχία μοιράζεται και δεν φθείρει το σπίτι.` },
+              { step: `3. Πνευματική Έκβαση`, text: `Ο κόπος γίνεται καρποφορία διαρκείας· η επιτυχία βιώνεται ως δώρο και ευθύνη.` }
+            ],
+            verdictTitle: `Ετυμηγορία: «Καρποφορία σε Βάθος Χρόνου»`,
+            pros: [
+              `Σταθερή εξέλιξη χωρίς απώλεια της ψυχικής και οικογενειακής ισορροπίας.`,
+              `Ελευθερία από την αλαζονεία και το άγχος της διαρκούς σύγκρισης.`
+            ],
+            cons: [
+              `Πιο αργή πορεία αναγνώρισης σε περιβάλλοντα που επιβραβεύουν τον θόρυβο.`,
+              `Απαιτεί διαρκή αυτοπειθαρχία για να τίθενται όρια.`
+            ],
+            overcome: `Συντήρησε την υπομονή σου: η αληθινή αξία του σπόρου αποδεικνύεται στη διάρκεια, όχι στην ταχύτητα.`
+          }
+        ]
+      },
+      family: {
+        id: 'family',
+        kicker: `Δίλημμα Β΄ · Οικογένεια & Διαχείριση Αποτυχίας`,
+        title: `Όταν μια ειλικρινής προσπάθεια στις οικογενειακές σχέσεις αποτυγχάνει`,
+        context: `Προσπάθησες να στηρίξεις ένα αγαπημένο πρόσωπο ή να αποκαταστήσεις το κλίμα στο σπίτι, αλλά η προσπάθεια έπεσε στο κενό, έφερε παρεξήγηση και νιώθεις πίκρα ή απογοήτευση.`,
+        branches: [
+          {
+            id: 'f_b1',
+            tag: `Κλάδος Α΄ · Πετρώδες Έδαφος`,
+            label: `Άμεση απόσυρση λόγω φόβου απόρριψης`,
+            summary: `Επειδή δεν είδες άμεσο αποτέλεσμα, κλείνεσαι και λες «εγώ προσπάθησα, τέλος».`,
+            chain: [
+              { step: `1. Άμεση Στάση`, text: `Η αρχική καλή διάθεση σβήνει μόλις συναντήσει άρνηση ή ψυχρότητα.` },
+              { step: `2. Οικογενειακή Συνέπεια`, text: `Υψώνεται τοίχος σιωπής· η σχέση μένει σε επιφανειακή τυπικότητα.` },
+              { step: `3. Πνευματική Έκβαση`, text: `Πιστεύεις ότι απέτυχες οριστικά ως πρόσωπο ή ότι ο άλλος δεν αλλάζει ποτέ.` }
+            ],
+            verdictTitle: `Ετυμηγορία: «Εύθραυστη Ευαισθησία»`,
+            pros: [
+              `Προστασία του εγωισμού από μια δεύτερη συναισθηματική πληγή.`,
+              `Αποφυγή άμεσης τριβής και σύγκρουσης.`
+            ],
+            cons: [
+              `Η αποτυχία παγιώνεται ως οριστική ρήξη και δεν επιτρέπει θεραπεία.`,
+              `Επιβεβαιώνεται η έλλειψη βαθιάς ρίζας στην αγάπη.`
+            ],
+            overcome: `Θυμήσου πως η αγάπη δεν μετριέται από την άμεση ανταπόδοση· καθάρισε τις «πέτρες» της πικρίας και άφησε ανοιχτή την πόρτα.`
+          },
+          {
+            id: 'f_b2',
+            tag: `Κλάδος Β΄ · Αυστηρή Κριτική`,
+            label: `Ενοχοποίηση & εμμονή στο τυπικό δίκαιο`,
+            summary: `Κρατάς λογαριασμό λαθών, απαιτώντας από τον άλλον να αποδείξει πρώτος ότι άλλαξε.`,
+            chain: [
+              { step: `1. Άμεση Στάση`, text: `Μετατρέπεις το οικογενειακό τραύμα σε δικαστήριο απόδοσης ευθυνών.` },
+              { step: `2. Οικογενειακή Συνέπεια`, text: `Διατηρείται μια εξωτερική τάξη, αλλά η σχέση ψυχραίνεται σε νομική συναλλαγή.` },
+              { step: `3. Πνευματική Έκβαση`, text: `Κίνδυνος υπαρξιακής απομόνωσης («έξω από τη γιορτή» της συμφιλίωσης).` }
+            ],
+            verdictTitle: `Ετυμηγορία: «Τυπική Δικαιοσύνη χωρίς Έλεος»`,
+            pros: [
+              `Ξεκάθαρα όρια απέναντι σε άδικες συμπεριφορές.`,
+              `Αίσθηση δικαίωσης της δικής σου συνέπειας.`
+            ],
+            cons: [
+              `Απουσία ελέους που μπλοκάρει τη μετάνοια και τη συμφιλίωση.`,
+              `Βαθαίνει τη σκληρότητα του «πατημένου δρόμου» μέσα στο σπίτι.`
+            ],
+            overcome: `Μεταμόρφωσε το δίκαιο σε αγάπη: διάκρινε το λάθος από το πρόσωπο και πρόσφερε χώρο για νέα αρχή.`
+          },
+          {
+            id: 'f_b3',
+            tag: `Κλάδος Γ΄ · Αγαθή Γη`,
+            label: `Η αποτυχία ως «όργωμα» & υπομονή`,
+            summary: `Αποδέχεσαι το λάθος ή το όριο χωρίς πανικό, αλλάζεις εσωτερικές συνθήκες και επιμένεις ταπεινά.`,
+            chain: [
+              { step: `1. Άμεση Στάση`, text: `Δεν ταυτίζεις την αποτυχία μιας προσπάθειας με την αξία σου ως ανθρώπου.` },
+              { step: `2. Οικογενειακή Συνέπεια`, text: `Δημιουργείς κλίμα ασφάλειας και αποδοχής όπου χωρούν η διόρθωση και ο διάλογος.` },
+              { step: `3. Πνευματική Έκβαση`, text: `Το ράγισμα της αποτυχίας σπάει τη σκληρότητα της αλαζονείας και γεννά βαθύτερη σχέση.` }
+            ],
+            verdictTitle: `Ετυμηγορία: «Αναγεννητική Υπομονή»`,
+            pros: [
+              `Θεραπεία του τραύματος σε βάθος χρόνου και αποκατάσταση εμπιστοσύνης.`,
+              `Απελευθέρωση από την τελειομανία και την ενοχή.`
+            ],
+            cons: [
+              `Απαιτεί μεγάλη συναισθηματική αντοχή και παραίτηση από την άμεση δικαίωση.`,
+              `Η αλλαγή αργεί να φανεί εξωτερικά.`
+            ],
+            overcome: `Συνέχισε να σπέρνεις καλοσύνη χωρίς διακρίσεις, όπως ο Σπορέας της παραβολής.`
+          }
+        ]
+      },
+      cross: {
+        id: 'cross',
+        kicker: `Δίλημμα Γ΄ · Πίστη, Λόγος Θεού & Σημασία του Σταυρού`,
+        title: `Όταν η πίστη συναντά τον «καύσωνα» της ειρωνείας και της θυσίας`,
+        context: `Έζησες μια περίοδο έντονου πνευματικού ενθουσιασμού. Τώρα όμως έρχονται αμφιβολίες, ειρωνεία από το περιβάλλον, σιωπή του Θεού ή μια προσωπική δοκιμασία που θυμίζει το βάρος του Σταυρού.`,
+        branches: [
+          {
+            id: 'c_b1',
+            tag: `Κλάδος Α΄ · Πετρώδες Έδαφος`,
+            label: `Εγκατάλειψη στον πρώτο καύσωνα`,
+            summary: `Θεωρείς ότι η πίστη «δεν λειτουργεί» αφού δεν σε προστάτευσε από τον κόπο και την κριτική.`,
+            chain: [
+              { step: `1. Άμεση Στάση`, text: `Αποσύρεσαι από την πνευματική ζωή μόλις χαθεί η αρχική συναισθηματική ευφορία.` },
+              { step: `2. Κοινωνική Συνέπεια`, text: `Ευθυγραμμίζεσαι με την πλειοψηφία για να αποφύγεις την απόρριψη.` },
+              { step: `3. Πνευματική Έκβαση`, text: `Ο σπόρος ξεραίνεται· ο Σταυρός παραμένει σκάνδαλο και ακατανόητο βάρος.` }
+            ],
+            verdictTitle: `Ετυμηγορία: «Πίστη της Ευκολίας»`,
+            pros: [
+              `Άμεση κοινωνική αποδοχή και αποφυγή εσωτερικής σύγκρουσης.`,
+              `Καμία απαίτηση θυσίας ή αναμονής.`
+            ],
+            cons: [
+              `Κενό νοήματος μπροστά στις μεγάλες υπαρξιακές κρίσεις της ζωής.`,
+              `Συρρίκνωση της πίστης σε περαστική συγκίνηση.`
+            ],
+            overcome: `Αναγνώρισε ότι οι δοκιμασίες δεν ακυρώνουν τον σπόρο, αλλά ελέγχουν το βάθος της ρίζας.`
+          },
+          {
+            id: 'c_b2',
+            tag: `Κλάδος Β΄ · Άκανθες`,
+            label: `Συμβιβασμός με «λίγο απ’ όλα»`,
+            summary: `Κρατάς εξωτερικούς θρησκευτικούς τύπους, αλλά οι πραγματικές σου αποφάσεις υπακούουν στον φόβο και το συμφέρον.`,
+            chain: [
+              { step: `1. Άμεση Στάση`, text: `Προσπαθείς να συνδυάσεις την πίστη με τη διαρκή αναζήτηση κοσμικής ασφάλειας.` },
+              { step: `2. Κοινωνική Συνέπεια`, text: `Κανείς δεν σε ενοχλεί, αλλά η ζωή σου δεν διαφέρει ουσιαστικά από τον θόρυβο γύρω σου.` },
+              { step: `3. Πνευματική Έκβαση`, text: `Διατηρείται μια μορφή πίστης χωρίς καρποφορία αγάπης και θυσίας.` }
+            ],
+            verdictTitle: `Ετυμηγορία: «Πίστη Συμπνιγμένη από Μέριμνες»`,
+            pros: [
+              `Διατήρηση θρησκευτικής ταυτότητας χωρίς ρήξη με τα κοσμικά πρότυπα.`,
+              `Αίσθηση ισορροπίας σε επιφανειακό επίπεδο.`
+            ],
+            cons: [
+              `Εσωτερικός διχασμός: ο Λόγος μένει «άκαρπος».`,
+              `Η εμπιστοσύνη στον Θεό υποχωρεί μπροστά στην ασφάλεια του χρήματος και του ελέγχου.`
+            ],
+            overcome: `Δοκίμασε ένα συγκεκριμένο έργο αθόρυβης προσφοράς, ξεριζώνοντας την ανάγκη να είσαι αρεστός παντού.`
+          },
+          {
+            id: 'c_b3',
+            tag: `Κλάδος Γ΄ · Αγαθή Γη & Σταυρός`,
+            label: `Ρίζωμα στον Σταυρό & αντοχή`,
+            summary: `Μένεις πιστός στον Λόγο ακόμη και μέσα στη σιωπή ή την κριτική, βλέποντας τον Σταυρό ως δύναμη ζωής.`,
+            chain: [
+              { step: `1. Άμεση Στάση`, text: `Εμβαθύνεις στην προσευχή και στη συνάντηση με τον Χριστό πέρα από τη συγκίνηση.` },
+              { step: `2. Κοινωνική Συνέπεια`, text: `Ακτινοβολείς ηρεμία και ανιδιοτελή αγάπη που δεν εκβιάζει κανέναν.` },
+              { step: `3. Πνευματική Έκβαση`, text: `Ο καύσωνας δεν καίει το φυτό αλλά ωριμάζει τον καρπό (30, 60, 100×) με ταπείνωση.` }
+            ],
+            verdictTitle: `Ετυμηγορία: «Ελευθερία με Βαθιές Ρίζες»`,
+            pros: [
+              `Ακλόνητο υπαρξιακό κέντρο που δεν καταρρέει στις κρίσεις.`,
+              `Μεταμόρφωση του πόνου και της θυσίας σε γνήσια καρποφορία αγάπης.`
+            ],
+            cons: [
+              `Προϋποθέτει αποδοχή του Σταυρού, υπομονή και απάρνηση της επιφανειακής λάμψης.`,
+              `Ενίοτε φέρνει παρεξήγηση από όσους κρίνουν με καθαρά κοσμικά μέτρα.`
+            ],
+            overcome: `Θυμήσου την υπόσχεση της παραβολής: η υπομονή της αγαθής γης φέρνει πολλαπλάσιο καρπό.`
+          }
+        ]
+      }
+    };
+
+    const VERDICT_LABELS = {
+      plow: `Οργώνω το μονοπάτι — σπάω τη ρουτίνα στην εργασία, την οικογένεια και την ακρόαση του Λόγου.`,
+      stone: `Καθαρίζω τις πέτρες — χτίζω βαθιά ρίζα για να αντέχω την κριτική, τον καύσωνα και τον Σταυρό.`,
+      thorns: `Βγάζω τα αγκάθια — απορρίπτω το άγχος του status και προστατεύω τη σιωπή και τους δικούς μου.`,
+      patience: `Καλλιεργώ υπομονή — δέχομαι την επιτυχία ως διακονία και την αποτυχία ως γόνιμο όργωμα.`
+    };
+
+    let appState = {
+      activeSoil: 'good',
+      scaleSoil: 'good',
+      disabledWeights: {},
+      customWeights: { road: [], rocky: [], thorns: [], good: [] },
+      answers: {},
+      questionFilter: 'all',
+      activeDilemma: 'work',
+      activeBranches: { work: 'w_b3', family: 'f_b3', cross: 'c_b3' },
+      verdictChoice: '',
+      verdictNote: '',
+      verdictSubmitted: false
+    };
+
+    function getSoilSvg(soilId) {
+      if (soilId === 'road') {
+        return `<svg viewBox="0 0 320 240" width="100%" height="240" aria-hidden="true">
+          <rect x="0" y="0" width="320" height="105" fill="var(--primary-container)" rx="8"/>
+          <circle cx="270" cy="36" r="20" fill="var(--data-3)" opacity="0.85"/>
+          <rect x="0" y="105" width="320" height="22" fill="var(--secondary)" opacity="0.55"/>
+          <rect x="0" y="127" width="320" height="113" fill="var(--surface-container-high)"/>
+          <line x1="20" y1="112" x2="300" y2="112" stroke="var(--on-surface-variant)" stroke-width="4" stroke-dasharray="10 6"/>
+          <ellipse cx="160" cy="100" rx="9" ry="6" fill="var(--primary)"/>
+          <path d="M 105 56 Q 130 42 152 62 Q 168 46 184 60" fill="none" stroke="var(--on-surface-variant)" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="160" y="168" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface-variant)">Σκληρή, πατημένη επιφάνεια — Ρίζα 0%</text>
+          <text x="160" y="190" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="12" fill="var(--on-primary-container)">Ο σπόρος μένει ακάλυπτος</text>
+        </svg>`;
+      }
+      if (soilId === 'rocky') {
+        return `<svg viewBox="0 0 320 240" width="100%" height="240" aria-hidden="true">
+          <rect x="0" y="0" width="320" height="105" fill="var(--primary-container)" rx="8"/>
+          <circle cx="270" cy="38" r="24" fill="var(--primary)" opacity="0.85"/>
+          <line x1="236" y1="38" x2="224" y2="38" stroke="var(--primary)" stroke-width="2.5"/>
+          <line x1="244" y1="62" x2="232" y2="72" stroke="var(--primary)" stroke-width="2.5"/>
+          <rect x="0" y="105" width="320" height="32" fill="var(--soil-earth)"/>
+          <rect x="0" y="137" width="320" height="103" fill="var(--soil-rock)"/>
+          <polygon points="45,140 120,132 195,144 275,134 295,185 35,188" fill="var(--outline)"/>
+          <path d="M 160 112 L 160 66" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M 160 80 Q 178 68 184 82" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+          <path d="M 160 112 L 154 130 M 160 112 L 167 128" stroke="var(--on-surface-variant)" stroke-width="2"/>
+          <text x="160" y="214" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface-variant)">Συμπαγής πέτρα — Ρίζα 25%</text>
+        </svg>`;
+      }
+      if (soilId === 'thorns') {
+        return `<svg viewBox="0 0 320 240" width="100%" height="240" aria-hidden="true">
+          <rect x="0" y="0" width="320" height="105" fill="var(--primary-container)" rx="8"/>
+          <rect x="0" y="105" width="320" height="135" fill="var(--outline-variant)"/>
+          <path d="M 160 105 L 160 44" stroke="var(--tertiary)" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M 160 105 L 150 165 M 160 105 L 170 160 M 160 135 L 144 176" stroke="var(--on-surface-variant)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M 105 105 Q 112 58 134 38 M 115 78 L 130 72 M 120 58 L 136 55" stroke="var(--data-4)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M 215 105 Q 208 58 186 38 M 205 78 L 190 72 M 200 58 L 184 55" stroke="var(--data-4)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="105" cy="40" r="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="105" y="44" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10" font-weight="700" fill="var(--on-primary-container)">Άγχος</text>
+          <circle cx="222" cy="40" r="16" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="222" y="44" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="10" font-weight="700" fill="var(--on-primary-container)">Status</text>
+          <text x="160" y="212" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface-variant)">Ρίζα 75% — Αλλά τα αγκάθια πνίγουν το φως</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 320 240" width="100%" height="240" aria-hidden="true">
+        <rect x="0" y="0" width="320" height="105" fill="var(--tertiary-container)" rx="8"/>
+        <circle cx="272" cy="36" r="18" fill="var(--data-3)" opacity="0.9"/>
+        <rect x="0" y="105" width="320" height="135" fill="var(--soil-earth)"/>
+        <path d="M 160 105 L 160 28" stroke="var(--tertiary)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 160 72 Q 134 52 126 66 Q 144 74 160 72 Z" fill="var(--tertiary)"/>
+        <path d="M 160 58 Q 186 38 194 52 Q 176 60 160 58 Z" fill="var(--tertiary)"/>
+        <circle cx="152" cy="32" r="5" fill="var(--data-3)"/>
+        <circle cx="168" cy="32" r="5" fill="var(--data-3)"/>
+        <circle cx="160" cy="22" r="5" fill="var(--data-3)"/>
+        <path d="M 160 105 L 160 205 M 160 124 L 122 178 M 160 124 L 198 178 M 160 152 L 136 202 M 160 152 L 184 202" stroke="var(--on-tertiary-container)" stroke-width="2.6" stroke-linecap="round"/>
+        <text x="160" y="226" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-tertiary-container)">Βαθιά ρίζα 100% — Καρποφορία 30, 60, 100×</text>
+      </svg>`;
+    }
+
+    function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(function () {});
+      }
+    }
+
+    function selectSoil(soilId, scrollToTrial) {
+      if (!SOILS[soilId]) return;
+      appState.activeSoil = soilId;
+      renderSoilDossier();
+      saveAppState();
+      if (scrollToTrial) {
+        const el = document.getElementById('trial');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function renderSoilDossier() {
+      const soil = SOILS[appState.activeSoil] || SOILS.good;
+      const keys = ['road', 'rocky', 'thorns', 'good'];
+
+      keys.forEach(function (k) {
+        const tab = document.getElementById('tab-' + k);
+        if (tab) tab.setAttribute('aria-pressed', k === soil.id ? 'true' : 'false');
+        const arch = document.getElementById('arch-' + k);
+        if (arch) {
+          if (k === soil.id) arch.classList.add('is-active');
+          else arch.classList.remove('is-active');
+        }
+        const row = document.getElementById('row-' + k);
+        if (row) {
+          if (k === soil.id) row.classList.add('is-highlighted');
+          else row.classList.remove('is-highlighted');
+        }
+      });
+
+      const divider = document.getElementById('dossier-divider');
+      if (divider) divider.textContent = `◆ Φάκελος Κατάθεσης: ${soil.shortName} ◆`;
+
+      const badge = document.getElementById('soil-viability-badge');
+      if (badge) {
+        badge.textContent = `Βιωσιμότητα: ${soil.pct}%`;
+        badge.className = soil.pct === 100 ? 'badge-emerald' : 'badge-terracotta';
+      }
+
+      const svgBox = document.getElementById('soil-svg-container');
+      if (svgBox) svgBox.innerHTML = getSoilSvg(soil.id);
+
+      const pctText = document.getElementById('soil-pct-text');
+      if (pctText) pctText.textContent = `${soil.pct}%`;
+
+      const pb = document.getElementById('soil-progressbar');
+      if (pb) pb.setAttribute('aria-valuenow', String(soil.pct));
+
+      const barFill = document.getElementById('soil-bar-fill');
+      if (barFill) {
+        barFill.style.width = `${soil.pct}%`;
+        barFill.style.backgroundColor = soil.pct >= 75 ? 'var(--tertiary)' : 'var(--primary)';
+      }
+
+      const mapText = [
+        ['soil-summary-note', soil.summary],
+        ['soil-title', `${soil.name} — ${soil.subtitle}`],
+        ['soil-attitude', soil.subtitle],
+        ['soil-prosecution', soil.prosecution],
+        ['soil-defense', soil.defense],
+        ['soil-theology', soil.theology],
+        ['soil-existential', soil.existential],
+        ['soil-roadmap', soil.roadmap]
+      ];
+      mapText.forEach(function (pair) {
+        const el = document.getElementById(pair[0]);
+        if (el) el.textContent = pair[1];
+      });
+    }
+
+    function selectScaleSoil(soilId) {
+      if (!SOILS[soilId]) return;
+      appState.scaleSoil = soilId;
+      renderScale();
+      saveAppState();
+    }
+
+    function toggleWeight(weightId) {
+      if (appState.disabledWeights[weightId]) {
+        delete appState.disabledWeights[weightId];
+      } else {
+        appState.disabledWeights[weightId] = true;
+      }
+      renderScale();
+      saveAppState();
+    }
+
+    function addCustomWeight(ev) {
+      ev.preventDefault();
+      const textEl = document.getElementById('custom-weight-text');
+      const typeEl = document.getElementById('custom-weight-type');
+      const fbEl = document.getElementById('custom-weight-feedback');
+      if (!textEl || !typeEl || !fbEl) return;
+
+      const text = textEl.value.trim();
+      if (text.length < 4) {
+        fbEl.className = 'inline-feedback';
+        fbEl.textContent = `Γράψε τουλάχιστον 4 χαρακτήρες για να προστεθεί το επιχείρημα στη ζυγαριά.`;
+        return;
+      }
+
+      const soilId = appState.scaleSoil;
+      if (!appState.customWeights[soilId]) appState.customWeights[soilId] = [];
+      appState.customWeights[soilId].push({
+        id: `cw_${Date.now()}`,
+        type: typeEl.value,
+        label: text,
+        pts: 2
+      });
+
+      textEl.value = '';
+      fbEl.className = 'inline-feedback ok';
+      fbEl.textContent = `Το στοιχείο προστέθηκε στη ζυγαριά για το έδαφος «${SOILS[soilId].shortName}».`;
+      renderScale();
+      saveAppState();
+    }
+
+    function renderScale() {
+      const soil = SOILS[appState.scaleSoil] || SOILS.good;
+      ['road', 'rocky', 'thorns', 'good'].forEach(function (k) {
+        const tab = document.getElementById('scale-tab-' + k);
+        if (tab) tab.setAttribute('aria-pressed', k === soil.id ? 'true' : 'false');
+      });
+
+      const divider = document.getElementById('scale-divider');
+      if (divider) divider.textContent = `◆ Ζυγαριά Ενόρκων: ${soil.shortName} ◆`;
+
+      const customList = appState.customWeights[soil.id] || [];
+      const allPos = soil.posWeights.concat(customList.filter(function (c) { return c.type === 'pos'; }));
+      const allNeg = soil.negWeights.concat(customList.filter(function (c) { return c.type === 'neg'; }));
+
+      let posTotal = 0;
+      let negTotal = 0;
+
+      const posContainer = document.getElementById('scale-pos-list');
+      if (posContainer) {
+        posContainer.innerHTML = '';
+        allPos.forEach(function (item) {
+          const active = !appState.disabledWeights[item.id];
+          if (active) posTotal += item.pts;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'weight-toggle pos';
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.onclick = function () { toggleWeight(item.id); };
+
+          const spanLabel = document.createElement('span');
+          spanLabel.textContent = item.label;
+          const spanPts = document.createElement('span');
+          spanPts.className = 'weight-pts';
+          spanPts.textContent = `+${item.pts}`;
+
+          btn.appendChild(spanLabel);
+          btn.appendChild(spanPts);
+          posContainer.appendChild(btn);
+        });
+      }
+
+      const negContainer = document.getElementById('scale-neg-list');
+      if (negContainer) {
+        negContainer.innerHTML = '';
+        allNeg.forEach(function (item) {
+          const active = !appState.disabledWeights[item.id];
+          if (active) negTotal += item.pts;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'weight-toggle neg';
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.onclick = function () { toggleWeight(item.id); };
+
+          const spanLabel = document.createElement('span');
+          spanLabel.textContent = item.label;
+          const spanPts = document.createElement('span');
+          spanPts.className = 'weight-pts';
+          spanPts.textContent = `−${item.pts}`;
+
+          btn.appendChild(spanLabel);
+          btn.appendChild(spanPts);
+          negContainer.appendChild(btn);
+        });
+      }
+
+      const net = posTotal - negTotal;
+      const posEl = document.getElementById('scale-pos-score');
+      const negEl = document.getElementById('scale-neg-score');
+      const netEl = document.getElementById('scale-net-score');
+      if (posEl) posEl.textContent = `+${posTotal}`;
+      if (negEl) negEl.textContent = `−${negTotal}`;
+      if (netEl) {
+        netEl.textContent = net > 0 ? `+${net}` : `${net}`;
+        netEl.style.color = net > 0 ? 'var(--tertiary)' : (net < 0 ? 'var(--primary)' : 'var(--on-surface)');
+      }
+
+      // Tilt beam: positive net tilts left side down (negative angle), negative net tilts right side down (positive angle)
+      const angle = Math.max(-14, Math.min(14, -net * 1.6));
+      const beam = document.getElementById('scale-beam-group');
+      if (beam) beam.setAttribute('transform', `rotate(${angle})`);
+
+      const statusBadge = document.getElementById('scale-status-badge');
+      if (statusBadge) {
+        if (net >= 3) {
+          statusBadge.className = 'badge-emerald';
+          statusBadge.textContent = `Υπεροχή Σμαραγδένιων (+${net})`;
+        } else if (net <= -2) {
+          statusBadge.className = 'badge-terracotta';
+          statusBadge.textContent = `Επικράτηση Τερακότα (${net})`;
+        } else {
+          statusBadge.className = 'badge-brass';
+          statusBadge.textContent = `Κρίσιμη Ισορροπία (${net >= 0 ? '+' + net : net})`;
+        }
+      }
+
+      const interpEl = document.getElementById('scale-interpretation');
+      if (interpEl) interpEl.textContent = soil.scaleNote;
+    }
+
+    function filterQuestions(level) {
+      appState.questionFilter = level;
+      ['all', '1', '2', '3'].forEach(function (lvl) {
+        const btn = document.getElementById('qfilter-' + lvl);
+        if (btn) btn.setAttribute('aria-pressed', lvl === level ? 'true' : 'false');
+      });
+      QUESTIONS.forEach(function (q) {
+        const card = document.getElementById('qcard-' + q.id);
+        if (card) {
+          if (level === 'all' || q.level === level) card.classList.remove('is-hidden');
+          else card.classList.add('is-hidden');
+        }
+      });
+      saveAppState();
+    }
+
+    function toggleQuestionHint(qId, btn) {
+      const box = document.getElementById('qhint-' + qId);
+      if (!box || !btn) return;
+      const isHidden = box.hasAttribute('hidden');
+      if (isHidden) {
+        box.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.textContent = `Απόκρυψη Νύξης`;
+      } else {
+        box.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = `Παιδαγωγική / Πατερική Νύξη`;
+      }
+    }
+
+    function updateQuestionAnswer(qId, value) {
+      appState.answers[qId] = value;
+      updateQuestionsProgress();
+      saveAppState();
+    }
+
+    function updateQuestionsProgress() {
+      let count = 0;
+      QUESTIONS.forEach(function (q) {
+        const val = appState.answers[q.id];
+        if (val && val.trim().length > 0) count += 1;
+      });
+      const badge = document.getElementById('questions-progress-badge');
+      if (badge) badge.textContent = `Καταχωρημένες απαντήσεις: ${count} / ${QUESTIONS.length}`;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      QUESTIONS.forEach(function (q) {
+        const card = document.createElement('article');
+        card.className = 'question-card';
+        card.id = 'qcard-' + q.id;
+        if (appState.questionFilter !== 'all' && appState.questionFilter !== q.level) {
+          card.classList.add('is-hidden');
+        }
+
+        const badge = document.createElement('span');
+        badge.className = q.level === '3' ? 'badge-emerald' : (q.level === '2' ? 'badge-brass' : 'badge-terracotta');
+        badge.style.alignSelf = 'flex-start';
+        badge.textContent = q.levelLabel;
+
+        const title = document.createElement('h3');
+        title.textContent = q.title;
+
+        const prompt = document.createElement('p');
+        prompt.style.fontSize = '0.95rem';
+        prompt.textContent = q.prompt;
+
+        const hintBtn = document.createElement('button');
+        hintBtn.type = 'button';
+        hintBtn.className = 'btn btn-secondary btn-sm';
+        hintBtn.style.alignSelf = 'flex-start';
+        hintBtn.setAttribute('aria-expanded', 'false');
+        hintBtn.textContent = `Παιδαγωγική / Πατερική Νύξη`;
+        hintBtn.onclick = function () { toggleQuestionHint(q.id, hintBtn); };
+
+        const hintBox = document.createElement('div');
+        hintBox.className = 'hint-box';
+        hintBox.id = 'qhint-' + q.id;
+        hintBox.setAttribute('hidden', '');
+        hintBox.textContent = q.hint;
+
+        const fieldWrap = document.createElement('div');
+        fieldWrap.className = 'field-group';
+        fieldWrap.style.marginTop = 'auto';
+
+        const lbl = document.createElement('label');
+        lbl.className = 'field-label';
+        lbl.setAttribute('for', 'qinput-' + q.id);
+        lbl.textContent = `Η σκέψη σου (Ενόρκου)`;
+
+        const ta = document.createElement('textarea');
+        ta.id = 'qinput-' + q.id;
+        ta.placeholder = q.placeholder;
+        ta.value = appState.answers[q.id] || '';
+        ta.oninput = function () { updateQuestionAnswer(q.id, this.value); };
+
+        fieldWrap.appendChild(lbl);
+        fieldWrap.appendChild(ta);
+
+        card.appendChild(badge);
+        card.appendChild(title);
+        card.appendChild(prompt);
+        card.appendChild(hintBtn);
+        card.appendChild(hintBox);
+        card.appendChild(fieldWrap);
+        container.appendChild(card);
+      });
+
+      updateQuestionsProgress();
+    }
+
+    function selectDilemma(dilemmaId) {
+      if (!DILEMMAS[dilemmaId]) return;
+      appState.activeDilemma = dilemmaId;
+      renderDecisionTree();
+      saveAppState();
+    }
+
+    function selectBranch(branchId) {
+      appState.activeBranches[appState.activeDilemma] = branchId;
+      renderDecisionTree();
+      saveAppState();
+    }
+
+    function renderDecisionTree() {
+      const dilemma = DILEMMAS[appState.activeDilemma] || DILEMMAS.work;
+      ['work', 'family', 'cross'].forEach(function (id) {
+        const btn = document.getElementById('dilemma-btn-' + id);
+        if (btn) btn.setAttribute('aria-pressed', id === dilemma.id ? 'true' : 'false');
+      });
+
+      const kickerEl = document.getElementById('dilemma-kicker');
+      const titleEl = document.getElementById('dilemma-title');
+      const ctxEl = document.getElementById('dilemma-context');
+      if (kickerEl) kickerEl.textContent = dilemma.kicker;
+      if (titleEl) titleEl.textContent = dilemma.title;
+      if (ctxEl) ctxEl.textContent = dilemma.context;
+
+      const selectedId = appState.activeBranches[dilemma.id] || dilemma.branches[0].id;
+      let activeBranch = dilemma.branches[0];
+
+      const grid = document.getElementById('branch-options-grid');
+      if (grid) {
+        grid.innerHTML = '';
+        dilemma.branches.forEach(function (b) {
+          const isSelected = b.id === selectedId;
+          if (isSelected) activeBranch = b;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'branch-btn';
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          btn.onclick = function () { selectBranch(b.id); };
+
+          const tag = document.createElement('span');
+          tag.className = 'kicker';
+          tag.textContent = b.tag;
+
+          const strong = document.createElement('strong');
+          strong.textContent = b.label;
+
+          const desc = document.createElement('span');
+          desc.style.fontSize = '0.88rem';
+          desc.style.color = 'var(--on-surface-variant)';
+          desc.textContent = b.summary;
+
+          btn.appendChild(tag);
+          btn.appendChild(strong);
+          btn.appendChild(desc);
+          grid.appendChild(btn);
+        });
+      }
+
+      const chainEl = document.getElementById('consequences-chain');
+      if (chainEl) {
+        chainEl.innerHTML = '';
+        activeBranch.chain.forEach(function (c) {
+          const stepDiv = document.createElement('div');
+          stepDiv.className = 'chain-step';
+          const k = document.createElement('span');
+          k.className = 'kicker';
+          k.textContent = c.step;
+          const p = document.createElement('p');
+          p.style.fontSize = '0.9375rem';
+          p.textContent = c.text;
+          stepDiv.appendChild(k);
+          stepDiv.appendChild(p);
+          chainEl.appendChild(stepDiv);
+        });
+      }
+
+      const vTag = document.getElementById('branch-verdict-tag');
+      const vTitle = document.getElementById('branch-verdict-title');
+      const prosList = document.getElementById('branch-pros-list');
+      const consList = document.getElementById('branch-cons-list');
+      const overcomeEl = document.getElementById('branch-overcome-text');
+
+      if (vTag) vTag.textContent = activeBranch.tag;
+      if (vTitle) vTitle.textContent = activeBranch.verdictTitle;
+      if (overcomeEl) overcomeEl.textContent = activeBranch.overcome;
+
+      if (prosList) {
+        prosList.innerHTML = '';
+        activeBranch.pros.forEach(function (txt) {
+          const li = document.createElement('li');
+          li.textContent = txt;
+          prosList.appendChild(li);
+        });
+      }
+      if (consList) {
+        consList.innerHTML = '';
+        activeBranch.cons.forEach(function (txt) {
+          const li = document.createElement('li');
+          li.textContent = txt;
+          consList.appendChild(li);
+        });
+      }
+    }
+
+    function selectVerdictOption(optId) {
+      if (!VERDICT_LABELS[optId]) return;
+      appState.verdictChoice = optId;
+      renderVerdictSection();
+      saveAppState();
+    }
+
+    function submitJurorVerdict() {
+      const fb = document.getElementById('verdict-feedback');
+      const noteEl = document.getElementById('juror-pledge-input');
+      if (!fb || !noteEl) return;
+
+      appState.verdictNote = noteEl.value.trim();
+      if (!appState.verdictChoice) {
+        fb.className = 'inline-feedback';
+        fb.textContent = `Επίλεξε πρώτα ένα από τα 4 βήματα καλλιέργειας παραπάνω για να καταχωρηθεί η ψήφος σου.`;
+        return;
+      }
+
+      appState.verdictSubmitted = true;
+      fb.className = 'inline-feedback ok';
+      fb.textContent = `Η ετυμηγορία σου καταχωρήθηκε στον φάκελο της δίκης.`;
+      renderVerdictSection();
+      saveAppState();
+    }
+
+    function renderVerdictSection() {
+      ['plow', 'stone', 'thorns', 'patience'].forEach(function (id) {
+        const btn = document.getElementById('pledge-opt-' + id);
+        if (btn) btn.setAttribute('aria-pressed', id === appState.verdictChoice ? 'true' : 'false');
+      });
+
+      const noteEl = document.getElementById('juror-pledge-input');
+      if (noteEl && noteEl.value !== appState.verdictNote) {
+        noteEl.value = appState.verdictNote || '';
+      }
+
+      const banner = document.getElementById('official-verdict-banner');
+      const summary = document.getElementById('official-verdict-summary');
+      if (banner && summary) {
+        if (appState.verdictSubmitted && appState.verdictChoice) {
+          banner.removeAttribute('hidden');
+          const choiceText = VERDICT_LABELS[appState.verdictChoice];
+          const extra = appState.verdictNote ? ` Προσωπική δέσμευση: «${appState.verdictNote}».` : '';
+          summary.textContent = `Η επιλογή σου ως ενόρκου: ${choiceText}${extra} Η αληθινή ελευθερία απαιτεί βαθιές ρίζες και ενεργή, συνειδητή δεκτικότητα.`;
+        } else {
+          banner.setAttribute('hidden', '');
+        }
+      }
+    }
+
+    function exportTrialRecord() {
+      const fb = document.getElementById('verdict-feedback');
+      const noteEl = document.getElementById('juror-pledge-input');
+      if (noteEl) appState.verdictNote = noteEl.value.trim();
+
+      const lines = [
+        `ΠΡΑΚΤΙΚΟ ΕΝΟΡΚΟΥ — Η ΔΙΚΗ ΤΩΝ 4 ΕΔΑΦΩΝ (Ματθ. 13, 1–23)`,
+        `=============================================================`,
+        `Επιλεγμένο Έδαφος Μελέτης: ${SOILS[appState.activeSoil].name}`,
+        `Ζυγαριά Ενόρκων (Έδαφος): ${SOILS[appState.scaleSoil].name}`,
+        ``,
+        `--- ΑΠΑΝΤΗΣΕΙΣ ΣΤΑ ΚΛΙΜΑΚΩΤΑ ΕΡΩΤΗΜΑΤΑ ---`
+      ];
+
+      QUESTIONS.forEach(function (q, idx) {
+        const ans = (appState.answers[q.id] || '').trim() || `(Χωρίς απάντηση)`;
+        lines.push(`${idx + 1}. [${q.levelLabel}] ${q.prompt}`);
+        lines.push(`   Απάντηση: ${ans}`);
+      });
+
+      lines.push(``);
+      lines.push(`--- ΤΕΛΙΚΗ ΕΤΥΜΗΓΟΡΙΑ ΕΝΟΡΚΟΥ ---`);
+      lines.push(`Επιλογή Καλλιέργειας: ${appState.verdictChoice ? VERDICT_LABELS[appState.verdictChoice] : '(Δεν έχει επιλεγεί)'}`);
+      lines.push(`Προσωπική Δέσμευση: ${appState.verdictNote || '(Δεν έχει καταχωρηθεί)'}`);
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'praktiko_dikis_4_edafon.txt'
+        });
+        if (fb) {
+          fb.className = 'inline-feedback ok';
+          fb.textContent = `Το πρακτικό εξήχθη ως praktiko_dikis_4_edafon.txt.`;
+        }
+      } else {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'praktiko_dikis_4_edafon.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function resetTrialState(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Πάτησε ξανά για επιβεβαίωση`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Επαναφορά Φακέλου`;
+
+      appState = {
+        activeSoil: 'good',
+        scaleSoil: 'good',
+        disabledWeights: {},
+        customWeights: { road: [], rocky: [], thorns: [], good: [] },
+        answers: {},
+        questionFilter: 'all',
+        activeDilemma: 'work',
+        activeBranches: { work: 'w_b3', family: 'f_b3', cross: 'c_b3' },
+        verdictChoice: '',
+        verdictNote: '',
+        verdictSubmitted: false
+      };
+
+      const fb = document.getElementById('verdict-feedback');
+      if (fb) {
+        fb.className = 'inline-feedback ok';
+        fb.textContent = `Ο φάκελος της δίκης επανήλθε στην αρχική κατάσταση.`;
+      }
+
+      renderAll();
+      saveAppState();
+    }
+
+    function renderAll() {
+      renderSoilDossier();
+      renderScale();
+      renderQuestions();
+      renderDecisionTree();
+      renderVerdictSection();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+            if (!appState.disabledWeights) appState.disabledWeights = {};
+            if (!appState.customWeights) appState.customWeights = { road: [], rocky: [], thorns: [], good: [] };
+            if (!appState.answers) appState.answers = {};
+            if (!appState.activeBranches) appState.activeBranches = { work: 'w_b3', family: 'f_b3', cross: 'c_b3' };
+          }
+        } catch (e) {}
+      }
+
+      const pledgeEl = document.getElementById('juror-pledge-input');
+      if (pledgeEl) {
+        pledgeEl.oninput = function () {
+          appState.verdictNote = this.value;
+          saveAppState();
+        };
+      }
+
+      renderAll();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>Ο Μέγας Βασίλειος μέσα από τον Επιτάφιο Λόγο του Αγίου Γρηγορίου του Θεολόγου</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1b5e3a;
+      --positive-container: #e0efe6;
+      --on-positive: #13472b;
+      --warning: #8a5300;
+      --warning-container: #f5ead3;
+
+      /* Focus */
+      --focus: #990f3d;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts (Greek-supporting families first) */
+      --font-headline: 'Noto Serif', 'Bitter', serif;
+      --font-body: 'Source Serif 4', 'Noto Serif', serif;
+      --font-label: 'Source Sans 3', 'Noto Sans', sans-serif;
+
+      /* Shape (Broadsheet square corners) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Broadsheet Typography & Rules */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.16;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.24;
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Masthead */
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-lg);
+    }
+
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+
+    .nav-anchor {
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) var(--space-xs);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .nav-anchor:hover {
+      color: var(--on-primary-container);
+      text-decoration-thickness: 2px;
+    }
+
+    .lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.28rem);
+      line-height: 1.52;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Key Figures Strip (Broadsheet hairline columns) */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .figure-note {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Sections */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Study Progress Bar */
+    .study-tracker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      padding: var(--space-sm) 0;
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      margin-bottom: var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .study-pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .stage-jump-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .stage-jump-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .stage-jump-btn.is-studied {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive);
+    }
+
+    /* 5-Stage Chronicle Layout */
+    .chronicle-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+
+    .stage-entry {
+      display: grid;
+      grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-column);
+      align-items: start;
+    }
+    .stage-entry:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .stage-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-right: var(--space-md);
+      border-right: var(--rule-column);
+    }
+
+    .stage-index {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .stage-era {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+
+    .stage-keywords-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .study-mark-btn {
+      margin-top: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: transparent;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      align-self: flex-start;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .study-mark-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .study-mark-btn.is-studied {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .stage-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .pull-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 1.125rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-xs) 0 var(--space-xs) var(--space-md);
+      margin: var(--space-xs) 0;
+      max-width: 58ch;
+    }
+    .pull-quote-cite {
+      display: block;
+      font-style: normal;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Interactive Threat Rebuttal Panel (Stage 5) */
+    .rebuttal-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: var(--rule-section);
+      padding: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+    .rebuttal-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+    .rebuttal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .rebuttal-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .rebuttal-btn:hover {
+      background: var(--surface-container);
+    }
+    .rebuttal-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .rebuttal-content {
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+    }
+    .rebuttal-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .rebuttal-meaning {
+      font-size: 0.98rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Two-Stage Activity */
+    .activity-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+
+    .activity-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      padding: var(--space-md);
+    }
+
+    .status-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .status-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .status-metric-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .status-metric-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Stage 1: Scramble Grid */
+    .stage-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .stage-block-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-sm);
+    }
+
+    .scramble-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .scramble-card {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-top: 3px solid var(--outline);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .scramble-card.is-solved {
+      background: var(--surface-container-low);
+      border-color: var(--positive);
+      border-top-color: var(--positive);
+    }
+    .scramble-card.has-error {
+      border-color: var(--error);
+      border-top-color: var(--error);
+    }
+
+    .scramble-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .scramble-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .scramble-card.is-solved .scramble-num {
+      color: var(--positive);
+    }
+
+    .scramble-badge {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .scramble-card.is-solved .scramble-badge {
+      color: var(--positive);
+    }
+
+    .scramble-clue {
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .slots-row, .tiles-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .letter-slot {
+      min-width: 44px;
+      height: 44px;
+      padding: 0 var(--space-xs);
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .letter-slot.is-filled {
+      background: var(--background);
+      border-style: solid;
+      border-color: var(--outline);
+    }
+    .letter-slot.is-filled:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .scramble-card.is-solved .letter-slot.is-filled {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive);
+      cursor: default;
+    }
+
+    .letter-tile {
+      min-width: 44px;
+      height: 44px;
+      padding: 0 var(--space-xs);
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .letter-tile:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+    .letter-tile:disabled {
+      opacity: 0.25;
+      cursor: default;
+      transform: none;
+    }
+
+    /* Keyboard alternative input row */
+    .type-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: var(--rule-column);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 180px;
+    }
+    .input-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .text-input:focus {
+      border-color: var(--primary);
+    }
+
+    .card-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .card-feedback {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      min-height: 1.4em;
+    }
+    .card-feedback.is-ok { color: var(--positive); }
+    .card-feedback.is-err { color: var(--error); }
+    .card-feedback.is-info { color: var(--on-surface-variant); }
+
+    /* Stage 2: Cloze Summary Activity */
+    .word-bank-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .word-bank-panel .tag {
+      color: var(--primary);
+    }
+
+    .word-bank-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .word-bank-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .bank-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .bank-chip:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .bank-chip.is-selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .bank-chip.is-used {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border-style: dashed;
+      opacity: 0.65;
+    }
+    .bank-chip.is-locked {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+
+    .cloze-summary-box {
+      background: var(--background);
+      border: 2px solid var(--outline);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .cloze-text {
+      font-family: var(--font-body);
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
+      line-height: 2.05;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+
+    .cloze-blank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-width: 120px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      margin: 0 var(--space-xs);
+      vertical-align: middle;
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.2;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .cloze-blank:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .cloze-blank.is-targeted {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .cloze-blank.is-filled {
+      background: var(--surface-container);
+      border-style: solid;
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .cloze-blank.is-correct {
+      background: var(--positive-container);
+      border-style: solid;
+      border-color: var(--positive);
+      color: var(--on-positive);
+    }
+    .cloze-blank.is-wrong {
+      background: var(--primary-container);
+      border-style: solid;
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .cloze-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+
+    .cloze-feedback-banner {
+      padding: var(--space-md);
+      border-left: 4px solid var(--outline);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.98rem;
+      font-weight: 600;
+      display: none;
+    }
+    .cloze-feedback-banner.is-visible { display: block; }
+    .cloze-feedback-banner.is-success {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+      color: var(--on-positive);
+    }
+    .cloze-feedback-banner.is-error {
+      border-left-color: var(--error);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .cloze-feedback-banner.is-warn {
+      border-left-color: var(--warning);
+      background: var(--warning-container);
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md) 0;
+      }
+      .columns > :nth-child(odd) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .stage-entry {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+      .stage-meta {
+        border-right: 0;
+        border-bottom: var(--rule-column);
+        padding-right: 0;
+        padding-bottom: var(--space-sm);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .columns > :first-child {
+        border-top: 0;
+      }
+      .cloze-summary-box {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-line">
+        <span>Πατρολογική Μελέτη · Εισαγωγή στον Επιτάφιο Λόγο</span>
+        <nav class="masthead-nav" aria-label="Πλοήγηση ενοτήτων">
+          <button type="button" class="nav-anchor" onclick="scrollToSection('section-journey')">Πνευματική Πορεία</button>
+          <button type="button" class="nav-anchor" onclick="scrollToSection('section-activity')">Διβάθμια Δραστηριότητα</button>
+          <button type="button" class="nav-anchor" onclick="scrollToSection('section-sources')">Πηγές</button>
+        </nav>
+      </div>
+
+      <h1>Ο Μέγας Βασίλειος μέσα από τον Επιτάφιο Λόγο του Αγίου Γρηγορίου του Θεολόγου</h1>
+      <p class="lede">
+        Ο Επιτάφιος Λόγος, τον οποίο εκφώνησε ο Άγιος Γρηγόριος περίπου τρία έτη μετά την κοίμηση του πνευματικού του αδελφού, δεν είναι μια απλή ρητορική προσωπογραφία· είναι μαρτυρία μιας υποδειγματικής φιλίας «ίσου προς ίσον», που αποτυπώνει την πορεία του Βασιλείου από τη θύραθεν παιδεία έως το μαρτυρικό φρόνημα του επισκόπου.
+      </p>
+
+      <div class="columns" aria-label="Βασικοί σταθμοί χρονολογίου">
+        <div>
+          <div class="figure-label">Σπουδές στην Αθήνα</div>
+          <div class="figure-value">352 μ.Χ.</div>
+          <div class="figure-note">Συνάντηση Γρηγορίου &amp; Βασιλείου</div>
+        </div>
+        <div>
+          <div class="figure-label">Αποχώρηση στον Πόντο</div>
+          <div class="figure-value">363 μ.Χ.</div>
+          <div class="figure-note">Ειρηνική άσκηση αντί σχίσματος</div>
+        </div>
+        <div>
+          <div class="figure-label">Επίσκοπος Καισαρείας</div>
+          <div class="figure-value">370–378</div>
+          <div class="figure-note">Διακονία &amp; αγώνας υπέρ Ορθοδοξίας</div>
+        </div>
+        <div>
+          <div class="figure-label">Επιτάφιος Λόγος</div>
+          <div class="figure-value">~381 μ.Χ.</div>
+          <div class="figure-note">Μετά τη Β΄ Οικουμενική Σύνοδο</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: SPIRITUAL JOURNEY -->
+    <section id="section-journey" class="section-open" aria-labelledby="journey-title">
+      <div class="section-header-row">
+        <div>
+          <div class="section-label">Μέρος Πρώτο · Συνοπτική Παρουσίαση</div>
+          <h2 id="journey-title">Η πνευματική διαδρομή του Μεγάλου Βασιλείου σε πέντε σταθμούς</h2>
+        </div>
+        <span class="tag">Πρόοδος Μελέτης: <span id="studied-count">0</span>/5 σταθμοί</span>
+      </div>
+
+      <div class="study-tracker" aria-label="Συντομεύσεις σταθμών μελέτης">
+        <span>Μετάβαση σε σταθμό:</span>
+        <div class="study-pill-list">
+          <button type="button" class="stage-jump-btn" id="jump-stage-1" onclick="scrollToSection('stage-1')">Α΄ Παιδικά χρόνια</button>
+          <button type="button" class="stage-jump-btn" id="jump-stage-2" onclick="scrollToSection('stage-2')">Β΄ Αθήνα</button>
+          <button type="button" class="stage-jump-btn" id="jump-stage-3" onclick="scrollToSection('stage-3')">Γ΄ Πόντος</button>
+          <button type="button" class="stage-jump-btn" id="jump-stage-4" onclick="scrollToSection('stage-4')">Δ΄ Βασιλειάδα</button>
+          <button type="button" class="stage-jump-btn" id="jump-stage-5" onclick="scrollToSection('stage-5')">Ε΄ Εξουσία</button>
+        </div>
+      </div>
+
+      <div class="chronicle-list">
+        <!-- Stage 1 -->
+        <article id="stage-1" class="stage-entry">
+          <div class="stage-meta">
+            <span class="stage-index">Σταθμός Α΄</span>
+            <div class="stage-era">Παιδικά χρόνια &amp; προετοιμασία προ της ιερωσύνης</div>
+            <p class="stage-keywords-note">Ευγενική καταγωγή, οικογενειακή αγωγή και σύνδεση λόγου και βίου.</p>
+            <button type="button" class="study-mark-btn" id="mark-btn-1" onclick="toggleStageStudied(1)">
+              <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+              <span>Σημείωση μελέτης</span>
+            </button>
+          </div>
+          <div class="stage-body">
+            <h3>Η αρετή ως βίωμα πριν από κάθε θεσμικό αξίωμα</h3>
+            <p>
+              Ο Άγιος Γρηγόριος ξεκινά το εγκώμιό του με έναν φαινομενικά παράδοξο τρόπο: δεν εξαίρει δυσμενείς εξωτερικές συνθήκες, αλλά την ευγενική καταγωγή και την αρετή των γονέων του Βασιλείου. Με αυτό υπογραμμίζει τόσο την αξία του καλού οικογενειακού περιβάλλοντος στην ανατροφή ενός νέου, όσο και το μέγεθος του προσωπικού αγώνα του Βασιλείου, ο οποίος κατάφερε να ξεπεράσει ακόμη και τους τόσο αξιόλογους γονείς του.
+            </p>
+            <p>
+              Πολύ πριν λάβει την ιερωσύνη, ο Βασίλειος έδειξε σπάνια διάκριση: δεν απέρριψε την «έξωθεν» ελληνική παιδεία, αλλά την αξιοποίησε δημιουργικά για να εκφράσει τα νοήματα της πίστεως, τονίζοντας ότι αληθής φιλοσοφία είναι η ενάρετη ζωή και η ένωση θεωρίας και πράξεως.
+            </p>
+            <blockquote class="pull-quote">
+              «…ῥήτωρ ἐν ῥήτορσι καὶ πρὸ τῶν σοφιστικῶν θρόνων, φιλόσοφος ἐν φιλοσόφοις καὶ πρὸ τῶν ἐν φιλοσοφίᾳ δογμάτων· τὸ μέγιστον, ἱερεὺς Χριστιανοῖς καὶ πρὸ τῆς ἱερωσύνης…»
+              <span class="pull-quote-cite">Γρηγόριος ο Θεολόγος, Επιτάφιος εις τον Μέγαν Βασίλειον, 13.3–4</span>
+            </blockquote>
+          </div>
+        </article>
+
+        <!-- Stage 2 -->
+        <article id="stage-2" class="stage-entry">
+          <div class="stage-meta">
+            <span class="stage-index">Σταθμός Β΄</span>
+            <div class="stage-era">Σπουδές στην Αθήνα (352 μ.Χ.)</div>
+            <p class="stage-keywords-note">Η πνευματική φιλία με τον Γρηγόριο, το πανεπιστήμιο και η εκκλησία.</p>
+            <button type="button" class="study-mark-btn" id="mark-btn-2" onclick="toggleStageStudied(2)">
+              <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+              <span>Σημείωση μελέτης</span>
+            </button>
+          </div>
+          <div class="stage-body">
+            <h3>Δύο δρόμοι μέσα στην κοσμική πόλη της Αθήνας</h3>
+            <p>
+              Το 352 μ.Χ. ο Γρηγόριος φθάνει στην Αθήνα από την Αλεξάνδρεια και υποδέχεται λίγο αργότερα τον Βασίλειο, προστατεύοντάς τον από την καθιερωμένη θορυβώδη υποδοχή των φοιτητών — εκεί άναψε «ὁ τῆς συναφείας σπινθήρ». Παρότι η Αθήνα του 4ου αιώνα αποτελούσε το κέντρο του ελληνικού-παγανιστικού πολιτισμού με έντονη κοσμική ζωή, οι δύο νέοι άντλησαν τον πλούτο της παιδείας χωρίς να παρασυρθούν: γνώριζαν μόνο δύο δρόμους, αυτόν προς το πανεπιστήμιο και αυτόν προς την εκκλησία.
+            </p>
+            <p>
+              Όταν ο Βασίλειος απογοητευόταν από την αμαρτία που συναντούσε στην πόλη, ο Γρηγόριος του έδινε θάρρος να συνεχίσει, ενώ το περιστατικό με τους Αρμένιους σπουδαστές εδραίωσε ακόμη περισσότερο τον δεσμό τους. Η φιλία τους δεν στηρίχθηκε σε πρόσκαιρες αφορμές, αλλά στον Τριαδικό Θεό και στην κοινή πορεία προς την κάθαρση και τη θέωση.
+            </p>
+            <blockquote class="pull-quote">
+              «Μία μὲν ἀμφοτέροις ἐδόκει ψυχὴ δύο σώματα φέρουσα… Ἓν δ΄ ἀμφοτέροις ἔργον ἡ ἀρετή, καὶ τὸ ζῆν πρὸς τὰς μελλούσας ἐλπίδας…»
+              <span class="pull-quote-cite">Γρηγόριος ο Θεολόγος, Επιτάφιος εις τον Μέγαν Βασίλειον, 20.1–3</span>
+            </blockquote>
+          </div>
+        </article>
+
+        <!-- Stage 3 -->
+        <article id="stage-3" class="stage-entry">
+          <div class="stage-meta">
+            <span class="stage-index">Σταθμός Γ΄</span>
+            <div class="stage-era">Άσκηση στον Πόντο (363 μ.Χ.)</div>
+            <p class="stage-keywords-note">Προσκυνηματικά ταξίδια, ειρηνική υποχώρηση και μεταμόρφωση του μοναχισμού.</p>
+            <button type="button" class="study-mark-btn" id="mark-btn-3" onclick="toggleStageStudied(3)">
+              <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+              <span>Σημείωση μελέτης</span>
+            </button>
+          </div>
+          <div class="stage-body">
+            <h3>Από την έρημο στην ειρηνική συνύπαρξη άσκησης και κοινωνίας</h3>
+            <p>
+              Μετά την ολοκλήρωση των σπουδών του στην Αθήνα, ο Βασίλειος ταξίδεψε στα μοναστήρια της Αιγύπτου και της Παλαιστίνης για να γνωρίσει τη μοναχική «αγγελική πολιτεία» — ένας αποχωρισμός που ο Γρηγόριος βίωσε ως τομή του κοινού τους πνευματικού σώματος. Αργότερα, ως πρεσβύτερος στην Καισάρεια, όταν το 363 μ.Χ. κατηγορήθηκε από άλλους κληρικούς, παρότι είχε την υποστήριξη του λαού, αρνήθηκε να προκαλέσει σχίσμα και κατέφυγε στον Πόντο «προς χάριν της ειρήνης».
+            </p>
+            <p>
+              Επέστρεψε στην Καισάρεια μόλις ξέσπασε ο αρειανικός διωγμός του αυτοκράτορα Ουάλη. Στο ασκητικό του έργο έφερε μια βαθιά δομική ανανέωση: ένωσε τον μέχρι τότε εσωστρεφή μοναχισμό με την κορωνίδα των αρετών, την αγάπη προς τον πλησίον, συνδέοντας άρρηκτα τη θεωρία με την έμπρακτη φιλανθρωπία.
+            </p>
+            <blockquote class="pull-quote">
+              «…ἀσκητήρια καὶ μοναστήρια δειμάμενος μέν, οὐ πόρρω δὲ τῶν κοινωνικῶν καὶ μιγάδων… ἵνα μήτε τὸ φιλόσοφον ἀκοινώνητον ᾖ μήτε τὸ πρακτικὸν ἀφιλόσοφον…»
+              <span class="pull-quote-cite">Γρηγόριος ο Θεολόγος, Επιτάφιος εις τον Μέγαν Βασίλειον, 62.5</span>
+            </blockquote>
+          </div>
+        </article>
+
+        <!-- Stage 4 -->
+        <article id="stage-4" class="stage-entry">
+          <div class="stage-meta">
+            <span class="stage-index">Σταθμός Δ΄</span>
+            <div class="stage-era">Επίσκοπος &amp; Βασιλειάδα (370–378 μ.Χ.)</div>
+            <p class="stage-keywords-note">Ακτημοσύνη, διάκριση και κενωτική προσφορά στην πόλη της Καισάρειας.</p>
+            <button type="button" class="study-mark-btn" id="mark-btn-4" onclick="toggleStageStudied(4)">
+              <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+              <span>Σημείωση μελέτης</span>
+            </button>
+          </div>
+          <div class="stage-body">
+            <h3>Θεραπεία σωμάτων και ψυχών κατά το πρότυπο του Χριστού</h3>
+            <p>
+              Η πιο παραγωγική περίοδος της ζωής του υπήρξε η αρχιερατεία του στην Καισάρεια (370–378 μ.Χ.). Δεν κυνήγησε το αξίωμα, αλλά ανέβηκε στον θρόνο αφού πρώτα μόχθησε στις κατώτερες βαθμίδες της διακονίας. Η βάση του ποιμαντικού του έργου ήταν η προσωπική του ακτημοσύνη, η εγκράτεια και η αγάπη για τον σταυρό: πλούτος του ήταν το να μην κατέχει τίποτα.
+            </p>
+            <p>
+              Στην κοινωνική του προσφορά προς την πόλη (γνωστή στην ιστορία μέσα από το φιλανθρωπικό συγκρότημα της Βασιλειάδας), ο Βασίλειος κενώθηκε από αγάπη για τους πάσχοντες. Μιμούμενος τον Χριστό που ένιψε τα πόδια των μαθητών, προσέφερε πρώτα υλική ανακούφιση και έπειτα πνευματική στήριξη, διαποιμαίνοντας τον λαό με διάκριση και θείο φωτισμό.
+            </p>
+            <blockquote class="pull-quote">
+              «…τὴν τοῦ Χριστοῦ διακονίαν μιμούμενος… ἐθεράπευε μὲν τὰ σώματα τῶν δεομένων, ἐθεράπευε δὲ τὰς ψυχάς, συμπλέκων τῇ χρείᾳ τὸ τῆς τιμῆς…»
+              <span class="pull-quote-cite">Γρηγόριος ο Θεολόγος, Επιτάφιος εις τον Μέγαν Βασίλειον, 35.5</span>
+            </blockquote>
+          </div>
+        </article>
+
+        <!-- Stage 5 -->
+        <article id="stage-5" class="stage-entry">
+          <div class="stage-meta">
+            <span class="stage-index">Σταθμός Ε΄</span>
+            <div class="stage-era">Στάση απέναντι στην εξουσία</div>
+            <p class="stage-keywords-note">Παρρησία, μαρτυρικό φρόνημα και υπεράσπιση του Τριαδικού δόγματος.</p>
+            <button type="button" class="study-mark-btn" id="mark-btn-5" onclick="toggleStageStudied(5)">
+              <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+              <span>Σημείωση μελέτης</span>
+            </button>
+          </div>
+          <div class="stage-body">
+            <h3>Πνευματική ελευθερία απέναντι στις αυτοκρατορικές απειλές</h3>
+            <p>
+              Σε μια ταραγμένη εποχή όπου οι αρειανοί κατείχαν τις μητροπόλεις με την υποστήριξη του αυτοκράτορα Ουάλη, ο Βασίλειος ανέλαβε οικουμενική δράση υπεράσπισης της Ορθοδοξίας. Στο δογματικό ζήτημα της θεότητας του Αγίου Πνεύματος εφήρμοσε ποιμαντική «οικονομία» ώστε να προσελκύσει τους διστακτικούς στην ουσία της αλήθειας, ενώ άφησε στον Γρηγόριο την ευθεία «παρρησία» του λόγου.
+            </p>
+            <p>
+              Όταν ο έπαρχος, εκπρόσωπος του αυτοκράτορα, επιχείρησε να τον εκφοβίσει με τέσσερις απειλές, ο Βασίλειος απάντησε με τόση πνευματική ελευθερία ώστε ακόμη και ο ίδιος ο βασιλέας έμεινε έκθαμβος: «Οὐδὲ γὰρ ἐπισκόπῳ ἴσως ἐνέτυχες…».
+            </p>
+
+            <div class="rebuttal-panel" aria-label="Διαδραστική εξερεύνηση του διαλόγου με τον ύπαρχο">
+              <div class="rebuttal-title">Διάλογος με τον Ύπαρχο (Επιτάφιος 49.1–3) · Επιλέξτε απειλή για να δείτε την απάντηση:</div>
+              <div class="rebuttal-tabs" role="tablist" aria-label="Απειλές της εξουσίας">
+                <button type="button" class="rebuttal-btn is-active" role="tab" aria-selected="true" id="reb-btn-0" onclick="selectRebuttal(0)">1. Δήμευση</button>
+                <button type="button" class="rebuttal-btn" role="tab" aria-selected="false" id="reb-btn-1" onclick="selectRebuttal(1)">2. Εξορία</button>
+                <button type="button" class="rebuttal-btn" role="tab" aria-selected="false" id="reb-btn-2" onclick="selectRebuttal(2)">3. Βασανιστήρια</button>
+                <button type="button" class="rebuttal-btn" role="tab" aria-selected="false" id="reb-btn-3" onclick="selectRebuttal(3)">4. Θάνατος</button>
+              </div>
+              <div class="rebuttal-content" id="rebuttal-display" aria-live="polite">
+                <div class="rebuttal-quote">«δημεύσει μὲν οὐχ ἁλωτὸς ὁ μηδὲν ἔχων, πλὴν εἰ τούτων χρῄζεις τῶν τρυχίνων μου ῥακίων καὶ βιβλίων ὀλίγων, ἐν οἷς ὁ πᾶς ἐμοὶ βίος»</div>
+                <div class="rebuttal-meaning">Η δήμευση δεν αγγίζει όποιον ζει με απόλυτη ακτημοσύνη: ο μοναδικός του «πλούτος» είναι τα φθαρμένα του ράσα και λίγα βιβλία.</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TWO-STAGE INTERACTIVE ACTIVITY -->
+    <section id="section-activity" class="section-open" aria-labelledby="activity-title">
+      <div class="section-header-row">
+        <div>
+          <div class="section-label">Μέρος Δεύτερο · Διβάθμια Εξάσκηση</div>
+          <h2 id="activity-title">Αναγραμματισμός λέξεων-κλειδιών &amp; συμπλήρωση περίληψης</h2>
+        </div>
+        <span class="tag">8 λέξεις-κλειδιά · 2 στάδια</span>
+      </div>
+
+      <p>
+        Η δραστηριότητα εξελίσσεται σε δύο διαδοχικά στάδια. Στο <strong>Βήμα 1</strong> αποκωδικοποιείτε τις 8 βασικές έννοιες από τη ζωή του Μεγάλου Βασιλείου αναδιατάσσοντας τα γράμματα (με κλικ στα πλακίδια ή με πληκτρολόγηση). Κάθε λέξη που επιλύετε ξεκλειδώνει αυτόματα και μεταφέρεται στην τράπεζα λέξεων του <strong>Βήματος 2</strong>, ώστε να συμπληρώσετε τα κενά της τελικής περίληψης.
+      </p>
+
+      <div class="activity-shell">
+        <!-- Activity Status Bar -->
+        <div class="activity-status-bar">
+          <div class="status-metrics">
+            <div class="status-metric">
+              <span class="status-metric-label">Βήμα 1 · Αποκωδικοποίηση</span>
+              <span class="status-metric-val" id="metric-step1">0 / 8 λέξεις</span>
+            </div>
+            <div class="status-metric">
+              <span class="status-metric-label">Βήμα 2 · Συμπλήρωση Κενών</span>
+              <span class="status-metric-val" id="metric-step2">0 / 8 σωστά κενά</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="reset-all-btn" onclick="resetActivity(this)">
+            <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+            <span>Επαναφορά Δραστηριότητας</span>
+          </button>
+        </div>
+
+        <!-- STAGE 1: SCRAMBLE -->
+        <div class="stage-block" aria-labelledby="step1-heading">
+          <div class="stage-block-head">
+            <h3 id="step1-heading">Βήμα 1: Αποκωδικοποίηση 8 λέξεων-κλειδιών (Αναγραμματισμός)</h3>
+            <span class="tag" id="step1-progress-tag">Επιλέξτε πλακίδια με τη σειρά ή πληκτρολογήστε</span>
+          </div>
+
+          <div class="scramble-grid" id="scramble-container">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- STAGE 2: FILL IN THE BLANKS -->
+        <div class="stage-block" id="step2-block" aria-labelledby="step2-heading">
+          <div class="stage-block-head">
+            <h3 id="step2-heading">Βήμα 2: Συμπλήρωση κενών στο κείμενο της περίληψης</h3>
+            <span class="tag" id="step2-unlock-tag">Διαθέσιμες λέξεις: 0 / 8</span>
+          </div>
+
+          <div class="word-bank-panel" aria-label="Τράπεζα λέξεων από το Βήμα 1">
+            <div class="word-bank-header">
+              <span class="input-label">Τράπεζα λέξεων (επιλέξτε μια ξεκλειδωμένη λέξη και έπειτα πατήστε σε ένα κενό παρακάτω):</span>
+              <span class="tag" id="selected-word-indicator">Καμία επιλεγμένη λέξη</span>
+            </div>
+            <div class="word-bank-grid" id="word-bank-grid">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <div class="cloze-summary-box">
+            <div class="cloze-text" id="cloze-text-container">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div class="cloze-controls">
+              <button type="button" class="btn btn-primary" id="check-cloze-btn" onclick="checkClozeAnswers()">
+                <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+                <span>Έλεγχος Περίληψης</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="clear-cloze-btn" onclick="clearClozePlacements()">
+                <i data-lucide="eraser" width="16" height="16" aria-hidden="true"></i>
+                <span>Καθαρισμός Κενών</span>
+              </button>
+            </div>
+
+            <div class="cloze-feedback-banner" id="cloze-feedback" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer id="section-sources" class="source-footer">
+      <strong>Πηγές &amp; Τεχνική Επιμέλεια Μελέτης</strong>
+      <span>Δημήτριος Γ. Πορπατωνέλης, <em>Ο Επιτάφιος Λόγος του Αγ. Γρηγορίου του Θεολόγου στον Μέγα Βασίλειο</em> (Θεσσαλονίκη, 2013).</span>
+      <span>Γρηγόριος ο Θεολόγος, <em>Εἰς τὸν Μέγαν Βασίλειον ἐπίσκοπον Καισάρειας Καππαδοκίας ἐπιτάφιος</em> (Patrologia Graeca / εκδ. Picard, Παρίσι 1908).</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // --- Data Definitions (backtick literals for safe Greek string escaping) ---
+    const REBUTTALS = [
+      {
+        title: `1. Δήμευση`,
+        quote: `«δημεύσει μὲν οὐχ ἁλωτὸς ὁ μηδὲν ἔχων, πλὴν εἰ τούτων χρῄζεις τῶν τρυχίνων μου ῥακίων καὶ βιβλίων ὀλίγων, ἐν οἷς ὁ πᾶς ἐμοὶ βίος»`,
+        meaning: `Η δήμευση δεν αγγίζει όποιον ζει με απόλυτη ακτημοσύνη: ο μοναδικός του «πλούτος» είναι τα φθαρμένα του ράσα και λίγα βιβλία.`
+      },
+      {
+        title: `2. Εξορία`,
+        quote: `«ἐξορίαν δὲ οὐ γινώσκω, ὁ μηδενὶ τόπῳ περιγραπτὸς καὶ μήτε ταύτην ἔχων ἐμὴν ἣν οἰκῶ νῦν, καὶ πᾶσαν ἐμὴν εἰς ἣν ἂν ῥιφῶ· μᾶλλον δὲ τοῦ Θεοῦ πᾶσαν, οὗ πάροικος ἐγὼ καὶ παρεπίδημος»`,
+        meaning: `Δεν γνωρίζει εξορία όποιος δεν δένεται με κανέναν τόπο, γιατί ολόκληρη η γη ανήκει στον Θεό και ο χριστιανός είναι παντού «πάροικος και παρεπίδημος».`
+      },
+      {
+        title: `3. Βασανιστήρια`,
+        quote: `«αἱ βάσανοι δὲ τί ἂν λάβοιεν, οὐκ ὄντος σώματος; Πλὴν εἰ τὴν πρώτην λέγοις πληγήν, ταύτης γὰρ σὺ μόνης κύριος»`,
+        meaning: `Το εξασθενημένο από την άσκηση σώμα του δεν φοβάται τα βασανιστήρια: ο άρχοντας έχει εξουσία μόνο πάνω στο πρώτο πλήγμα.`
+      },
+      {
+        title: `4. Θάνατος`,
+        quote: `«ὁ δὲ θάνατος εὐεργέτης, καὶ γὰρ θᾶττον πέμψει με πρὸς Θεόν, ᾧ ζῶ καὶ πολιτεύομαι καὶ τῷ πλείστῳ τέθνηκα»`,
+        meaning: `Ο θάνατος δεν αποτελεί τιμωρία, αλλά ευεργεσία, διότι θα τον οδηγήσει ταχύτερα κοντά στον Θεό, για τον οποίο ζει ήδη νεκρωμένος ως προς τον κόσμο.`
+      }
+    ];
+
+    const KEYWORDS = [
+      {
+        id: 0,
+        target: `ΑΡΕΤΗ`,
+        display: `αρετή`,
+        initialTiles: [`Τ`, `Η`, `Α`, `Ε`, `Ρ`],
+        clue: `Ο κοινός σκοπός ζωής Βασιλείου και Γρηγορίου («Ἓν δ΄ ἀμφοτέροις ἔργον ἡ …»), πριν και μετά την ιερωσύνη.`
+      },
+      {
+        id: 1,
+        target: `ΠΑΙΔΕΙΑ`,
+        display: `παιδεία`,
+        initialTiles: [`Δ`, `Ε`, `Ι`, `Α`, `Ι`, `Α`, `Π`],
+        clue: `Η «θύραθεν» ελληνική μόρφωση, την οποία ο Βασίλειος συνδύασε με σύνεση και ηθικό βίο.`
+      },
+      {
+        id: 2,
+        target: `ΑΘΗΝΑ`,
+        display: `Αθήνα`,
+        initialTiles: [`Ν`, `Α`, `Θ`, `Α`, `Η`],
+        clue: `Η πόλη όπου έφθασε για σπουδές το 352 μ.Χ. και γνώριζε μόνο δύο δρόμους: το πανεπιστήμιο και την εκκλησία.`
+      },
+      {
+        id: 3,
+        target: `ΦΙΛΙΑ`,
+        display: `φιλία`,
+        initialTiles: [`Λ`, `Ι`, `Α`, `Φ`, `Ι`],
+        clue: `Ο πνευματικός δεσμός των δύο Αγίων («μία ψυχή δύο σώματα φέρουσα») με πηγή τον Τριαδικό Θεό.`
+      },
+      {
+        id: 4,
+        target: `ΠΟΝΤΟΣ`,
+        display: `Πόντος`,
+        initialTiles: [`Ν`, `Ο`, `Σ`, `Τ`, `Π`, `Ο`],
+        clue: `Η περιοχή όπου αποσύρθηκε ειρηνικά για άσκηση το 363 μ.Χ., αποφεύγοντας τη διάσπαση της Εκκλησίας.`
+      },
+      {
+        id: 5,
+        target: `ΔΙΑΚΟΝΙΑ`,
+        display: `διακονία`,
+        initialTiles: [`Κ`, `Ο`, `Α`, `Ν`, `Ι`, `Α`, `Δ`, `Ι`],
+        clue: `Η ταπεινή και φιλανθρωπική προσφορά του στην Καισάρεια (Βασιλειάδα) για θεραπεία σωμάτων και ψυχών.`
+      },
+      {
+        id: 6,
+        target: `ΠΑΡΡΗΣΙΑ`,
+        display: `παρρησία`,
+        initialTiles: [`Ρ`, `Ι`, `Σ`, `Α`, `Π`, `Α`, `Ρ`, `Η`],
+        clue: `Το άφοβο θάρρος με το οποίο υπερασπίστηκε την Ορθοδοξία απέναντι στις απειλές του υπάρχου.`
+      },
+      {
+        id: 7,
+        target: `ΕΞΟΥΣΙΑ`,
+        display: `εξουσία`,
+        initialTiles: [`Υ`, `Σ`, `Ι`, `Α`, `Ξ`, `Ε`, `Ο`],
+        clue: `Η πολιτική και αυτοκρατορική δύναμη που έμεινε έκθαμβη μπροστά στην πνευματική ελευθερία του Βασιλείου.`
+      }
+    ];
+
+    // Summary segments interleaved with blank indices 0..7
+    const CLOZE_SEGMENTS = [
+      { type: `text`, text: `Από την παιδική του ηλικία, αναθρεμμένος από ενάρετους γονείς, ο Μέγας Βασίλειος ανέδειξε ως κυρίαρχο έργο της ζωής του την ` },
+      { type: `blank`, blankIndex: 0 },
+      { type: `text`, text: `, συνδέοντας δημιουργικά την ελληνική ` },
+      { type: `blank`, blankIndex: 1 },
+      { type: `text`, text: ` με το φρόνημα του Ευαγγελίου. Το 352 μ.Χ., στην ` },
+      { type: `blank`, blankIndex: 2 },
+      { type: `text`, text: `, συνάντησε τον Άγιο Γρηγόριο τον Θεολόγο· εκεί γεννήθηκε μια υποδειγματική πνευματική ` },
+      { type: `blank`, blankIndex: 3 },
+      { type: `text`, text: ` με θεμέλιο τον Τριαδικό Θεό, μακριά από τις κοσμικές απολαύσεις της πόλης. Μετά τα ταξίδια του στα μοναστήρια της Ανατολής και τις εκκλησιαστικές δοκιμασίες του 363 μ.Χ., ο ` },
+      { type: `blank`, blankIndex: 4 },
+      { type: `text`, text: ` έγινε ο τόπος της ασκητικής του αποχώρησης χάριν της εκκλησιαστικής ειρήνης, προετοιμάζοντας τη σύνδεση του μοναχισμού με την κοινωνική ζωή. Ως επίσκοπος Καισαρείας (370–378), οργάνωσε το φιλανθρωπικό του έργο (Βασιλειάδα) και υπηρέτησε με κενωτική ` },
+      { type: `blank`, blankIndex: 5 },
+      { type: `text`, text: ` τους αναγκεμένους, θεραπεύοντας τόσο τα σώματα όσο και τις ψυχές των ανθρώπων. Τέλος, στον αγώνα του υπέρ της Ορθοδοξίας αντιμετώπισε με μαρτυρική ` },
+      { type: `blank`, blankIndex: 6 },
+      { type: `text`, text: ` τις απειλές του υπάρχου, αποδεικνύοντας ότι καμία κοσμική ` },
+      { type: `blank`, blankIndex: 7 },
+      { type: `text`, text: ` δεν μπορεί να υποτάξει την πνευματική ελευθερία ενός αληθινού ποιμένα.` }
+    ];
+
+    // --- Application State ---
+    let appState = {
+      studiedStages: [],
+      activeRebuttal: 0,
+      solvedWords: [],
+      wordTiles: KEYWORDS.map(function (kw) { return kw.initialTiles.slice(); }),
+      placedIndices: KEYWORDS.map(function () { return []; }),
+      wordFeedback: KEYWORDS.map(function () { return { type: `info`, text: `` }; }),
+      clozePlacements: [null, null, null, null, null, null, null, null],
+      clozeChecked: false,
+      selectedBankWordId: null,
+      targetedBlankIndex: null
+    };
+
+    // --- Helpers ---
+    function normalizeGreek(str) {
+      if (typeof str !== `string`) return ``;
+      return str
+        .trim()
+        .normalize(`NFD`)
+        .replace(/[\u0300-\u036f]/g, ``)
+        .replace(/ς/g, `σ`)
+        .toUpperCase();
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          studiedStages: appState.studiedStages,
+          activeRebuttal: appState.activeRebuttal,
+          solvedWords: appState.solvedWords,
+          clozePlacements: appState.clozePlacements,
+          clozeChecked: appState.clozeChecked
+        });
+      } catch (e) {
+        // Ignore persistence errors silently in standalone mode
+      }
+    }
+
+    // --- Stage Study Tracking ---
+    function toggleStageStudied(stageNum) {
+      const idx = appState.studiedStages.indexOf(stageNum);
+      if (idx === -1) {
+        appState.studiedStages.push(stageNum);
+      } else {
+        appState.studiedStages.splice(idx, 1);
+      }
+      renderStudiedState();
+      persistState();
+    }
+
+    function renderStudiedState() {
+      const countEl = document.getElementById(`studied-count`);
+      if (countEl) {
+        countEl.textContent = String(appState.studiedStages.length);
+      }
+      for (let i = 1; i <= 5; i++) {
+        const studied = appState.studiedStages.indexOf(i) !== -1;
+        const btn = document.getElementById(`mark-btn-` + i);
+        const jump = document.getElementById(`jump-stage-` + i);
+        if (btn) {
+          btn.classList.toggle(`is-studied`, studied);
+          const span = btn.querySelector(`span`);
+          if (span) {
+            span.textContent = studied ? `Μελετήθηκε` : `Σημείωση μελέτης`;
+          }
+        }
+        if (jump) {
+          jump.classList.toggle(`is-studied`, studied);
+        }
+      }
+    }
+
+    // --- Rebuttal Explorer (Stage 5) ---
+    function selectRebuttal(index) {
+      if (index < 0 || index >= REBUTTALS.length) return;
+      appState.activeRebuttal = index;
+      for (let i = 0; i < REBUTTALS.length; i++) {
+        const btn = document.getElementById(`reb-btn-` + i);
+        if (btn) {
+          const active = i === index;
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-selected`, active ? `true` : `false`);
+        }
+      }
+      const display = document.getElementById(`rebuttal-display`);
+      if (display) {
+        const item = REBUTTALS[index];
+        display.innerHTML = `<div class="rebuttal-quote">` + item.quote + `</div>` +
+          `<div class="rebuttal-meaning">` + item.meaning + `</div>`;
+      }
+      persistState();
+    }
+
+    // --- Stage 1: Scramble Logic ---
+    function isWordSolved(wordId) {
+      return appState.solvedWords.indexOf(wordId) !== -1;
+    }
+
+    function clickTile(wordId, tileIdx) {
+      if (isWordSolved(wordId)) return;
+      const placed = appState.placedIndices[wordId];
+      if (placed.indexOf(tileIdx) !== -1) return;
+      placed.push(tileIdx);
+      appState.wordFeedback[wordId] = { type: `info`, text: `` };
+      checkWordIfComplete(wordId);
+      renderScrambleCard(wordId);
+      updateMetrics();
+    }
+
+    function removeSlot(wordId, slotIdx) {
+      if (isWordSolved(wordId)) return;
+      const placed = appState.placedIndices[wordId];
+      if (slotIdx < 0 || slotIdx >= placed.length) return;
+      placed.splice(slotIdx, 1);
+      appState.wordFeedback[wordId] = { type: `info`, text: `` };
+      renderScrambleCard(wordId);
+    }
+
+    function shuffleTiles(wordId) {
+      if (isWordSolved(wordId)) return;
+      const arr = appState.wordTiles[wordId].slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      if (arr.join(``) === KEYWORDS[wordId].target && arr.length > 1) {
+        const tmp = arr[0];
+        arr[0] = arr[arr.length - 1];
+        arr[arr.length - 1] = tmp;
+      }
+      appState.wordTiles[wordId] = arr;
+      appState.placedIndices[wordId] = [];
+      appState.wordFeedback[wordId] = { type: `info`, text: `Τα γράμματα ανακατεύτηκαν.` };
+      renderScrambleCard(wordId);
+    }
+
+    function clearWordSlots(wordId) {
+      if (isWordSolved(wordId)) return;
+      appState.placedIndices[wordId] = [];
+      appState.wordFeedback[wordId] = { type: `info`, text: `` };
+      renderScrambleCard(wordId);
+    }
+
+    function giveHint(wordId) {
+      if (isWordSolved(wordId)) return;
+      const kw = KEYWORDS[wordId];
+      const tiles = appState.wordTiles[wordId];
+      const placed = appState.placedIndices[wordId];
+
+      // Find first position where current placed letter doesn't match target
+      let mismatchAt = placed.length;
+      for (let i = 0; i < placed.length; i++) {
+        if (tiles[placed[i]] !== kw.target[i]) {
+          mismatchAt = i;
+          break;
+        }
+      }
+      // Trim from mismatch onwards
+      placed.length = mismatchAt;
+      if (mismatchAt >= kw.target.length) return;
+
+      const neededChar = kw.target[mismatchAt];
+      let chosenTileIdx = -1;
+      for (let t = 0; t < tiles.length; t++) {
+        if (tiles[t] === neededChar && placed.indexOf(t) === -1) {
+          chosenTileIdx = t;
+          break;
+        }
+      }
+      if (chosenTileIdx !== -1) {
+        placed.push(chosenTileIdx);
+        appState.wordFeedback[wordId] = {
+          type: `info`,
+          text: `Υπόδειξη: τοποθετήθηκε το γράμμα «` + neededChar + `» στη θέση ` + (mismatchAt + 1) + `.`
+        };
+        checkWordIfComplete(wordId);
+        renderScrambleCard(wordId);
+        updateMetrics();
+      }
+    }
+
+    function checkTypedWord(wordId) {
+      if (isWordSolved(wordId)) return;
+      const inputEl = document.getElementById(`type-input-` + wordId);
+      if (!inputEl) return;
+      const typed = normalizeGreek(inputEl.value);
+      const target = KEYWORDS[wordId].target;
+      if (!typed) {
+        appState.wordFeedback[wordId] = {
+          type: `err`,
+          text: `Πληκτρολογήστε τη λέξη πριν πατήσετε Έλεγχος.`
+        };
+        renderScrambleCard(wordId);
+        return;
+      }
+      if (typed === target) {
+        markWordSolved(wordId);
+      } else {
+        appState.wordFeedback[wordId] = {
+          type: `err`,
+          text: `Η λέξη «` + typed + `» δεν αντιστοιχεί στην έννοια της κάρτας. Δοκιμάστε ξανά.`
+        };
+        renderScrambleCard(wordId);
+      }
+    }
+
+    function handleTypeKeydown(event, wordId) {
+      if (event.key === `Enter`) {
+        event.preventDefault();
+        checkTypedWord(wordId);
+      }
+    }
+
+    function checkWordIfComplete(wordId) {
+      const kw = KEYWORDS[wordId];
+      const placed = appState.placedIndices[wordId];
+      const tiles = appState.wordTiles[wordId];
+      if (placed.length < kw.target.length) return;
+
+      const formed = placed.map(function (idx) { return tiles[idx]; }).join(``);
+      if (formed === kw.target) {
+        markWordSolved(wordId);
+      } else {
+        appState.wordFeedback[wordId] = {
+          type: `err`,
+          text: `Ο συνδυασμός «` + formed + `» δεν είναι σωστός. Πατήστε σε ένα γράμμα για να το αφαιρέσετε.`
+        };
+      }
+    }
+
+    function markWordSolved(wordId) {
+      if (!isWordSolved(wordId)) {
+        appState.solvedWords.push(wordId);
+      }
+      const kw = KEYWORDS[wordId];
+      const tiles = appState.wordTiles[wordId];
+      const solvedIndices = [];
+      for (let i = 0; i < kw.target.length; i++) {
+        for (let t = 0; t < tiles.length; t++) {
+          if (tiles[t] === kw.target[i] && solvedIndices.indexOf(t) === -1) {
+            solvedIndices.push(t);
+            break;
+          }
+        }
+      }
+      appState.placedIndices[wordId] = solvedIndices;
+      appState.wordFeedback[wordId] = {
+        type: `ok`,
+        text: `Σωστό! Η λέξη «` + kw.display + `» μεταφέρθηκε στην τράπεζα του Βήματος 2.`
+      };
+      renderScrambleCard(wordId);
+      renderWordBank();
+      updateMetrics();
+      persistState();
+    }
+
+    function renderAllScrambleCards() {
+      const container = document.getElementById(`scramble-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+      for (let i = 0; i < KEYWORDS.length; i++) {
+        const card = document.createElement(`article`);
+        card.id = `scramble-card-` + i;
+        card.className = `scramble-card`;
+        container.appendChild(card);
+        renderScrambleCard(i);
+      }
+    }
+
+    function renderScrambleCard(wordId) {
+      const card = document.getElementById(`scramble-card-` + wordId);
+      if (!card) return;
+      const kw = KEYWORDS[wordId];
+      const solved = isWordSolved(wordId);
+      const tiles = appState.wordTiles[wordId];
+      const placed = appState.placedIndices[wordId];
+      const fb = appState.wordFeedback[wordId];
+
+      card.classList.toggle(`is-solved`, solved);
+      card.classList.toggle(`has-error`, !solved && fb.type === `err`);
+
+      let slotsHtml = ``;
+      for (let s = 0; s < kw.target.length; s++) {
+        const hasChar = s < placed.length;
+        const ch = hasChar ? tiles[placed[s]] : ``;
+        const cls = hasChar ? `letter-slot is-filled` : `letter-slot`;
+        const disabledAttr = (solved || !hasChar) ? `disabled` : ``;
+        const ariaText = hasChar
+          ? `Θέση ` + (s + 1) + `: ` + ch + ` (πατήστε για αφαίρεση)`
+          : `Κενή θέση ` + (s + 1);
+        slotsHtml += `<button type="button" class="` + cls + `" ` + disabledAttr +
+          ` aria-label="` + ariaText + `" onclick="removeSlot(` + wordId + `, ` + s + `)">` +
+          (hasChar ? ch : `·`) + `</button>`;
+      }
+
+      let tilesHtml = ``;
+      for (let t = 0; t < tiles.length; t++) {
+        const used = placed.indexOf(t) !== -1;
+        tilesHtml += `<button type="button" class="letter-tile" ` +
+          ((solved || used) ? `disabled` : ``) +
+          ` aria-label="Γράμμα ` + tiles[t] + `" onclick="clickTile(` + wordId + `, ` + t + `)">` +
+          tiles[t] + `</button>`;
+      }
+
+      const fbClass = fb.type === `ok` ? `card-feedback is-ok` : (fb.type === `err` ? `card-feedback is-err` : `card-feedback is-info`);
+      const statusText = solved ? `Ξεκλειδώθηκε: ` + kw.display : kw.target.length + ` γράμματα`;
+
+      let controlsHtml = ``;
+      if (!solved) {
+        controlsHtml = `
+          <div class="card-actions-row">
+            <button type="button" class="btn btn-secondary" onclick="shuffleTiles(` + wordId + `)">
+              <i data-lucide="shuffle" width="15" height="15" aria-hidden="true"></i>
+              <span>Ανακάτεμα</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="clearWordSlots(` + wordId + `)">
+              <i data-lucide="x" width="15" height="15" aria-hidden="true"></i>
+              <span>Εκκαθάριση</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="giveHint(` + wordId + `)">
+              <i data-lucide="lightbulb" width="15" height="15" aria-hidden="true"></i>
+              <span>Υπόδειξη</span>
+            </button>
+          </div>
+          <div class="type-row">
+            <div class="input-group">
+              <label class="input-label" for="type-input-` + wordId + `">Ή πληκτρολογήστε τη λέξη #` + (wordId + 1) + `</label>
+              <input type="text" class="text-input" id="type-input-` + wordId + `" autocomplete="off" onkeydown="handleTypeKeydown(event, ` + wordId + `)">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="checkTypedWord(` + wordId + `)">Έλεγχος</button>
+          </div>
+        `;
+      }
+
+      card.innerHTML = `
+        <div class="scramble-card-top">
+          <span class="scramble-num">Λέξη-κλειδί #` + (wordId + 1) + `</span>
+          <span class="scramble-badge">` + statusText + `</span>
+        </div>
+        <p class="scramble-clue">` + kw.clue + `</p>
+        <div>
+          <div class="input-label" style="margin-bottom: var(--space-xs);">Σχηματισμός λέξης:</div>
+          <div class="slots-row" role="group" aria-label="Θέσεις γραμμάτων για λέξη ` + (wordId + 1) + `">` + slotsHtml + `</div>
+        </div>
+        <div>
+          <div class="input-label" style="margin-bottom: var(--space-xs);">Διαθέσιμα γράμματα:</div>
+          <div class="tiles-row" role="group" aria-label="Διαθέσιμα πλακίδια για λέξη ` + (wordId + 1) + `">` + tilesHtml + `</div>
+        </div>
+        ` + controlsHtml + `
+        <div class="` + fbClass + `" aria-live="polite">` + (fb.text || ``) + `</div>
+      `;
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // --- Stage 2: Cloze Summary Logic ---
+    function isWordPlacedInCloze(wordId) {
+      return appState.clozePlacements.indexOf(wordId) !== -1;
+    }
+
+    function selectBankWord(wordId) {
+      if (!isWordSolved(wordId)) return;
+
+      // If a blank was already targeted first, place directly into it
+      if (appState.targetedBlankIndex !== null) {
+        placeWordInBlank(appState.targetedBlankIndex, wordId);
+        appState.targetedBlankIndex = null;
+        appState.selectedBankWordId = null;
+        renderWordBank();
+        renderClozeText();
+        updateMetrics();
+        persistState();
+        return;
+      }
+
+      if (appState.selectedBankWordId === wordId) {
+        appState.selectedBankWordId = null;
+      } else {
+        appState.selectedBankWordId = wordId;
+      }
+      renderWordBank();
+    }
+
+    function clickClozeBlank(blankIndex) {
+      const currentWordId = appState.clozePlacements[blankIndex];
+
+      // If a bank word is selected, place it in this blank
+      if (appState.selectedBankWordId !== null) {
+        placeWordInBlank(blankIndex, appState.selectedBankWordId);
+        appState.selectedBankWordId = null;
+        appState.targetedBlankIndex = null;
+        renderWordBank();
+        renderClozeText();
+        updateMetrics();
+        persistState();
+        return;
+      }
+
+      // If blank already has a word and no bank word is selected, return word to bank
+      if (currentWordId !== null) {
+        appState.clozePlacements[blankIndex] = null;
+        appState.clozeChecked = false;
+        hideClozeFeedback();
+        renderWordBank();
+        renderClozeText();
+        updateMetrics();
+        persistState();
+        return;
+      }
+
+      // Otherwise toggle target highlight on this empty blank
+      appState.targetedBlankIndex = (appState.targetedBlankIndex === blankIndex) ? null : blankIndex;
+      renderClozeText();
+    }
+
+    function placeWordInBlank(blankIndex, wordId) {
+      // Remove word from any previous blank so each keyword is used once
+      const prevIdx = appState.clozePlacements.indexOf(wordId);
+      if (prevIdx !== -1) {
+        appState.clozePlacements[prevIdx] = null;
+      }
+      appState.clozePlacements[blankIndex] = wordId;
+      appState.clozeChecked = false;
+      hideClozeFeedback();
+    }
+
+    function checkClozeAnswers() {
+      const fb = document.getElementById(`cloze-feedback`);
+      if (!fb) return;
+
+      const filledCount = appState.clozePlacements.filter(function (v) { return v !== null; }).length;
+      if (filledCount === 0) {
+        fb.className = `cloze-feedback-banner is-visible is-warn`;
+        fb.textContent = `Τοποθετήστε πρώτα τις ξεκλειδωμένες λέξεις από την τράπεζα στα κενά της περίληψης.`;
+        return;
+      }
+
+      appState.clozeChecked = true;
+      let correctCount = 0;
+      for (let i = 0; i < 8; i++) {
+        if (appState.clozePlacements[i] === i) {
+          correctCount++;
+        }
+      }
+
+      renderClozeText();
+      updateMetrics();
+      persistState();
+
+      if (correctCount === 8 && appState.solvedWords.length === 8) {
+        fb.className = `cloze-feedback-banner is-visible is-success`;
+        fb.innerHTML = `Άριστα! Ολοκληρώσατε επιτυχώς και τα δύο στάδια (8/8 λέξεις και 8/8 κενά). Όπως έγραψε ο Άγιος Γρηγόριος στον επίλογό του, ο Μέγας Βασίλειος έγινε «τὰ πάντα τοῖς πᾶσι» και φανέρωσε με τη ζωή του την ελπίδα του Ευαγγελίου.`;
+      } else if (filledCount < 8) {
+        fb.className = `cloze-feedback-banner is-visible is-warn`;
+        fb.textContent = `Έχετε ` + correctCount + ` σωστές τοποθετήσεις από τα ` + filledCount + ` συμπληρωμένα κενά. Αποκωδικοποιήστε και συμπληρώστε και τα υπόλοιπα κενά (πατήστε σε λανθασμένο κενό για να το αφαιρέσετε).`;
+      } else {
+        fb.className = `cloze-feedback-banner is-visible is-error`;
+        fb.textContent = `Βρήκατε ` + correctCount + ` από τις 8 σωστές θέσεις. Πατήστε πάνω στα κενά που επισημάνθηκαν με κόκκινο πλαίσιο για να επιστρέψετε τις λέξεις και να τις τοποθετήσετε εκ νέου.`;
+      }
+    }
+
+    function clearClozePlacements() {
+      appState.clozePlacements = [null, null, null, null, null, null, null, null];
+      appState.clozeChecked = false;
+      appState.selectedBankWordId = null;
+      appState.targetedBlankIndex = null;
+      hideClozeFeedback();
+      renderWordBank();
+      renderClozeText();
+      updateMetrics();
+      persistState();
+    }
+
+    function hideClozeFeedback() {
+      const fb = document.getElementById(`cloze-feedback`);
+      if (fb) {
+        fb.className = `cloze-feedback-banner`;
+        fb.textContent = ``;
+      }
+    }
+
+    function renderWordBank() {
+      const grid = document.getElementById(`word-bank-grid`);
+      const indicator = document.getElementById(`selected-word-indicator`);
+      const unlockTag = document.getElementById(`step2-unlock-tag`);
+      if (!grid) return;
+
+      if (unlockTag) {
+        unlockTag.textContent = `Διαθέσιμες λέξεις: ` + appState.solvedWords.length + ` / 8`;
+      }
+      if (indicator) {
+        if (appState.selectedBankWordId !== null && isWordSolved(appState.selectedBankWordId)) {
+          indicator.textContent = `Επιλεγμένη λέξη: «` + KEYWORDS[appState.selectedBankWordId].display + `» (πατήστε σε κενό)`;
+        } else {
+          indicator.textContent = `Καμία επιλεγμένη λέξη`;
+        }
+      }
+
+      // Present unlocked words in a pedagogical mixed order (not identical to 0..7 blank order!)
+      const displayOrder = [3, 6, 0, 4, 7, 1, 5, 2];
+      let html = ``;
+      for (let i = 0; i < displayOrder.length; i++) {
+        const wId = displayOrder[i];
+        const kw = KEYWORDS[wId];
+        const unlocked = isWordSolved(wId);
+        const used = isWordPlacedInCloze(wId);
+        const selected = appState.selectedBankWordId === wId;
+
+        if (!unlocked) {
+          html += `<button type="button" class="bank-chip is-locked" disabled aria-label="Κλειδωμένη λέξη ` + (wId + 1) + `">` +
+            `<i data-lucide="lock" width="14" height="14" aria-hidden="true"></i>` +
+            `<span>Λέξη #` + (wId + 1) + `</span>` +
+            `</button>`;
+        } else {
+          let cls = `bank-chip`;
+          if (selected) cls += ` is-selected`;
+          else if (used) cls += ` is-used`;
+          html += `<button type="button" class="` + cls + `" onclick="selectBankWord(` + wId + `)">` +
+            `<span>` + kw.display + `</span>` +
+            (used ? `<i data-lucide="check" width="14" height="14" aria-hidden="true"></i>` : ``) +
+            `</button>`;
+        }
+      }
+      grid.innerHTML = html;
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderClozeText() {
+      const container = document.getElementById(`cloze-text-container`);
+      if (!container) return;
+
+      let html = ``;
+      for (let i = 0; i < CLOZE_SEGMENTS.length; i++) {
+        const seg = CLOZE_SEGMENTS[i];
+        if (seg.type === `text`) {
+          html += seg.text;
+        } else {
+          const bIdx = seg.blankIndex;
+          const placedWordId = appState.clozePlacements[bIdx];
+          const targeted = appState.targetedBlankIndex === bIdx;
+
+          let cls = `cloze-blank`;
+          let label = `[ Κενό ` + (bIdx + 1) + ` ]`;
+
+          if (placedWordId !== null) {
+            label = KEYWORDS[placedWordId].display;
+            if (appState.clozeChecked) {
+              cls += (placedWordId === bIdx) ? ` is-correct` : ` is-wrong`;
+            } else {
+              cls += ` is-filled`;
+            }
+          } else if (targeted) {
+            cls += ` is-targeted`;
+            label = `[ Επιλογή για κενό ` + (bIdx + 1) + ` ]`;
+          }
+
+          const aria = placedWordId !== null
+            ? `Κενό ` + (bIdx + 1) + `, συμπληρωμένο με ` + label + `. Πατήστε για αλλαγή.`
+            : `Κενό ` + (bIdx + 1) + `, άδειο. Πατήστε για τοποθέτηση λέξης.`;
+
+          html += `<button type="button" class="` + cls + `" aria-label="` + aria + `" onclick="clickClozeBlank(` + bIdx + `)">` +
+            label + `</button>`;
+        }
+      }
+      container.innerHTML = html;
+    }
+
+    function updateMetrics() {
+      const m1 = document.getElementById(`metric-step1`);
+      const m2 = document.getElementById(`metric-step2`);
+      if (m1) {
+        m1.textContent = appState.solvedWords.length + ` / 8 λέξεις`;
+      }
+      if (m2) {
+        if (appState.clozeChecked) {
+          let correct = 0;
+          for (let i = 0; i < 8; i++) {
+            if (appState.clozePlacements[i] === i) correct++;
+          }
+          m2.textContent = correct + ` / 8 σωστά κενά`;
+        } else {
+          const filled = appState.clozePlacements.filter(function (v) { return v !== null; }).length;
+          m2.textContent = filled + ` / 8 συμπληρωμένα`;
+        }
+      }
+    }
+
+    // --- Two-step Inline Reset (no confirm()) ---
+    function resetActivity(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.remove(`btn-secondary`);
+        btn.classList.add(`btn-danger-armed`);
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Πατήστε ξανά για επαναφορά`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.classList.add(`btn-secondary`);
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `Επαναφορά Δραστηριότητας`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.classList.add(`btn-secondary`);
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Επαναφορά Δραστηριότητας`;
+
+      appState.solvedWords = [];
+      appState.wordTiles = KEYWORDS.map(function (kw) { return kw.initialTiles.slice(); });
+      appState.placedIndices = KEYWORDS.map(function () { return []; });
+      appState.wordFeedback = KEYWORDS.map(function () { return { type: `info`, text: `` }; });
+      appState.clozePlacements = [null, null, null, null, null, null, null, null];
+      appState.clozeChecked = false;
+      appState.selectedBankWordId = null;
+      appState.targetedBlankIndex = null;
+
+      hideClozeFeedback();
+      renderAllScrambleCards();
+      renderWordBank();
+      renderClozeText();
+      updateMetrics();
+      persistState();
+    }
+
+    // --- Initialization & State Restore ---
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.studiedStages)) {
+              appState.studiedStages = saved.studiedStages.filter(function (n) {
+                return typeof n === `number` && n >= 1 && n <= 5;
+              });
+            }
+            if (typeof saved.activeRebuttal === `number` && saved.activeRebuttal >= 0 && saved.activeRebuttal < REBUTTALS.length) {
+              appState.activeRebuttal = saved.activeRebuttal;
+            }
+            if (Array.isArray(saved.solvedWords)) {
+              appState.solvedWords = saved.solvedWords.filter(function (id) {
+                return typeof id === `number` && id >= 0 && id < KEYWORDS.length;
+              });
+              for (let i = 0; i < appState.solvedWords.length; i++) {
+                const wId = appState.solvedWords[i];
+                const kw = KEYWORDS[wId];
+                const tiles = appState.wordTiles[wId];
+                const solvedIndices = [];
+                for (let c = 0; c < kw.target.length; c++) {
+                  for (let t = 0; t < tiles.length; t++) {
+                    if (tiles[t] === kw.target[c] && solvedIndices.indexOf(t) === -1) {
+                      solvedIndices.push(t);
+                      break;
+                    }
+                  }
+                }
+                appState.placedIndices[wId] = solvedIndices;
+                appState.wordFeedback[wId] = {
+                  type: `ok`,
+                  text: `Σωστό! Η λέξη «` + kw.display + `» μεταφέρθηκε στην τράπεζα του Βήματος 2.`
+                };
+              }
+            }
+            if (Array.isArray(saved.clozePlacements) && saved.clozePlacements.length === 8) {
+              appState.clozePlacements = saved.clozePlacements.map(function (v) {
+                return (typeof v === `number` && v >= 0 && v < 8 && isWordSolved(v)) ? v : null;
+              });
+            }
+            if (typeof saved.clozeChecked === `boolean`) {
+              appState.clozeChecked = saved.clozeChecked;
+            }
+          }
+        } catch (e) {
+          // Proceed with fresh default state
+        }
+      }
+
+      renderStudiedState();
+      selectRebuttal(appState.activeRebuttal);
+      renderAllScrambleCards();
+      renderWordBank();
+      renderClozeText();
+      updateMetrics();
+
+      if (appState.clozeChecked) {
+        checkClozeAnswers();
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

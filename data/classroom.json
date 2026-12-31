@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "release_id": "07ea76faab59476d98d651eb293cfd1a",
+  "release_id": "e56f96c9dacefe171a624a0916e35f54",
   "grades": [
     "Α΄ Γυμνασίου",
     "Β΄ Γυμνασίου",
@@ -1572,6 +1572,14 @@
                 "page_start": 1,
                 "page_end": 1,
                 "url": "https://dporpatonelis-crypto.github.io/Video_Page/lessons/church-fathers/athanasius.html"
+              },
+              {
+                "id": "4d8b0b8a-ef79-4b05-99b6-047680ee154e",
+                "label": "HTML · Υπόθεση Ευνομίου: Χωράει ο Θεός σε κουτί;",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "8b0186061dec3f9831849e36b248ad6dadcf90cddce6ea25e840879fe0779de0"
               }
             ]
           },
@@ -1714,6 +1722,22 @@
                 "page_start": 1,
                 "page_end": 1,
                 "url": "https://dporpatonelis-crypto.github.io/sacred-blueprint-webxr/lessons/saint-basil-the-great-journey/"
+              },
+              {
+                "id": "fd5531d3-03f9-4d42-a295-1c5163c3a1b9",
+                "label": "HTML · Επιτάφιος Λόγος Γρηγορίου Θεολόγου",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "8acd9e5f4e9a48e0c95d581f5d511dce3a2e55cad41be5925543d67992728760"
+              },
+              {
+                "id": "fcf8e222-024f-4c39-b4de-6378f18c13a1",
+                "label": "HTML · Η Διπλή Κλίμακα του Μεγάλου Βασιλείου",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "d54e725ed3022343d89d455bb8f3b4083d8b58c64bfc73d7864cb15017660e17"
               }
             ]
           },
@@ -3165,6 +3189,12 @@
             "theme_id": "afa8e600-252b-5dac-9928-6b73e0921b8f",
             "title": "Χριστός γεννάται",
             "canvas_id": "53ae1ff9-cc25-4184-a29b-6dc1f5279c7a"
+          },
+          {
+            "id": "555275fd-b0c9-4921-8f66-bdbc62742668",
+            "theme_id": "39e4ed5d-bb98-51bb-b3ca-0f2d6f2e3e1a",
+            "title": "Υπάρχει Ηθική χωρίς Θεό;",
+            "canvas_id": "7a2406de-9a4f-478e-b905-ae5ff18188b0"
           }
         ],
         "themes": [
@@ -4646,6 +4676,14 @@
                 "page_start": 1,
                 "page_end": 1,
                 "url": "https://dporpatonelis-crypto.github.io/interactive-books/Digital_Lessons/assets/moses-journey.mp4"
+              },
+              {
+                "id": "4f7be69d-921f-4ff7-960f-a2aeaadb327f",
+                "label": "HTML · Το χάλκινο φίδι στον Μωυσή",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "0543b7ef31b0b3ae57d9f423f9b2510bfc71485060dd95a527dc7de75361ccc9"
               }
             ]
           },
@@ -4954,6 +4992,30 @@
                 "page_start": 1,
                 "page_end": 1,
                 "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/christos-gennatai.html"
+              },
+              {
+                "id": "3470d2e9-a1f8-4a12-bb9c-6aafa92f6185",
+                "label": "HTML · Ηρώδης — Ο βασιλιάς που φοβήθηκε ένα βρέφος",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "68429629b4568e014d6009bf030cad494b3962bd9533a4400d219f45676fc917"
+              },
+              {
+                "id": "9fc95ba5-3888-44db-bfcb-f212b4b382f8",
+                "label": "HTML · Καταβασίες, Γρηγόριος και Ησαΐας",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "29a5718314009285031d9e91ff9ad8817b44ace54fb45ec2a0aad36f7ab1755b"
+              },
+              {
+                "id": "8aa594ee-51ea-4142-a24f-daf61c388299",
+                "label": "HTML · Καταβασίες — διαδραστική μελέτη πηγής",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "e3343c842b2d533331bef78a0d14ec35b82eb244615bc28a73a33324e795b20c"
               }
             ]
           },
@@ -5090,7 +5152,24 @@
               "h": 0.34
             },
             "hidden": false,
-            "materials": []
+            "materials": [
+              {
+                "id": "0cb99c55-49ab-4737-897e-b26d5e21a2a0",
+                "label": "HTML · Η Δίκη των 4 Εδαφών",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "2cdf12deb37979c978f1482396cae0f0179d22d43bad0db385e6d73c721c8ff1"
+              },
+              {
+                "id": "b804f545-85fa-432d-b0b4-7985f404f782",
+                "label": "HTML · Ο Σπορέας & το Έδαφος της Καρδιάς",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "59faf91219cfbc8b43505187c249f1b1ebcaab8f03115fb584f3d4a6141b7695"
+              }
+            ]
           },
           {
             "id": "synthesis",
@@ -5223,6 +5302,24 @@
             "theme_id": "d15602cc-a42b-4c76-9577-0535b43cfa12",
             "title": "Παραβολή του Σπορέως",
             "canvas_id": "965ec398-ca24-41fa-8da4-1fab86c58606"
+          },
+          {
+            "id": "c84b99c3-6ae6-4fd0-994c-a6acb04c4e0c",
+            "theme_id": "d15602cc-a42b-4c76-9577-0535b43cfa12",
+            "title": "Ο Άσωτος Υιός",
+            "canvas_id": "dda048bc-8338-4ac8-94d5-536ce0051a74"
+          },
+          {
+            "id": "e2525c75-6607-4d2e-8cac-4e1d16c31586",
+            "theme_id": "d15602cc-a42b-4c76-9577-0535b43cfa12",
+            "title": "Ο Καλός Σαμαρείτης",
+            "canvas_id": "6aec74ff-71fc-4d41-aa2c-bf7872c11491"
+          },
+          {
+            "id": "1be1ea26-ef2d-4953-8e98-dd80cc9d27db",
+            "theme_id": "4b00ac1c-cfd0-4855-9360-57bd4ea99c61",
+            "title": "Ο Εκ Γενετής Τυφλός",
+            "canvas_id": "78348e50-9867-4cff-9e27-16c64d772d34"
           }
         ],
         "themes": [
@@ -5311,6 +5408,406 @@
             "visible": true
           }
         ]
+      }
+    },
+    {
+      "id": "61e0db88-02dc-46b0-9da9-1829701493b1",
+      "document_id": "dda048bc-8338-4ac8-94d5-536ce0051a74",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Ο Άσωτος Υιός",
+        "grade": "Α΄ Γυμνασίου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "0e62ee4f-2f9a-4cfe-b4ab-3753eb4476f9",
+                "label": "HTML · Ο Άσωτος Υιός — Δέντρο Αποφάσεων",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "69c21584928a4723510a877c975d5bf8b8795169ee06455d8a9a89722cc61ed7"
+              }
+            ]
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "69bf4775-77c0-44ef-990a-e1ed77a570c8",
+      "document_id": "6aec74ff-71fc-4d41-aa2c-bf7872c11491",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Ο Καλός Σαμαρείτης",
+        "grade": "Α΄ Γυμνασίου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "73117523-b6e0-4b0c-a64e-d52f7a2f2c21",
+                "label": "HTML · Ο Καλός Σαμαρείτης — Δικαστήριο Ενόρκων",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "5a97bc2d013f541afa881ea271352172962f0a15c82f2c107767efd13db2dbea"
+              }
+            ]
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "329a4c39-0ed8-4284-a65a-4db67df09b9b",
+      "document_id": "78348e50-9867-4cff-9e27-16c64d772d34",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Ο Εκ Γενετής Τυφλός",
+        "grade": "Α΄ Γυμνασίου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "36e53f8a-991f-47bd-81c4-a0fc8325d34d",
+                "label": "HTML · Ο Εκ Γενετής Τυφλός (Ιωάννης θ΄)",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "479b9c20e43148e7845eab5d682bb219d2ae32853f64c527eccb9caf6c7d46dd"
+              }
+            ]
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cfc205c2-c7f2-4e24-b4b8-d0d5e7819488",
+      "document_id": "7a2406de-9a4f-478e-b905-ae5ff18188b0",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Υπάρχει Ηθική χωρίς Θεό;",
+        "grade": "Γ΄ Λυκείου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "c0411f50-0df5-4fa7-baa0-b10220b0daaa",
+                "label": "HTML · Υπάρχει Ηθική χωρίς Θεό; — Δικαστήριο Ιδεών",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "asset_id": "9d9dc5199e03a6bf14b782aa724a7548e7ce3a103073360f350b3adf607e622e"
+              }
+            ]
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
       }
     }
   ],
@@ -5530,6 +6027,58 @@
     "b32f93e1ed350bf3635f46eea0a78a4d73b9f472c3835543133d5d9f90d3849e": {
       "path": "media/b32f93e1ed350bf3635f46eea0a78a4d73b9f472c3835543133d5d9f90d3849e.png",
       "mime": "image/png"
+    },
+    "68429629b4568e014d6009bf030cad494b3962bd9533a4400d219f45676fc917": {
+      "path": "media/68429629b4568e014d6009bf030cad494b3962bd9533a4400d219f45676fc917.html",
+      "mime": "text/html"
+    },
+    "29a5718314009285031d9e91ff9ad8817b44ace54fb45ec2a0aad36f7ab1755b": {
+      "path": "media/29a5718314009285031d9e91ff9ad8817b44ace54fb45ec2a0aad36f7ab1755b.html",
+      "mime": "text/html"
+    },
+    "e3343c842b2d533331bef78a0d14ec35b82eb244615bc28a73a33324e795b20c": {
+      "path": "media/e3343c842b2d533331bef78a0d14ec35b82eb244615bc28a73a33324e795b20c.html",
+      "mime": "text/html"
+    },
+    "0543b7ef31b0b3ae57d9f423f9b2510bfc71485060dd95a527dc7de75361ccc9": {
+      "path": "media/0543b7ef31b0b3ae57d9f423f9b2510bfc71485060dd95a527dc7de75361ccc9.html",
+      "mime": "text/html"
+    },
+    "2cdf12deb37979c978f1482396cae0f0179d22d43bad0db385e6d73c721c8ff1": {
+      "path": "media/2cdf12deb37979c978f1482396cae0f0179d22d43bad0db385e6d73c721c8ff1.html",
+      "mime": "text/html"
+    },
+    "59faf91219cfbc8b43505187c249f1b1ebcaab8f03115fb584f3d4a6141b7695": {
+      "path": "media/59faf91219cfbc8b43505187c249f1b1ebcaab8f03115fb584f3d4a6141b7695.html",
+      "mime": "text/html"
+    },
+    "8acd9e5f4e9a48e0c95d581f5d511dce3a2e55cad41be5925543d67992728760": {
+      "path": "media/8acd9e5f4e9a48e0c95d581f5d511dce3a2e55cad41be5925543d67992728760.html",
+      "mime": "text/html"
+    },
+    "d54e725ed3022343d89d455bb8f3b4083d8b58c64bfc73d7864cb15017660e17": {
+      "path": "media/d54e725ed3022343d89d455bb8f3b4083d8b58c64bfc73d7864cb15017660e17.html",
+      "mime": "text/html"
+    },
+    "8b0186061dec3f9831849e36b248ad6dadcf90cddce6ea25e840879fe0779de0": {
+      "path": "media/8b0186061dec3f9831849e36b248ad6dadcf90cddce6ea25e840879fe0779de0.html",
+      "mime": "text/html"
+    },
+    "69c21584928a4723510a877c975d5bf8b8795169ee06455d8a9a89722cc61ed7": {
+      "path": "media/69c21584928a4723510a877c975d5bf8b8795169ee06455d8a9a89722cc61ed7.html",
+      "mime": "text/html"
+    },
+    "5a97bc2d013f541afa881ea271352172962f0a15c82f2c107767efd13db2dbea": {
+      "path": "media/5a97bc2d013f541afa881ea271352172962f0a15c82f2c107767efd13db2dbea.html",
+      "mime": "text/html"
+    },
+    "479b9c20e43148e7845eab5d682bb219d2ae32853f64c527eccb9caf6c7d46dd": {
+      "path": "media/479b9c20e43148e7845eab5d682bb219d2ae32853f64c527eccb9caf6c7d46dd.html",
+      "mime": "text/html"
+    },
+    "9d9dc5199e03a6bf14b782aa724a7548e7ce3a103073360f350b3adf607e622e": {
+      "path": "media/9d9dc5199e03a6bf14b782aa724a7548e7ce3a103073360f350b3adf607e622e.html",
+      "mime": "text/html"
     }
   },
   "today": null

@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Υπάρχει Ηθική χωρίς Θεό; — Διαδραστικό Δικαστήριο Ιδεών</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Greek-first font stack following Briefing + non-Latin rules */
+      --font-headline: 'Source Serif 4', 'Noto Sans', serif;
+      --font-body: 'Noto Sans', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0em;
+
+      /* 3. Shared semantic & scale tokens */
+      --positive: #2b6e52;
+      --positive-container: #e8f3ee;
+      --error-container: #fbeae8;
+      --warning: #785008;
+      --warning-container: #f5e6c4;
+      --secondary-container: #e6eff2;
+      --focus: #1f4e5f;
+      --shadow-focus: 0 0 0 3px var(--primary-container);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 3vw, 3.5rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.125rem, 1.04rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Dossier Bar & Header */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 62ch;
+    }
+
+    /* Jury Progress / Navigation Strip */
+    .jury-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+    }
+    .stage-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .stage-link:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .stage-link.is-done {
+      border-color: var(--positive);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .stage-link.is-done .index-num {
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+    .stage-link-text {
+      font-size: var(--label-size);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    /* Section Architecture */
+    .dossier-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-sub {
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: var(--body-size);
+      max-width: 65ch;
+    }
+
+    /* Cards & Callouts */
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .quote-band {
+      background-color: var(--surface-container);
+      border-left: 4px solid var(--primary-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      font-style: italic;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .quote-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Split Asymmetric Grids */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-wrapper { container-type: inline-size; }
+
+    /* Buttons & Interactive Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-align: left;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .btn-gold {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .btn-gold:hover:not(:disabled) {
+      background-color: var(--warning-container);
+      border-color: var(--tertiary);
+    }
+
+    /* Stage 1: Dilemma Choices */
+    .dilemma-choices {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .choice-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      padding: var(--space-md);
+      min-height: 52px;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .choice-btn.is-selected {
+      background-color: var(--secondary-container);
+      border-color: var(--secondary);
+      box-shadow: inset 4px 0 0 var(--secondary);
+    }
+    .choice-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .choice-btn.is-selected .choice-letter {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .feedback-panel {
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--secondary-container);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+    }
+    .feedback-panel.is-hidden { display: none; }
+
+    /* Stage 2: Courtroom 3 Stances */
+    .stance-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .stance-card.stance-a { border-top: 4px solid var(--data-1); }
+    .stance-card.stance-b { border-top: 4px solid var(--data-4); }
+    .stance-card.stance-c { border-top: 4px solid var(--data-3); }
+
+    .stance-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      width: fit-content;
+    }
+    .tag-a { background-color: var(--secondary-container); color: var(--secondary); }
+    .tag-b { background-color: var(--error-container); color: var(--error); }
+    .tag-c { background-color: var(--positive-container); color: var(--positive); }
+    .tag-gold { background-color: var(--warning-container); color: var(--tertiary); }
+
+    .key-idea-box {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.95rem;
+    }
+    .cross-exam-box {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: 1px dashed var(--outline-variant);
+    }
+    .cross-exam-content {
+      margin-top: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+    }
+    .cross-exam-content.is-hidden { display: none; }
+
+    /* Stage 3: Decision Tree & Chain of Consequences */
+    .tree-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tree-tab-btn {
+      flex: 1 1 200px;
+      min-height: 50px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tree-tab-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .tree-tab-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tree-tab-btn.is-active .index-num {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .tree-svg-wrap {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .tree-svg {
+      width: 100%;
+      height: auto;
+      min-height: 220px;
+      display: block;
+    }
+
+    .consequence-chain {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .consequence-step {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .step-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .stress-toggle-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .stress-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background-color: var(--surface-container-low);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .stress-btn.is-active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--tertiary);
+    }
+
+    /* Stage 4: Interactive Jury Scale */
+    .scale-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .scale-visual-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .scale-svg {
+      width: 100%;
+      height: auto;
+      min-height: 210px;
+      display: block;
+    }
+    .scale-beam-group {
+      transition: transform var(--dur-long) var(--ease-out);
+      transform-origin: 200px 66px;
+    }
+    .scale-stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+    }
+    .stat-tile {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+    .stat-tile.is-pro {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .stat-tile.is-con {
+      background-color: var(--error-container);
+      border-color: var(--error);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .scale-items-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+    .arg-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .arg-col-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--section-rule);
+    }
+    .arg-col-head.is-pro { color: var(--positive); border-color: var(--positive); }
+    .arg-col-head.is-con { color: var(--error); border-color: var(--error); }
+
+    .arg-item {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .arg-item.is-active.is-pro {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .arg-item.is-active.is-con {
+      background-color: var(--error-container);
+      border-color: var(--error);
+    }
+    .arg-toggle-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .arg-checkbox {
+      width: 22px;
+      height: 22px;
+      margin-top: var(--space-xs);
+      accent-color: var(--secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .arg-label {
+      font-size: 0.92rem;
+      line-height: 1.4;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .weight-pills {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .weight-pill {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border-radius: var(--badge-radius);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      cursor: pointer;
+    }
+    .weight-pill.is-selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Custom Argument Form */
+    .custom-arg-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .textarea-input {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .form-feedback {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--error);
+      margin-top: var(--space-xs);
+      min-height: 1.2em;
+    }
+
+    /* Comparison Matrix Bars */
+    .compare-bars {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .compare-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 180px) minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      font-size: 0.875rem;
+    }
+    .bar-track {
+      height: 14px;
+      background-color: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-fill-pro {
+      background-color: var(--positive);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill-con {
+      background-color: var(--error);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Stage 5: Final Verdict & Scaffolding Questions */
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .verdict-vote-btn {
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 92px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .verdict-vote-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .verdict-vote-btn.is-voted {
+      background-color: var(--warning-container);
+      border-color: var(--tertiary);
+      box-shadow: inset 0 4px 0 var(--primary-container);
+    }
+
+    .verdict-result-card {
+      background-color: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .verdict-result-card.is-hidden { display: none; }
+    .verdict-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-lg);
+    }
+    .bullet-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .scaffold-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .scaffold-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .hint-box {
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+    }
+    .hint-box.is-hidden { display: none; }
+
+    /* Footer Actions */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Container Queries for Cards */
+    @container (max-width: 480px) {
+      .verdict-columns, .scale-items-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .split-grid, .scale-layout, .verdict-columns, .scale-items-grid, .custom-arg-form {
+        grid-template-columns: 1fr;
+      }
+      .compare-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">
+            <i data-lucide="scale" width="14" height="14" aria-hidden="true"></i>
+            ΦΑΚΕΛΟΣ ΕΡΕΥΝΑΣ
+          </span>
+          <span class="dossier-meta">Τριπλή Προσέγγιση · Μαθητικό Δικαστήριο Ιδεών</span>
+        </div>
+        <span class="dossier-meta" id="progress-readout">Πρόοδος ενόρκου: 0/4 βήματα</span>
+      </div>
+
+      <h1>Υπάρχει Ηθική χωρίς Θεό;</h1>
+      <p class="standfirst">
+        Αν «δεν υπάρχει Θεός, όλα επιτρέπονται» ή μπορούμε να χτίσουμε έναν δίκαιο κόσμο μόνο με τη λογική; Ένας διαδραστικός οδηγός από το καθημερινό δίλημμα μέχρι την αίθουσα των ενόρκων.
+      </p>
+
+      <nav class="jury-strip" aria-label="Στάδια έρευνας">
+        <a href="#stage-1" class="stage-link" id="nav-stage-1">
+          <span class="index-num">01</span>
+          <span class="stage-link-text">Βιωματικό Δίλημμα</span>
+        </a>
+        <a href="#stage-2" class="stage-link" id="nav-stage-2">
+          <span class="index-num">02</span>
+          <span class="stage-link-text">Δικαστήριο 3 Θέσεων</span>
+        </a>
+        <a href="#stage-3" class="stage-link" id="nav-stage-3">
+          <span class="index-num">03</span>
+          <span class="stage-link-text">Δέντρο &amp; Συνέπειες</span>
+        </a>
+        <a href="#stage-4" class="stage-link" id="nav-stage-4">
+          <span class="index-num">04</span>
+          <span class="stage-link-text">Ζυγαριά Ενόρκων</span>
+        </a>
+        <a href="#stage-5" class="stage-link" id="nav-stage-5">
+          <span class="index-num">05</span>
+          <span class="stage-link-text">Ετυμηγορία &amp; Ερωτήματα</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- STAGE 01: EXPERIENTIAL DILEMMA -->
+    <section id="stage-1" class="dossier-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">ΣΤΑΔΙΟ 01</span>
+          <span class="dossier-meta">Επίπεδο 1 · Βιωματική Εισαγωγή &amp; Αποδόμηση</span>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Το ξεχασμένο πορτοφόλι και η «αόρατη στιγμή»</h2>
+        <p class="section-sub">Πριν ανοίξουμε τα βιβλία της φιλοσοφίας, ξεκινάμε από μια καθημερινή στιγμή όπου κανείς δεν μας βλέπει.</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="figure-card">
+          <h3>Το σενάριο της αυλής</h3>
+          <p>
+            Είναι αργά το απόγευμα σε μια άδεια στάση. Βρίσκεις ένα πορτοφόλι με <strong>200 ευρώ</strong> και την ταυτότητα ενός αγνώστου. Γύρω σου δεν υπάρχει ούτε ένα άτομο, ούτε κάμερες. Κανείς δεν θα μάθει ποτέ τι έκανες.
+          </p>
+          <p>
+            Υπόθεσε για μια στιγμή ότι είσαι απολύτως σίγουρος πως <strong>δεν υπάρχει Θεός</strong> για να σε κρίνει και δεν υπάρχει κανένας νόμος που να μπορεί να σε πιάσει. Τι θα έκανες — και κυρίως, <strong>γιατί</strong>;
+          </p>
+
+          <div class="dilemma-choices" role="group" aria-label="Επιλογές διλήμματος">
+            <button type="button" class="choice-btn" id="dilemma-btn-1" onclick="selectDilemma('keep')">
+              <span class="choice-letter">Α</span>
+              <span><strong>Το κρατάω:</strong> Αφού δεν υπάρχει τιμωρία, ούτε κάποιος ανώτερος νόμος, κοιτάζω το δικό μου συμφέρον.</span>
+            </button>
+            <button type="button" class="choice-btn" id="dilemma-btn-2" onclick="selectDilemma('return')">
+              <span class="choice-letter">Β</span>
+              <span><strong>Το επιστρέφω:</strong> Δεν χρειάζομαι φόβο ή Θεό για να καταλάβω πώς θα ένιωθε ο άνθρωπος που το έχασε.</span>
+            </button>
+            <button type="button" class="choice-btn" id="dilemma-btn-3" onclick="selectDilemma('doubt')">
+              <span class="choice-letter">Γ</span>
+              <span><strong>Διστάζω:</strong> Θέλω να το επιστρέψω, αλλά αναρωτιέμαι: αν όλα είναι τυχαία, ποιος αποφάσισε ότι η «καλοσύνη» αξίζει παραπάνω;</span>
+            </button>
+          </div>
+
+          <div id="dilemma-feedback" class="feedback-panel is-hidden" aria-live="polite"></div>
+        </div>
+
+        <aside class="aside-box">
+          <h3>Τι σημαίνει «Αν δεν υπάρχει Θεός, όλα επιτρέπονται»;</h3>
+          <p>
+            Η φράση συνδέεται με τον Ρώσο συγγραφέα <strong>Φιοντόρ Ντοστογιέφσκι</strong> (<em>Αδελφοί Καραμάζοφ</em>). Δεν σημαίνει ότι όποιος δεν πιστεύει γίνεται αυτόματα εγκληματίας.
+          </p>
+          <p>
+            Σημαίνει κάτι βαθύτερο: <strong>αν δεν υπάρχει κανένα ανώτερο, σταθερό μέτρο για το καλό και το κακό</strong>, τότε το τι «επιτρέπεται» γίνεται απλώς θέμα γνώμης, μόδας ή δύναμης.
+          </p>
+          <div class="quote-band">
+            <div class="quote-text">«Ο Θεός πέθανε… και εμείς τον σκοτώσαμε. Πώς θα παρηγορηθούμε;»</div>
+            <div class="quote-source">Φρίντριχ Νίτσε — Ο στοχαστής που προειδοποίησε για τον Μηδενισμό</div>
+          </div>
+          <p style="margin-top: var(--space-md);">
+            Ο Γερμανός φιλόσοφος <strong>Νίτσε</strong> δεν πανηγύρισε όταν είπε «ο Θεός πέθανε». Προειδοποίησε ότι όταν η κοινωνία χάνει την πίστη της, πέφτει στον <strong>Μηδενισμό</strong> (από τη λέξη <em>μηδέν</em>): δηλαδή στην αίσθηση ότι τίποτα δεν έχει αληθινή αξία και «όλα επιτρέπονται» σε όποιον έχει τη δύναμη.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- STAGE 02: COURTROOM OF 3 POSITIONS -->
+    <section id="stage-2" class="dossier-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">ΣΤΑΔΙΟ 02</span>
+          <span class="dossier-meta">Επίπεδο 2 · Δικαστήριο Ιδεών (3 Θέσεις)</span>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Τρεις φωνές στο βήμα των μαρτύρων</h2>
+        <p class="section-sub">Στο δικαστήριο καταθέτουν τρεις διαφορετικές απαντήσεις. Άκουσε τα επιχειρήματά τους και πάτησε «Ερώτηση Ενόρκων» για να δεις πού δυσκολεύεται η καθεμία.</p>
+      </div>
+
+      <div class="card-grid">
+        <!-- Stance A -->
+        <article class="stance-card stance-a">
+          <span class="stance-tag tag-a">ΘΕΣΗ Α΄ · ΛΟΓΙΚΗ &amp; ΕΝΣΥΝΑΙΣΘΗΣΗ</span>
+          <h3>Κοσμικός Ανθρωπισμός</h3>
+          <p>
+            <strong>Η βασική ιδέα:</strong> Δεν χρειαζόμαστε Θεό για να είμαστε ηθικοί. Έχουμε <strong>ενσυναίσθηση</strong> (νιώθουμε τον πόνο του άλλου), <strong>λογική</strong> («μην κάνεις ό,τι δεν θέλεις να σου κάνουν») και ανάγκη να ζούμε ειρηνικά μαζί.
+          </p>
+          <div class="key-idea-box">
+            <strong>Πώς απαντά στον Ντοστογιέφσκι:</strong> «Και χωρίς Θεό, δεν επιτρέπονται όλα! Επιτρέπεται ό,τι σέβεται την αξιοπρέπεια και την ελευθερία του συνανθρώπου.»
+          </div>
+          <div class="cross-exam-box">
+            <button type="button" class="btn btn-secondary" onclick="toggleCrossExam('a')" id="btn-cross-a">
+              <i data-lucide="message-circle-question" width="16" height="16" aria-hidden="true"></i>
+              Ερώτηση Ενόρκων στη Θέση Α΄
+            </button>
+            <div id="cross-a" class="cross-exam-content is-hidden">
+              <p><strong>Ερώτηση έδρας:</strong> «Κι αν σε μια δύσκολη στιγμή το συμφέρον σου συγκρουστεί με το δίκαιο, ή αν μια ολόκληρη κοινωνία ψηφίσει έναν άδικο νόμο, ποιος λέει ότι η πλειοψηφία έχει άδικο;»</p>
+              <p><strong>Απάντηση Θέσης Α΄:</strong> «Χτίζουμε διεθνή ανθρώπινα δικαιώματα πάνω στη λογική. Όμως παραδεχόμαστε πως χωρίς απόλυτο θεμέλιο, οι άνθρωποι συχνά παραβιάζουν όσα συμφώνησαν.»</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Stance B -->
+        <article class="stance-card stance-b">
+          <span class="stance-tag tag-b">ΘΕΣΗ Β΄ · ΝΙΤΣΕΪΚΟΣ ΜΗΔΕΝΙΣΜΟΣ</span>
+          <h3>Ο Νόμος του Ισχυρού</h3>
+          <p>
+            <strong>Η βασική ιδέα:</strong> Ο Νίτσε υποστήριξε ότι η κλασική ηθική («να βοηθάς τον αδύναμο») ήταν επινόηση των αδυνάμων για να συγκρατούν τους δυνατούς. Αν δεν υπάρχει Θεός, δεν υπάρχει αντικειμενικό καλό ή κακό — μόνο <strong>δύναμη και θέληση</strong>.
+          </p>
+          <div class="key-idea-box">
+            <strong>Τι είναι ο Μηδενισμός:</strong> Όταν γκρεμίζονται οι παλιές αξίες, μένει κενό. Ο «δυνατός» δεν περιμένει κανόνες από τον ουρανό· <strong>φτιάχνει ο ίδιος τους κανόνες του</strong>.
+          </div>
+          <div class="cross-exam-box">
+            <button type="button" class="btn btn-secondary" onclick="toggleCrossExam('b')" id="btn-cross-b">
+              <i data-lucide="message-circle-question" width="16" height="16" aria-hidden="true"></i>
+              Ερώτηση Ενόρκων στη Θέση Β΄
+            </button>
+            <div id="cross-b" class="cross-exam-content is-hidden">
+              <p><strong>Ερώτηση έδρας:</strong> «Αν ισχύει μόνο ο νόμος του ισχυρού, τότε ποιος προστατεύει το άρρωστο παιδί, τον ηλικιωμένο ή το θύμα από την αδικία;»</p>
+              <p><strong>Απάντηση Θέσης Β΄:</strong> «Ο Νίτσε θαύμαζε τη δημιουργική δύναμη, όχι την απλή βία, όμως η ιστορία έδειξε τον κίνδυνο: όταν καταργείται το απόλυτο καλό, οι δικτάτορες βαφτίζουν "δίκαιο" τη θέλησή τους.»</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Stance C -->
+        <article class="stance-card stance-c">
+          <span class="stance-tag tag-c">ΘΕΣΗ Γ΄ · ΘΕΟΛΟΓΙΚΗ ΣΥΝΘΕΣΗ</span>
+          <h3>Εικόνα Θεού &amp; Ελευθερία</h3>
+          <p>
+            <strong>Η βασική ιδέα:</strong> Η ορθόδοξη θεολογία <strong>δεν</strong> βασίζει την ηθική στον φόβο («μην αμαρτήσεις για να μην τιμωρηθείς»). Λέει ότι κάθε άνθρωπος — πιστός ή άθεος — είναι <strong>«εικόνα Θεού»</strong>, άρα έχει μέσα του τη συνείδηση και ανεκτίμητη αξία.
+          </p>
+          <div class="key-idea-box">
+            <strong>Η ανατροπή:</strong> Ο Θεός δεν είναι αστυνόμος κανόνων. Είναι <strong>Αγάπη</strong> που σέβεται την ελευθερία μας, καλώντας μας από τον εγωισμό στην ελεύθερη προσφορά.
+          </div>
+          <div class="cross-exam-box">
+            <button type="button" class="btn btn-secondary" onclick="toggleCrossExam('c')" id="btn-cross-c">
+              <i data-lucide="message-circle-question" width="16" height="16" aria-hidden="true"></i>
+              Ερώτηση Ενόρκων στη Θέση Γ΄
+            </button>
+            <div id="cross-c" class="cross-exam-content is-hidden">
+              <p><strong>Ερώτηση έδρας:</strong> «Μα δεν χρησιμοποίησαν συχνά οι άνθρωποι τη θρησκεία για φόβο, ενοχές ή και βία ενάντια σε άλλους;»</p>
+              <p><strong>Απάντηση Θέσης Γ΄:</strong> «Ναι — όταν η πίστη μετατρέπεται σε νομικισμό και φόβο, προδίδει τον εαυτό της. Η αληθινή χριστιανική ηθική δεν είναι φόβος τιμωρίας, αλλά ελεύθερη αγάπη προς κάθε πρόσωπο.»</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- STAGE 03: DECISION TREE & CHAIN OF CONSEQUENCES -->
+    <section id="stage-3" class="dossier-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">ΣΤΑΔΙΟ 03</span>
+          <span class="dossier-meta">Διδακτικός Μηχανισμός · Δέντρο Αποφάσεων &amp; Αλυσίδα Συνεπειών</span>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Διάλεξε διακλάδωση και δες πού οδηγεί</h2>
+        <p class="section-sub">Κάθε φιλοσοφική επιλογή παράγει μια αλυσίδα συνεπειών σε 3 επίπεδα: στον εαυτό μας, στην κοινωνία και στο νόημα της ζωής.</p>
+      </div>
+
+      <div class="tree-controls" role="tablist" aria-label="Διακλαδώσεις δέντρου αποφάσεων">
+        <button type="button" class="tree-tab-btn is-active" id="tree-btn-a" onclick="selectTreeBranch('a')">
+          <span class="index-num">Α</span>
+          <span>Διακλάδωση Α΄: Λογική &amp; Συμφωνία</span>
+        </button>
+        <button type="button" class="tree-tab-btn" id="tree-btn-b" onclick="selectTreeBranch('b')">
+          <span class="index-num">Β</span>
+          <span>Διακλάδωση Β΄: Μηδενισμός &amp; Ισχύς</span>
+        </button>
+        <button type="button" class="tree-tab-btn" id="tree-btn-c" onclick="selectTreeBranch('c')">
+          <span class="index-num">Γ</span>
+          <span>Διακλάδωση Γ΄: Εικόνα Θεού &amp; Αγάπη</span>
+        </button>
+      </div>
+
+      <!-- Interactive Decision Tree Diagram -->
+      <div class="tree-svg-wrap">
+        <svg class="tree-svg" viewBox="0 0 820 230" role="img" aria-label="Διάγραμμα δέντρου αποφάσεων για τις 3 ηθικές θεωρήσεις">
+          <!-- Root Node -->
+          <rect x="275" y="10" width="270" height="46" rx="6" fill="var(--primary)" />
+          <text x="410" y="38" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-body)" font-size="14" font-weight="700">Τι θεμελιώνει το «Καλό»;</text>
+
+          <!-- Connector Lines -->
+          <path id="tree-path-a" d="M 410 56 C 410 92, 135 76, 135 112" fill="none" stroke="var(--data-1)" stroke-width="3.5" />
+          <path id="tree-path-b" d="M 410 56 L 410 112" fill="none" stroke="var(--data-context)" stroke-width="2" />
+          <path id="tree-path-c" d="M 410 56 C 410 92, 685 76, 685 112" fill="none" stroke="var(--data-context)" stroke-width="2" />
+
+          <!-- Branch A Node -->
+          <g id="tree-node-a" style="cursor:pointer;" onclick="selectTreeBranch('a')">
+            <rect x="20" y="112" width="230" height="58" rx="6" fill="var(--secondary-container)" stroke="var(--data-1)" stroke-width="2.5" />
+            <text x="135" y="137" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13.5" font-weight="700">Α΄ Κοσμικός Ανθρωπισμός</text>
+            <text x="135" y="156" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-body)" font-size="12">Ενσυναίσθηση &amp; Λογική</text>
+          </g>
+
+          <!-- Branch B Node -->
+          <g id="tree-node-b" style="cursor:pointer;" onclick="selectTreeBranch('b')">
+            <rect x="295" y="112" width="230" height="58" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text x="410" y="137" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13.5" font-weight="700">Β΄ Νιτσεϊκός Μηδενισμός</text>
+            <text x="410" y="156" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">Θέληση για Δύναμη</text>
+          </g>
+
+          <!-- Branch C Node -->
+          <g id="tree-node-c" style="cursor:pointer;" onclick="selectTreeBranch('c')">
+            <rect x="570" y="112" width="230" height="58" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text x="685" y="137" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13.5" font-weight="700">Γ΄ Θεολογική Σύνθεση</text>
+            <text x="685" y="156" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">Εικόνα Θεού &amp; Ελευθερία</text>
+          </g>
+
+          <!-- Downward Arrow to Chain -->
+          <line id="tree-arrow-down" x1="135" y1="170" x2="135" y2="215" stroke="var(--data-1)" stroke-width="2.5" stroke-dasharray="4 3" />
+          <circle id="tree-dot-down" cx="135" cy="215" r="5" fill="var(--data-1)" />
+        </svg>
+
+        <!-- Dynamic Chain of Consequences -->
+        <div id="chain-container" class="consequence-chain" aria-live="polite"></div>
+
+        <!-- Stress Test Scenario Switcher -->
+        <div class="stress-toggle-bar">
+          <span class="field-label">Δοκιμασία αντοχής σεναρίου:</span>
+          <button type="button" class="stress-btn is-active" id="stress-normal" onclick="setStressTest('normal')">Κανονική καθημερινότητα</button>
+          <button type="button" class="stress-btn" id="stress-crisis" onclick="setStressTest('crisis')">Ακραία κρίση (όταν η αδικία συμφέρει)</button>
+        </div>
+        <div id="stress-result" class="feedback-panel" style="margin-top: var(--space-sm);" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 04: INTERACTIVE JURY SCALE -->
+    <section id="stage-4" class="dossier-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">ΣΤΑΔΙΟ 04</span>
+          <span class="dossier-meta">Διαδραστική Ζυγαριά Ενόρκων · Θετικά &amp; Αρνητικά</span>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Ζύγισε τα επιχειρήματα ως ένορκος</h2>
+        <p class="section-sub">Διάλεξε τη θέση που θέλεις να εξετάσεις, ενεργοποίησε τα επιχειρήματα που σε πείθουν, όρισε τη βαρύτητά τους (1×, 2×, 3×) ή πρόσθεσε το δικό σου επιχείρημα.</p>
+      </div>
+
+      <div class="tree-controls" role="tablist" aria-label="Επιλογή θέσης για ζύγιση">
+        <button type="button" class="tree-tab-btn is-active" id="scale-tab-a" onclick="selectScaleStance('a')">
+          <span class="index-num">Α</span>
+          <span>Ζύγιση: Κοσμικός Ανθρωπισμός</span>
+        </button>
+        <button type="button" class="tree-tab-btn" id="scale-tab-b" onclick="selectScaleStance('b')">
+          <span class="index-num">Β</span>
+          <span>Ζύγιση: Νιτσεϊκός Μηδενισμός</span>
+        </button>
+        <button type="button" class="tree-tab-btn" id="scale-tab-c" onclick="selectScaleStance('c')">
+          <span class="index-num">Γ</span>
+          <span>Ζύγιση: Θεολογική Σύνθεση</span>
+        </button>
+      </div>
+
+      <div class="scale-layout">
+        <!-- Left: Visual Balance Scale + Summary -->
+        <div class="scale-visual-card">
+          <h3 id="scale-stance-title">Κοσμικός Ανθρωπισμός</h3>
+          <svg class="scale-svg" viewBox="0 0 400 220" role="img" aria-label="Διαδραστική ζυγαριά θετικών και αρνητικών επιχειρημάτων">
+            <!-- Base & Pillar -->
+            <rect x="130" y="196" width="140" height="12" rx="3" fill="var(--primary)" />
+            <rect x="194" y="66" width="12" height="132" fill="var(--primary)" />
+            <circle cx="200" cy="66" r="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5" />
+
+            <!-- Tilting Beam Group -->
+            <g id="scale-beam" class="scale-beam-group">
+              <line x1="65" y1="66" x2="335" y2="66" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" />
+              <!-- Left Pan (Pros - Positive) -->
+              <line x1="75" y1="66" x2="50" y2="128" stroke="var(--outline-variant)" stroke-width="2" />
+              <line x1="75" y1="66" x2="100" y2="128" stroke="var(--outline-variant)" stroke-width="2" />
+              <path d="M 38 128 Q 75 148 112 128 Z" fill="var(--positive)" />
+              <text id="svg-pro-score" x="75" y="162" text-anchor="middle" fill="var(--positive)" font-family="var(--font-label)" font-size="13" font-weight="700">+0</text>
+
+              <!-- Right Pan (Cons - Error) -->
+              <line x1="325" y1="66" x2="300" y2="128" stroke="var(--outline-variant)" stroke-width="2" />
+              <line x1="325" y1="66" x2="350" y2="128" stroke="var(--outline-variant)" stroke-width="2" />
+              <path d="M 288 128 Q 325 148 362 128 Z" fill="var(--error)" />
+              <text id="svg-con-score" x="325" y="162" text-anchor="middle" fill="var(--error)" font-family="var(--font-label)" font-size="13" font-weight="700">-0</text>
+            </g>
+          </svg>
+
+          <div class="scale-stats-row">
+            <div class="stat-tile is-pro">
+              <div class="dossier-meta">Θετικό Βάρος</div>
+              <div class="stat-value" id="pro-total-val">0</div>
+            </div>
+            <div class="stat-tile is-con">
+              <div class="dossier-meta">Αρνητικό Βάρος</div>
+              <div class="stat-value" id="con-total-val">0</div>
+            </div>
+          </div>
+
+          <div id="scale-verdict-summary" class="key-idea-box">
+            Επίλεξε επιχειρήματα δεξιά για να δεις προς τα πού γέρνει η ζυγαριά.
+          </div>
+
+          <div>
+            <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Συγκριτικό ισοζύγιο και των 3 θέσεων</div>
+            <div id="compare-bars" class="compare-bars"></div>
+          </div>
+        </div>
+
+        <!-- Right: Arguments Checklist + Custom Form -->
+        <div class="figure-card card-wrapper">
+          <div id="scale-items-container" class="scale-items-grid"></div>
+
+          <form class="custom-arg-form" onsubmit="addCustomArgument(event)">
+            <div class="field-group">
+              <label for="custom-arg-text" class="field-label">Πρόσθεσε δικό σου επιχείρημα στη ζυγαριά</label>
+              <input type="text" id="custom-arg-text" class="text-input" placeholder="π.χ. Η φιλία χτίζει εμπιστοσύνη χωρίς φόβο">
+            </div>
+            <div class="field-group">
+              <label for="custom-arg-side" class="field-label">Κατηγορία</label>
+              <select id="custom-arg-side" class="select-input">
+                <option value="pro">Θετικό (Πλεονέκτημα)</option>
+                <option value="con">Αρνητικό (Ρίσκο)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Προσθήκη</button>
+          </form>
+          <div id="custom-arg-msg" class="form-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 05: FINAL VERDICT & SCAFFOLDING REFLECTION -->
+    <section id="stage-5" class="dossier-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">ΣΤΑΔΙΟ 05</span>
+          <span class="dossier-meta">Επίπεδο 3 · Τελική Ετυμηγορία &amp; Κλιμακωτός Αναστοχασμός</span>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Η Τελική Ετυμηγορία των Ενόρκων</h2>
+        <p class="section-sub">Καμία απόφαση δεν κρίνεται απλώς ως «σωστή» ή «λάθος». Ψήφισε τη θέση που σε εκφράζει και δες τόσο τα δυνατά της σημεία όσο και τα ρίσκα που χρειάζονται προσοχή.</p>
+      </div>
+
+      <div class="verdict-grid" role="group" aria-label="Ψηφοφορία τελικής ετυμηγορίας">
+        <button type="button" class="verdict-vote-btn" id="vote-btn-a" onclick="castVerdict('a')">
+          <span class="stance-tag tag-a">ΕΤΥΜΗΓΟΡΙΑ Α΄</span>
+          <strong>Κοσμικός Ανθρωπισμός</strong>
+          <span class="dossier-meta">Αρκεί η λογική και η ενσυναίσθηση</span>
+        </button>
+        <button type="button" class="verdict-vote-btn" id="vote-btn-b" onclick="castVerdict('b')">
+          <span class="stance-tag tag-b">ΕΤΥΜΗΓΟΡΙΑ Β΄</span>
+          <strong>Νιτσεϊκός Μηδενισμός</strong>
+          <span class="dossier-meta">Κανένας απόλυτος νόμος — ο καθένας ορίζει το δικό του μέτρο</span>
+        </button>
+        <button type="button" class="verdict-vote-btn" id="vote-btn-c" onclick="castVerdict('c')">
+          <span class="stance-tag tag-c">ΕΤΥΜΗΓΟΡΙΑ Γ΄</span>
+          <strong>Θεολογική Σύνθεση</strong>
+          <span class="dossier-meta">Ο άνθρωπος είναι «εικόνα Θεού» — ηθική της ελεύθερης αγάπης</span>
+        </button>
+        <button type="button" class="verdict-vote-btn" id="vote-btn-d" onclick="castVerdict('d')">
+          <span class="stance-tag tag-gold">ΕΤΥΜΗΓΟΡΙΑ Δ΄</span>
+          <strong>Διάλογος &amp; Συμμαχία</strong>
+          <span class="dossier-meta">Κοινός αγώνας πιστών και μη πιστών για την αξία του προσώπου</span>
+        </button>
+      </div>
+
+      <div id="verdict-result" class="verdict-result-card is-hidden card-wrapper" aria-live="polite"></div>
+
+      <!-- Scaffolding Reflection Questions (3 Levels) -->
+      <div class="section-header" style="margin-top: var(--space-lg);">
+        <h3>Κλιμακωτά Ερωτήματα Αναστοχασμού (3 Επίπεδα)</h3>
+        <p class="section-sub">Γράψε λίγες γραμμές σε όποια ερωτήματα θέλεις — οι σκέψεις σου αποθηκεύονται αυτόματα και μπορείς να τις εξαγάγεις σε αρχείο.</p>
+      </div>
+
+      <div class="scaffold-list">
+        <!-- Level 1 -->
+        <div class="scaffold-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="stance-tag tag-a">ΕΠΙΠΕΔΟ 1 · ΒΙΩΜΑΤΙΚΟ (ΚΑΘΗΜΕΡΙΝΟΤΗΤΑ)</span>
+            <button type="button" class="btn btn-secondary" onclick="toggleHint(1)">Βοήθεια σκέψης</button>
+          </div>
+          <label for="reflect-1" style="font-family: var(--font-headline); font-size: var(--subhead-size); font-weight: 600;">
+            1. Πώς αλλάζει η συμπεριφορά μας στο σχολείο ή στα social media αν πιστεύουμε ότι ο άλλος έχει ανεκτίμητη αξία, ακόμα κι όταν κανείς δεν μας βλέπει;
+          </label>
+          <div id="hint-1" class="hint-box is-hidden">
+            Σκέψου ένα ανώνυμο σχόλιο στο διαδίκτυο ή ένα ομαδικό αστείο εις βάρος κάποιου. Τι μας σταματά όταν δεν υπάρχει ποινή;
+          </div>
+          <textarea id="reflect-1" class="textarea-input" placeholder="Γράψε εδώ τη δική σου σκέψη..." oninput="saveReflection(1, this.value)"></textarea>
+        </div>
+
+        <!-- Level 2 -->
+        <div class="scaffold-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="stance-tag tag-gold">ΕΠΙΠΕΔΟ 2 · ΔΙΑΛΕΚΤΙΚΟ (ΚΡΙΤΙΚΗ ΣΚΕΨΗ)</span>
+            <button type="button" class="btn btn-secondary" onclick="toggleHint(2)">Βοήθεια σκέψης</button>
+          </div>
+          <label for="reflect-2" style="font-family: var(--font-headline); font-size: var(--subhead-size); font-weight: 600;">
+            2. Μπορεί ένας άνθρωπος που δεν πιστεύει στον Θεό να είναι βαθιά ηθικός; Και τότε γιατί ο Ντοστογιέφσκι και ο Νίτσε ανησυχούσαν τόσο πολύ για την απώλεια του Θεού;
+          </label>
+          <div id="hint-2" class="hint-box is-hidden">
+            Ξεχώρισε τη «συμπεριφορά ενός ατόμου» (που μπορεί να είναι εξαιρετικά ηθική) από το «αν υπάρχει ένα σταθερό θεμέλιο» που προστατεύει όλη την κοινωνία όταν αλλάζουν οι καιροί.
+          </div>
+          <textarea id="reflect-2" class="textarea-input" placeholder="Γράψε εδώ τη δική σου σκέψη..." oninput="saveReflection(2, this.value)"></textarea>
+        </div>
+
+        <!-- Level 3 -->
+        <div class="scaffold-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="stance-tag tag-c">ΕΠΙΠΕΔΟ 3 · ΥΠΑΡΞΙΑΚΟ (ΣΤΑΣΗ ΖΩΗΣ)</span>
+            <button type="button" class="btn btn-secondary" onclick="toggleHint(3)">Βοήθεια σκέψης</button>
+          </div>
+          <label for="reflect-3" style="font-family: var(--font-headline); font-size: var(--subhead-size); font-weight: 600;">
+            3. Τι κάνει μια πράξη αληθινά «καλή»: το ότι φοβόμαστε την τιμωρία ή το ότι επιλέγουμε ελεύθερα να αγαπάμε και να προστατεύουμε τον άλλον;
+          </label>
+          <div id="hint-3" class="hint-box is-hidden">
+            Θυμήσου τη Θεολογική Σύνθεση: ο φόβος παράγει υπακοή, ενώ η ελευθερία παράγει αγάπη και ευθύνη.
+          </div>
+          <textarea id="reflect-3" class="textarea-input" placeholder="Γράψε εδώ τη δική σου σκέψη..." oninput="saveReflection(3, this.value)"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER: EXPORT, RESET & SOURCES -->
+    <footer class="dossier-footer">
+      <div>
+        <div class="dossier-meta">Πηγές Μεθοδολογίας &amp; Περιεχομένου</div>
+        <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+          Βασισμένο στη μεθοδολογία Τριπλής Προσέγγισης, Κλιμακωτών Ερωτημάτων και Δέντρου Αποφάσεων · Φιλοσοφικές αναφορές: Φ. Ντοστογιέφσκι (<em>Αδελφοί Καραμάζοφ</em>), Φ. Νίτσε (<em>Η Χαρούμενη Επιστήμη</em>), Ορθόδοξη Πατερική Θεολογία.
+        </p>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="btn btn-gold" onclick="exportDossier()">
+          <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+          Εξαγωγή Φακέλου (.txt)
+        </button>
+        <button type="button" class="btn btn-secondary" id="reset-btn" onclick="handleReset(this)">
+          <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          Επαναφορά Δικαστηρίου
+        </button>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const TREE_DATA = {
+      a: {
+        color: `var(--data-1)`,
+        normalStress: `Στην ήρεμη καθημερινότητα, η ενσυναίσθηση και οι κοινωνικοί κανόνες λειτουργούν καλά: επιστρέφεις το πορτοφόλι γιατί σέβεσαι τον άλλον και θες έναν κόσμο εμπιστοσύνης.`,
+        crisisStress: `Σε ακραία κρίση (όταν κανείς δεν βλέπει και η αδικία σε σώζει ή σε πλουτίζει), η λογική δυσκολεύεται να απαντήσει: «Γιατί να θυσιαστώ για έναν άγνωστο;» Αν η πλειοψηφία συμφωνήσει σε κάτι άδικο, δεν υπάρχει ανώτερο μέτρο για να την ελέγξει.`,
+        chain: [
+          {
+            step: `01 · ΑΜΕΣΗ ΣΥΝΕΠΕΙΑ (ΑΤΟΜΙΚΟ ΕΠΙΠΕΔΟ)`,
+            title: `Υπευθυνότητα χωρίς φόβο`,
+            text: `Κάνεις το καλό όχι επειδή φοβάσαι τιμωρία, αλλά από εσωτερική συνείδηση και σεβασμό στον εαυτό σου.`
+          },
+          {
+            step: `02 · ΜΕΣΟΠΡΟΘΕΣΜΗ ΣΥΝΕΠΕΙΑ (ΚΟΙΝΩΝΙΑ)`,
+            title: `Συμβόλαιο δικαιωμάτων`,
+            text: `Η κοινωνία φτιάχνει νόμους και ανθρώπινα δικαιώματα με διάλογο, ανεξάρτητα από τη θρησκεία του καθενός.`
+          },
+          {
+            step: `03 · ΥΠΑΡΞΙΑΚΗ ΣΥΝΕΠΕΙΑ (ΝΟΗΜΑ)`,
+            title: `Το ερώτημα της σχετικότητας`,
+            text: `Αν το καλό εξαρτάται μόνο από τις ανθρώπινες συμφωνίες, μπορεί να αλλάξει ανά εποχή ή συμφέρον — μένει ευάλωτο.`
+          }
+        ]
+      },
+      b: {
+        color: `var(--data-4)`,
+        normalStress: `Στην καθημερινότητα, η ιδέα «φτιάχνω τους δικούς μου κανόνες» ακούγεται ελκυστική και ελεύθερη — μέχρι τη στιγμή που κάποιος πιο δυνατός εφαρμόσει τους δικούς του κανόνες πάνω σου.`,
+        crisisStress: `Σε ακραία κρίση, ο Νόμος του Ισχυρού καταρρέει ηθικά: αν «όλα επιτρέπονται» σε όποιον έχει ισχύ, τότε ο αδύναμος, ο φτωχός ή η μειονότητα δεν έχουν κανένα δικαίωμα προστασίας.`,
+        chain: [
+          {
+            step: `01 · ΑΜΕΣΗ ΣΥΝΕΠΕΙΑ (ΑΤΟΜΙΚΟ ΕΠΙΠΕΔΟ)`,
+            title: `Απόλυτη αυτονόμηση`,
+            text: `Απορρίπτεις κάθε εξωτερικό «πρέπει». Ορίζεις μόνος σου τι αξίζει, νιώθοντας ελεύθερος από ενοχές.`
+          },
+          {
+            step: `02 · ΜΕΣΟΠΡΟΘΕΣΜΗ ΣΥΝΕΠΕΙΑ (ΚΟΙΝΩΝΙΑ)`,
+            title: `Ανταγωνισμός ισχύος`,
+            text: `Η συμπόνια θεωρείται αδυναμία. Οι σχέσεις μετατρέπονται σε πεδίο μάχης όπου ο ισχυρότερος επιβάλλει το δίκιο του.`
+          },
+          {
+            step: `03 · ΥΠΑΡΞΙΑΚΗ ΣΥΝΕΠΕΙΑ (ΝΟΗΜΑ)`,
+            title: `Μοναξιά του Μηδενισμού`,
+            text: `Όταν τίποτα δεν έχει αντικειμενική αξία, χάνεται η εμπιστοσύνη και η αδικία των θυμάτων μένει χωρίς καμία δικαίωση.`
+          }
+        ]
+      },
+      c: {
+        color: `var(--data-3)`,
+        normalStress: `Στην καθημερινότητα, βλέπεις κάθε συμμαθητή και κάθε άγνωστο όχι ως εμπόδιο ή εργαλείο, αλλά ως ανεπανάληπτο πρόσωπο με «εικόνα Θεού» — ακόμα κι αν διαφωνείτε.`,
+        crisisStress: `Σε ακραία κρίση, η αξία του ανθρώπου παραμένει αδιαπραγμάτευτη: ακόμα κι αν όλοι συμφωνήσουν να αδικήσουν έναν, η αξία του δεν χάνεται. Πρόκληση: να μη μετατραπεί ποτέ η πίστη σε φανατισμό.`,
+        chain: [
+          {
+            step: `01 · ΑΜΕΣΗ ΣΥΝΕΠΕΙΑ (ΑΤΟΜΙΚΟ ΕΠΙΠΕΔΟ)`,
+            title: `Μεταμόρφωση του «πρέπει» σε αγάπη`,
+            text: `Δεν επιλέγεις το καλό από φόβο κόλασης, αλλά γιατί αναγνωρίζεις την ελευθερία και τη συνείδηση μέσα σου.`
+          },
+          {
+            step: `02 · ΜΕΣΟΠΡΟΘΕΣΜΗ ΣΥΝΕΠΕΙΑ (ΚΟΙΝΩΝΙΑ)`,
+            title: `Προστασία του αδύναμου`,
+            text: `Κανένας νόμος ή πλειοψηφία δεν μπορεί να αφαιρέσει την αξία του αδύναμου, του ξένου ή του διαφορετικού.`
+          },
+          {
+            step: `03 · ΥΠΑΡΞΙΑΚΗ ΣΥΝΕΠΕΙΑ (ΝΟΗΜΑ)`,
+            title: `Ευθύνη χωρίς καταναγκασμό`,
+            text: `Η αγάπη είναι αληθινή μόνο όταν είναι ελεύθερη. Απαιτεί ωριμότητα ώστε η πίστη να γίνεται προσφορά, όχι φόβος.`
+          }
+        ]
+      }
+    };
+
+    const SCALE_CATALOG = {
+      a: {
+        title: `Κοσμικός Ανθρωπισμός & Λογική`,
+        pros: [
+          { id: `a-p1`, text: `Σέβεται την ελευθερία κάθε ανθρώπου, πιστού ή άθεου.` },
+          { id: `a-p2`, text: `Η ενσυναίσθηση είναι φυσική ανθρώπινη ικανότητα, όχι φόβος.` },
+          { id: `a-p3`, text: `Χτίζει κοινούς κανόνες ειρήνης για διαφορετικές κουλτούρες.` }
+        ],
+        cons: [
+          { id: `a-c1`, text: `Δεν δίνει σταθερή, απόλυτη βάση: οι ανθρώπινες συμφωνίες αλλάζουν.` },
+          { id: `a-c2`, text: `Όταν το προσωπικό συμφέρον είναι τεράστιο και ατιμώρητο, η λογική συχνά λυγίζει.` },
+          { id: `a-c3`, text: `Η «πλειοψηφία» στην ιστορία έχει ψηφίσει κατά καιρούς και απάνθρωπους νόμους.` }
+        ]
+      },
+      b: {
+        title: `Νιτσεϊκός Μηδενισμός & Ισχύς`,
+        pros: [
+          { id: `b-p1`, text: `Αποκαλύπτει την υποκρισία όσων κάνουν το «καλό» μόνο από δειλία ή συνήθεια.` },
+          { id: `b-p2`, text: `Ενθαρρύνει τη δημιουργικότητα και την ανάληψη προσωπικής ευθύνης.` }
+        ],
+        cons: [
+          { id: `b-c1`, text: `Αφήνει τον αδύναμο, τον άρρωστο και το θύμα απροστάτευτα μπροστά στον ισχυρό.` },
+          { id: `b-c2`, text: `Εξισώνει ηθικά τον θύτη με το θύμα («όλα επιτρέπονται»).` },
+          { id: `b-c3`, text: `Οδηγεί σε βαθιά μοναξιά, καχυποψία και κατάρρευση της εμπιστοσύνης.` }
+        ]
+      },
+      c: {
+        title: `Θεολογική Σύνθεση (Εικόνα Θεού)`,
+        pros: [
+          { id: `c-p1`, text: `Θεμελιώνει απόλυτη, απαραβίαστη αξία για κάθε άνθρωπο — ακόμα και τον πιο αδύναμο.` },
+          { id: `c-p2`, text: `Ξεπερνά τον φόβο της τιμωρίας: η ηθική γίνεται ελεύθερη σχέση αγάπης.` },
+          { id: `c-p3`, text: `Ερμηνεύει γιατί και ο άθεος έχει συνείδηση (φέρει την «εικόνα» της αλήθειας).` }
+        ],
+        cons: [
+          { id: `c-c1`, text: `Κίνδυνος παρεξήγησης: συχνά η θρησκεία χρησιμοποιήθηκε ως φόβος ή έλεγχος.` },
+          { id: `c-c2`, text: `Προϋποθέτει υπαρξιακή ωριμότητα για να μην επιβάλλεται σε όσους δεν πιστεύουν.` }
+        ]
+      }
+    };
+
+    const VERDICT_DETAILS = {
+      a: {
+        badge: `ΕΤΥΜΗΓΟΡΙΑ Α΄`,
+        title: `«Ενσυναίσθηση & Λογική — Η Ηθική ως Ανθρώπινη Συμφωνία»`,
+        summary: `Επέλεξες την αυτονομία της ανθρώπινης λογικής. Υποστηρίζεις ότι δεν χρειάζεται μεταφυσική απειλή για να νοιαζόμαστε ο ένας για τον άλλον.`,
+        pros: [
+          `Προάγει τον σεβασμό, τη συνεργασία και τα ανθρώπινα δικαιώματα χωρίς αποκλεισμούς.`,
+          `Ελευθερώνει την ηθική πράξη από τον φόβο της μεταθανάτιας τιμωρίας.`
+        ],
+        risks: [
+          `Πρόσεξε το κενό του σχετικισμού: αν το «καλό» το ορίζουν μόνο οι πλειοψηφίες ή οι συνθήκες, τι προστατεύει τα θύματα όταν η κοινωνία παραλογίζεται;`,
+          `Τρόπος υπέρβασης: Δέσμευση σε σταθερές αξίες αξιοπρέπειας που δεν αλλάζουν με το συμφέρον.`
+        ]
+      },
+      b: {
+        badge: `ΕΤΥΜΗΓΟΡΙΑ Β΄`,
+        title: `«Αμφισβήτηση & Μηδενισμός — Ο Άνθρωπος Φτιάχνει το Μέτρο»`,
+        summary: `Επέλεξες να αμφισβητήσεις κάθε έτοιμο κανόνα. Αναγνωρίζεις τη δύναμη του Νιτσεϊκού ερωτήματος: αν δεν υπάρχει απόλυτος Νομοθέτης, η ελευθερία γίνεται ριζική.`,
+        pros: [
+          `Γκρεμίζει την υποκριτική ηθική της συνήθειας και του κομφορμισμού.`,
+          `Καλεί σε γενναιότητα και αυθεντικότητα.`
+        ],
+        risks: [
+          `Τεράστιο κοινωνικό ρίσκο: όταν καταργείται το αντικειμενικό καλό, ανοίγει ο δρόμος για τον νόμο της ζούγκλας και την αδικία εις βάρος των αδυνάμων.`,
+          `Τρόπος υπέρβασης: Η ελευθερία σου τελειώνει εκεί που ξεκινά ο πόνος του άλλου.`
+        ]
+      },
+      c: {
+        badge: `ΕΤΥΜΗΓΟΡΙΑ Γ΄`,
+        title: `«Εικόνα Θεού & Ελευθερία — Η Ηθική ως Αγάπη»`,
+        summary: `Επέλεξες τη θεολογική σύνθεση. Για σένα, η αξία του ανθρώπου δεν είναι ανθρώπινη εφεύρεση που αλλάζει, αλλά δώρο που σέβεται απολύτως την ελευθερία.`,
+        pros: [
+          `Δίνει απαραβίαστη, αντικειμενική αξία σε κάθε πρόσωπο (ακόμα και στον αδύναμο ή τον εχθρό).`,
+          `Ακυρώνει την ηθική του φόβου και την αντικαθιστά με ελεύθερη προσφορά.`
+        ],
+        risks: [
+          `Προϋποθέτει υψηλή πνευματική ωριμότητα ώστε η πίστη να μη γίνει ποτέ εργαλείο επιβολής ή ηθικισμού.`,
+          `Τρόπος υπέρβασης: Σεβασμός και διάλογος με όσους αναζητούν το καλό από διαφορετική αφετηρία.`
+        ]
+      },
+      d: {
+        badge: `ΕΤΥΜΗΓΟΡΙΑ Δ΄`,
+        title: `«Συμμαχία Συνειδήσεων — Κοινός Δρόμος Πίστης & Ανθρωπισμού»`,
+        summary: `Επέλεξες μια συνθετική ετυμηγορία: ένας πιστός και ένας άθεος μπορεί να διαφωνούν για το από πού πηγάζει η ηθική, αλλά συμφωνούν στην πράξη ότι το πρόσωπο είναι ιερό.`,
+        pros: [
+          `Ενώνει τη δύναμη της ανθρώπινης λογικής με το βάθος της αντικειμενικής αξίας του προσώπου.`,
+          `Χτίζει γέφυρες σε μια πλουραλιστική τάξη και κοινωνία.`
+        ],
+        risks: [
+          `Μπορεί να μείνει επιφανειακή αν δεν συζητά ειλικρινά τα βαθιά ερωτήματα νοήματος.`,
+          `Τρόπος υπέρβασης: Συνέχιση του διαλόγου με ειλικρίνεια και πράξεις αλληλεγγύης.`
+        ]
+      }
+    };
+
+    // Mutable application state (persisted via notebookAppApi)
+    let appState = {
+      dilemmaChoice: null,
+      treeBranch: 'a',
+      stressMode: 'normal',
+      scaleStance: 'a',
+      scaleSelection: {
+        'a-p1': 2,
+        'a-c1': 2,
+        'b-p1': 1,
+        'b-c1': 3,
+        'c-p1': 2,
+        'c-c1': 1
+      },
+      customArgs: { a: [], b: [], c: [] },
+      verdictVote: null,
+      reflections: { 1: ``, 2: ``, 3: `` },
+      visitedStages: { s1: false, s2: false, s3: false, s4: false, s5: false }
+    };
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState);
+      }
+    }
+
+    function updateProgressBar() {
+      const doneCount = [
+        Boolean(appState.dilemmaChoice),
+        Boolean(appState.visitedStages.s2),
+        Boolean(appState.visitedStages.s3),
+        Boolean(appState.verdictVote)
+      ].filter(Boolean).length;
+
+      const readout = document.getElementById('progress-readout');
+      if (readout) {
+        readout.textContent = `Πρόοδος ενόρκου: ${doneCount}/4 βήματα`;
+      }
+
+      const map = [
+        { id: 'nav-stage-1', done: Boolean(appState.dilemmaChoice) },
+        { id: 'nav-stage-2', done: Boolean(appState.visitedStages.s2) },
+        { id: 'nav-stage-3', done: Boolean(appState.visitedStages.s3) },
+        { id: 'nav-stage-4', done: Boolean(appState.visitedStages.s4) },
+        { id: 'nav-stage-5', done: Boolean(appState.verdictVote) }
+      ];
+      map.forEach(function (item) {
+        const el = document.getElementById(item.id);
+        if (el) {
+          el.classList.toggle('is-done', item.done);
+        }
+      });
+    }
+
+    // Stage 1: Dilemma Handler
+    function selectDilemma(choice) {
+      appState.dilemmaChoice = choice;
+      appState.visitedStages.s1 = true;
+      renderDilemma();
+      updateProgressBar();
+      persistState();
+    }
+
+    function renderDilemma() {
+      const buttons = {
+        keep: document.getElementById('dilemma-btn-1'),
+        return: document.getElementById('dilemma-btn-2'),
+        doubt: document.getElementById('dilemma-btn-3')
+      };
+      Object.keys(buttons).forEach(function (k) {
+        if (buttons[k]) {
+          buttons[k].classList.toggle('is-selected', appState.dilemmaChoice === k);
+        }
+      });
+
+      const panel = document.getElementById('dilemma-feedback');
+      if (!panel) return;
+      if (!appState.dilemmaChoice) {
+        panel.classList.add('is-hidden');
+        return;
+      }
+
+      const messages = {
+        keep: `<strong>Απάντηση έδρας:</strong> Έβαλες σε πράξη τη λογική του «αν δεν υπάρχει επίβλεψη, ισχύει το συμφέρον μου». Αυτό ακριβώς φοβόταν ο Ντοστογιέφσκι. Πώς θα σου φαινόταν όμως αν όλοι γύρω σου δρούσαν έτσι; Στο Στάδιο 02 θα δεις πώς απαντούν τρεις μεγάλες φιλοσοφικές θέσεις.`,
+        return: `<strong>Απάντηση έδρας:</strong> Απέδειξες έμπρακτα ότι η συνείδηση και η ενσυναίσθηση λειτουργούν και χωρίς φόβο τιμωρίας! Το μεγάλο ερώτημα όμως μένει: <em>από πού πηγάζει</em> αυτή η εσωτερική φωνή που σε έκανε να το επιστρέψεις;`,
+        doubt: `<strong>Απάντηση έδρας:</strong> Έθεσες το πιο κοφτερό φιλοσοφικό ερώτημα! Νιώθεις το καλό, αλλά αναρωτιέσαι ποιο είναι το θεμέλιό του. Αυτό ακριβώς είναι το κεντρικό ερώτημα του Νίτσε και της σημερινής μας δίκης.`
+      };
+
+      panel.innerHTML = messages[appState.dilemmaChoice] || ``;
+      panel.classList.remove('is-hidden');
+    }
+
+    // Stage 2: Cross-Examination Toggle
+    function toggleCrossExam(stance) {
+      const box = document.getElementById(`cross-${stance}`);
+      if (!box) return;
+      const hidden = box.classList.toggle('is-hidden');
+      if (!hidden) {
+        appState.visitedStages.s2 = true;
+        updateProgressBar();
+        persistState();
+      }
+    }
+
+    // Stage 3: Decision Tree & Chain
+    function selectTreeBranch(branch) {
+      appState.treeBranch = branch;
+      appState.visitedStages.s3 = true;
+      renderTree();
+      updateProgressBar();
+      persistState();
+    }
+
+    function setStressTest(mode) {
+      appState.stressMode = mode;
+      renderTree();
+      persistState();
+    }
+
+    function renderTree() {
+      const b = appState.treeBranch || 'a';
+      const branches = ['a', 'b', 'c'];
+      const coords = { a: 135, b: 410, c: 685 };
+      const bgTokens = {
+        a: `var(--secondary-container)`,
+        b: `var(--error-container)`,
+        c: `var(--positive-container)`
+      };
+
+      branches.forEach(function (key) {
+        const btn = document.getElementById(`tree-btn-${key}`);
+        if (btn) btn.classList.toggle('is-active', key === b);
+
+        const path = document.getElementById(`tree-path-${key}`);
+        if (path) {
+          path.setAttribute('stroke', key === b ? TREE_DATA[key].color : `var(--data-context)`);
+          path.setAttribute('stroke-width', key === b ? '3.5' : '2');
+        }
+
+        const nodeGroup = document.getElementById(`tree-node-${key}`);
+        if (nodeGroup) {
+          const rect = nodeGroup.querySelector('rect');
+          if (rect) {
+            rect.setAttribute('fill', key === b ? bgTokens[key] : `var(--surface-container-low)`);
+            rect.setAttribute('stroke', key === b ? TREE_DATA[key].color : `var(--outline-variant)`);
+            rect.setAttribute('stroke-width', key === b ? '2.5' : '1.5');
+          }
+        }
+      });
+
+      const arrow = document.getElementById('tree-arrow-down');
+      const dot = document.getElementById('tree-dot-down');
+      if (arrow) {
+        arrow.setAttribute('x1', String(coords[b]));
+        arrow.setAttribute('x2', String(coords[b]));
+        arrow.setAttribute('stroke', TREE_DATA[b].color);
+      }
+      if (dot) {
+        dot.setAttribute('cx', String(coords[b]));
+        dot.setAttribute('fill', TREE_DATA[b].color);
+      }
+
+      const chainEl = document.getElementById('chain-container');
+      if (chainEl) {
+        chainEl.innerHTML = TREE_DATA[b].chain.map(function (item) {
+          return `
+            <div class="consequence-step">
+              <span class="step-badge">${item.step}</span>
+              <h4>${item.title}</h4>
+              <p>${item.text}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const normalBtn = document.getElementById('stress-normal');
+      const crisisBtn = document.getElementById('stress-crisis');
+      if (normalBtn) normalBtn.classList.toggle('is-active', appState.stressMode === 'normal');
+      if (crisisBtn) crisisBtn.classList.toggle('is-active', appState.stressMode === 'crisis');
+
+      const stressBox = document.getElementById('stress-result');
+      if (stressBox) {
+        stressBox.innerHTML = appState.stressMode === 'crisis'
+          ? `<strong>Αποτέλεσμα σε ακραία κρίση:</strong> ${TREE_DATA[b].crisisStress}`
+          : `<strong>Αποτέλεσμα στην καθημερινότητα:</strong> ${TREE_DATA[b].normalStress}`;
+      }
+    }
+
+    // Stage 4: Jury Scale
+    function selectScaleStance(stance) {
+      appState.scaleStance = stance;
+      appState.visitedStages.s4 = true;
+      renderScale();
+      updateProgressBar();
+      persistState();
+    }
+
+    function toggleScaleArg(argId) {
+      if (appState.scaleSelection[argId]) {
+        delete appState.scaleSelection[argId];
+      } else {
+        appState.scaleSelection[argId] = 2;
+      }
+      appState.visitedStages.s4 = true;
+      renderScale();
+      updateProgressBar();
+      persistState();
+    }
+
+    function setArgWeight(argId, weight) {
+      appState.scaleSelection[argId] = weight;
+      appState.visitedStages.s4 = true;
+      renderScale();
+      updateProgressBar();
+      persistState();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function addCustomArgument(ev) {
+      ev.preventDefault();
+      const input = document.getElementById('custom-arg-text');
+      const sideSel = document.getElementById('custom-arg-side');
+      const msg = document.getElementById('custom-arg-msg');
+      if (!input || !sideSel || !msg) return;
+
+      const text = input.value.trim();
+      if (text.length < 4) {
+        msg.textContent = `Γράψε ένα σύντομο επιχείρημα (τουλάχιστον 4 χαρακτήρες) πριν το προσθέσεις.`;
+        return;
+      }
+      msg.textContent = ``;
+
+      const stance = appState.scaleStance || 'a';
+      const side = sideSel.value === 'con' ? 'con' : 'pro';
+      const id = `${stance}-custom-${Date.now()}`;
+      if (!appState.customArgs[stance]) appState.customArgs[stance] = [];
+      appState.customArgs[stance].push({ id: id, side: side, text: text });
+      appState.scaleSelection[id] = 2;
+      appState.visitedStages.s4 = true;
+
+      input.value = ``;
+      renderScale();
+      updateProgressBar();
+      persistState();
+    }
+
+    function computeTotals(stance) {
+      const cat = SCALE_CATALOG[stance];
+      const customs = appState.customArgs[stance] || [];
+      let proTotal = 0;
+      let conTotal = 0;
+
+      cat.pros.forEach(function (item) {
+        proTotal += Number(appState.scaleSelection[item.id] || 0);
+      });
+      cat.cons.forEach(function (item) {
+        conTotal += Number(appState.scaleSelection[item.id] || 0);
+      });
+      customs.forEach(function (item) {
+        const w = Number(appState.scaleSelection[item.id] || 0);
+        if (item.side === 'pro') proTotal += w;
+        else conTotal += w;
+      });
+      return { proTotal: proTotal, conTotal: conTotal };
+    }
+
+    function renderArgItem(item, side) {
+      const activeWeight = Number(appState.scaleSelection[item.id] || 0);
+      const isActive = activeWeight > 0;
+      const sideClass = side === 'pro' ? 'is-pro' : 'is-con';
+      const checkedAttr = isActive ? 'checked' : '';
+      const weights = [1, 2, 3].map(function (w) {
+        const sel = activeWeight === w ? 'is-selected' : '';
+        return `<button type="button" class="weight-pill ${sel}" onclick="setArgWeight('${item.id}', ${w})">${w}×</button>`;
+      }).join('');
+
+      return `
+        <div class="arg-item ${sideClass} ${isActive ? 'is-active' : ''}">
+          <div class="arg-toggle-row">
+            <input type="checkbox" class="arg-checkbox" id="chk-${item.id}" ${checkedAttr} onchange="toggleScaleArg('${item.id}')">
+            <label class="arg-label" for="chk-${item.id}">${escapeHtml(item.text)}</label>
+          </div>
+          ${isActive ? `<div class="weight-pills"><span class="dossier-meta">Βαρύτητα:</span>${weights}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function renderScale() {
+      const stance = appState.scaleStance || 'a';
+      ['a', 'b', 'c'].forEach(function (k) {
+        const tab = document.getElementById(`scale-tab-${k}`);
+        if (tab) tab.classList.toggle('is-active', k === stance);
+      });
+
+      const titleEl = document.getElementById('scale-stance-title');
+      if (titleEl) titleEl.textContent = SCALE_CATALOG[stance].title;
+
+      const customs = appState.customArgs[stance] || [];
+      const allPros = SCALE_CATALOG[stance].pros.concat(customs.filter(function (c) { return c.side === 'pro'; }));
+      const allCons = SCALE_CATALOG[stance].cons.concat(customs.filter(function (c) { return c.side === 'con'; }));
+
+      const container = document.getElementById('scale-items-container');
+      if (container) {
+        container.innerHTML = `
+          <div class="arg-column">
+            <div class="arg-col-head is-pro">
+              <i data-lucide="thumbs-up" width="16" height="16" aria-hidden="true"></i>
+              <span>Θετικά (Πλεονεκτήματα)</span>
+            </div>
+            ${allPros.map(function (item) { return renderArgItem(item, 'pro'); }).join('')}
+          </div>
+          <div class="arg-column">
+            <div class="arg-col-head is-con">
+              <i data-lucide="thumbs-down" width="16" height="16" aria-hidden="true"></i>
+              <span>Αρνητικά (Ρίσκα &amp; Κόστος)</span>
+            </div>
+            ${allCons.map(function (item) { return renderArgItem(item, 'con'); }).join('')}
+          </div>
+        `;
+      }
+
+      const totals = computeTotals(stance);
+      const proValEl = document.getElementById('pro-total-val');
+      const conValEl = document.getElementById('con-total-val');
+      if (proValEl) proValEl.textContent = String(totals.proTotal);
+      if (conValEl) conValEl.textContent = String(totals.conTotal);
+
+      const svgPro = document.getElementById('svg-pro-score');
+      const svgCon = document.getElementById('svg-con-score');
+      if (svgPro) svgPro.textContent = `+${totals.proTotal}`;
+      if (svgCon) svgCon.textContent = `-${totals.conTotal}`;
+
+      // Tilt scale beam: positive weighs down left (-deg), negative weighs down right (+deg)
+      const diff = totals.conTotal - totals.proTotal;
+      const angle = Math.max(-16, Math.min(16, diff * 2.2));
+      const beam = document.getElementById('scale-beam');
+      if (beam) {
+        beam.style.transform = `rotate(${angle}deg)`;
+      }
+
+      const summaryEl = document.getElementById('scale-verdict-summary');
+      if (summaryEl) {
+        if (totals.proTotal === 0 && totals.conTotal === 0) {
+          summaryEl.textContent = `Επίλεξε τουλάχιστον ένα επιχείρημα για να ζυγίσεις τη θέση.`;
+        } else if (totals.proTotal > totals.conTotal) {
+          summaryEl.innerHTML = `<strong>Η ζυγαριά γέρνει στα Θετικά (+${totals.proTotal - totals.conTotal}):</strong> Βρίσκεις τα πλεονεκτήματα πιο βαριά, αλλά μην ξεχνάς να αντιμετωπίσεις τα ${totals.conTotal} αρνητικά σημεία.`;
+        } else if (totals.conTotal > totals.proTotal) {
+          summaryEl.innerHTML = `<strong>Η ζυγαριά γέρνει στα Αρνητικά (-${totals.conTotal - totals.proTotal}):</strong> Τα ρίσκα και τα αδύναμα σημεία αυτής της θέσης βαραίνουν περισσότερο στην κρίση σου.`;
+        } else {
+          summaryEl.innerHTML = `<strong>Απόλυτη ισορροπία (${totals.proTotal} vs ${totals.conTotal}):</strong> Βλέπεις ίσες δυνάμεις και αδυναμίες — ώρα για σύνθεση!`;
+        }
+      }
+
+      // Render comparison bars for all 3 stances
+      const compareEl = document.getElementById('compare-bars');
+      if (compareEl) {
+        const labels = { a: `Α΄ Ανθρωπισμός`, b: `Β΄ Μηδενισμός`, c: `Γ΄ Θεολογία` };
+        compareEl.innerHTML = ['a', 'b', 'c'].map(function (k) {
+          const t = computeTotals(k);
+          const sum = t.proTotal + t.conTotal;
+          const proPct = sum > 0 ? Math.round((t.proTotal / sum) * 100) : 50;
+          const conPct = sum > 0 ? 100 - proPct : 50;
+          return `
+            <div class="compare-row">
+              <span style="font-weight: 600;">${labels[k]}</span>
+              <div class="bar-track" aria-label="${labels[k]}: ${t.proTotal} θετικά, ${t.conTotal} αρνητικά">
+                <div class="bar-fill-pro" style="width:${proPct}%;"></div>
+                <div class="bar-fill-con" style="width:${conPct}%;"></div>
+              </div>
+              <span class="dossier-meta">+${t.proTotal} / -${t.conTotal}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // Stage 5: Verdict & Reflections
+    function castVerdict(choice) {
+      appState.verdictVote = choice;
+      appState.visitedStages.s5 = true;
+      renderVerdict();
+      updateProgressBar();
+      persistState();
+    }
+
+    function renderVerdict() {
+      ['a', 'b', 'c', 'd'].forEach(function (k) {
+        const btn = document.getElementById(`vote-btn-${k}`);
+        if (btn) btn.classList.toggle('is-voted', appState.verdictVote === k);
+      });
+
+      const card = document.getElementById('verdict-result');
+      if (!card) return;
+      if (!appState.verdictVote || !VERDICT_DETAILS[appState.verdictVote]) {
+        card.classList.add('is-hidden');
+        return;
+      }
+
+      const v = VERDICT_DETAILS[appState.verdictVote];
+      card.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-sm);">
+          <span class="dossier-pill">${v.badge}</span>
+          <span class="dossier-meta">Καταγεγραμμένη απόφαση ενόρκου</span>
+        </div>
+        <h3>${v.title}</h3>
+        <p>${v.summary}</p>
+        <div class="verdict-columns">
+          <div>
+            <div class="arg-col-head is-pro" style="margin-bottom: var(--space-sm);">
+              <i data-lucide="check-circle" width="16" height="16" aria-hidden="true"></i>
+              <span>Δυνατά σημεία της επιλογής σου</span>
+            </div>
+            <ul class="bullet-list">
+              ${v.pros.map(function (p) { return `<li>${p}</li>`; }).join('')}
+            </ul>
+          </div>
+          <div>
+            <div class="arg-col-head is-con" style="margin-bottom: var(--space-sm);">
+              <i data-lucide="alert-triangle" width="16" height="16" aria-hidden="true"></i>
+              <span>Ρίσκα &amp; Πώς να τα ξεπεράσεις</span>
+            </div>
+            <ul class="bullet-list">
+              ${v.risks.map(function (r) { return `<li>${r}</li>`; }).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+      card.classList.remove('is-hidden');
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function toggleHint(level) {
+      const box = document.getElementById(`hint-${level}`);
+      if (box) box.classList.toggle('is-hidden');
+    }
+
+    function saveReflection(level, value) {
+      appState.reflections[level] = value;
+      persistState();
+    }
+
+    function renderReflections() {
+      [1, 2, 3].forEach(function (lvl) {
+        const el = document.getElementById(`reflect-${lvl}`);
+        if (el) el.value = appState.reflections[lvl] || ``;
+      });
+    }
+
+    function exportDossier() {
+      const dilemmaLabels = {
+        keep: `Α (Το κρατάω — προσωπικό συμφέρον)`,
+        return: `Β (Το επιστρέφω — ενσυναίσθηση)`,
+        doubt: `Γ (Διστάζω — αναζήτηση θεμελίου)`
+      };
+      const vTitle = appState.verdictVote && VERDICT_DETAILS[appState.verdictVote]
+        ? VERDICT_DETAILS[appState.verdictVote].title
+        : `Δεν έχει κατατεθεί ψήφος ακόμα`;
+
+      const tA = computeTotals('a');
+      const tB = computeTotals('b');
+      const tC = computeTotals('c');
+
+      const lines = [
+        `ΦΑΚΕΛΟΣ ΕΝΟΡΚΟΥ — ΥΠΑΡΧΕΙ ΗΘΙΚΗ ΧΩΡΙΣ ΘΕΟ;`,
+        `=============================================`,
+        `1. Αρχική επιλογή στο δίλημμα: ${dilemmaLabels[appState.dilemmaChoice] || 'Καμία επιλογή'}`,
+        `2. Ζυγαριά Ενόρκων:`,
+        `   - Κοσμικός Ανθρωπισμός: +${tA.proTotal} θετικά / -${tA.conTotal} αρνητικά`,
+        `   - Νιτσεϊκός Μηδενισμός: +${tB.proTotal} θετικά / -${tB.conTotal} αρνητικά`,
+        `   - Θεολογική Σύνθεση: +${tC.proTotal} θετικά / -${tC.conTotal} αρνητικά`,
+        `3. Τελική Ετυμηγορία: ${vTitle}`,
+        ``,
+        `4. Κλιμακωτός Αναστοχασμός:`,
+        `   Επίπεδο 1 (Βιωματικό): ${appState.reflections[1] || '(κενό)'}`,
+        `   Επίπεδο 2 (Διαλεκτικό): ${appState.reflections[2] || '(κενό)'}`,
+        `   Επίπεδο 3 (Υπαρξιακό): ${appState.reflections[3] || '(κενό)'}`
+      ].join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'fakelos-enorkou-ithiki.txt'
+        });
+      }
+    }
+
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Πάτησε ξανά για επιβεβαίωση`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i> Επαναφορά Δικαστηρίου`;
+
+      appState = {
+        dilemmaChoice: null,
+        treeBranch: 'a',
+        stressMode: 'normal',
+        scaleStance: 'a',
+        scaleSelection: {
+          'a-p1': 2,
+          'a-c1': 2,
+          'b-p1': 1,
+          'b-c1': 3,
+          'c-p1': 2,
+          'c-c1': 1
+        },
+        customArgs: { a: [], b: [], c: [] },
+        verdictVote: null,
+        reflections: { 1: ``, 2: ``, 3: `` },
+        visitedStages: { s1: false, s2: false, s3: false, s4: false, s5: false }
+      };
+
+      renderAll();
+      persistState();
+    }
+
+    function renderAll() {
+      renderDilemma();
+      renderTree();
+      renderScale();
+      renderVerdict();
+      renderReflections();
+      updateProgressBar();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+            if (!appState.customArgs) appState.customArgs = { a: [], b: [], c: [] };
+            if (!appState.scaleSelection) appState.scaleSelection = {};
+            if (!appState.reflections) appState.reflections = { 1: ``, 2: ``, 3: `` };
+            if (!appState.visitedStages) appState.visitedStages = { s1: false, s2: false, s3: false, s4: false, s5: false };
+          }
+        }
+      } catch (e) {
+        // Fallback smoothly to default initial state
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

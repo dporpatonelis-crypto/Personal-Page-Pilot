@@ -1,0 +1,3018 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Πώς ένα Φίδι Προμήνυσε τον Σταυρό — Διαδραστικό Μάθημα Α΄ Γυμνασίου</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta Style Palette & Surfaces */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-card-bright: #fcf8f2;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --outline-featured: #c98a6b;
+      --outline-emerald: #b5d6c9;
+      --outline-button-sec: #c4b29e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9d3c1b;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f5ead6;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fae6e6;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Greek-first pairing with Terracotta editorial voice) */
+      --font-headline: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Noto Sans', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans', 'Plus Jakarta Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--outline-variant), var(--data-3), var(--outline-variant));
+
+      /* 3. Shared Foundation Tokens */
+      --positive: var(--tertiary);
+      --warning: var(--secondary);
+      --focus: var(--primary);
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Grid */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-block {
+      padding-block: var(--space-xl) var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+      line-height: 1.5;
+    }
+
+    /* Brass Diamond Ornamental Rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Zellige Emerald Badge */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--outline-emerald);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline-featured);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Station Navigation Strip */
+    .lesson-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      transform: translateY(-1px);
+      box-shadow: var(--soft-shadow);
+    }
+    .nav-pill.is-done {
+      background: var(--tertiary-container);
+      border-color: var(--outline-emerald);
+      color: var(--on-tertiary-container);
+    }
+    .nav-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .nav-pill.is-done .nav-num {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Section Containers */
+    .lesson-section {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+      scroll-margin-top: var(--space-lg);
+    }
+    .lesson-section.band-alt {
+      background: var(--surface-container);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      border-bottom: var(--warm-hairline);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .section-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Prose & Narrative Layout */
+    .prose-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    .prose-col strong {
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .scripture-quote {
+      background: var(--primary-container);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin: var(--space-md) 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-style: italic;
+      color: var(--on-surface);
+    }
+    .scripture-cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Riad Arch Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .arch-card {
+      background: var(--surface-card-bright);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--outline-featured);
+    }
+    .arch-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .arch-figure {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .arch-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* SVG Typology Diagram Panel */
+    .diagram-panel {
+      background: var(--surface-card-bright);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+    .diagram-caption {
+      margin-top: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: center;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-md);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-secondary {
+      background: var(--surface-card-bright);
+      border-color: var(--outline-button-sec);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-tertiary {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Feedback Banners */
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: var(--label-size);
+      display: none;
+    }
+    .feedback-box.is-visible { display: block; }
+    .feedback-box.is-success {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--outline-emerald);
+    }
+    .feedback-box.is-warning {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline-featured);
+    }
+    .feedback-box.is-error {
+      background: var(--error-container);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+
+    /* Activity 2: Word Scramble */
+    .scramble-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .scramble-card {
+      background: var(--surface-card-bright);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .scramble-card.is-solved {
+      background: var(--tertiary-container);
+      border-color: var(--outline-emerald);
+    }
+    .scramble-clue {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .tile-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      min-height: 44px;
+    }
+    .letter-slot {
+      min-width: 38px;
+      height: 44px;
+      padding-inline: var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px dashed var(--outline);
+      background: var(--background);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .letter-slot.is-filled {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .scramble-card.is-solved .letter-slot.is-filled {
+      border-color: var(--tertiary);
+      background: var(--surface-card-bright);
+      color: var(--on-tertiary-container);
+    }
+    .letter-tile {
+      min-width: 38px;
+      height: 44px;
+      padding-inline: var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-button-sec);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  opacity var(--dur-micro) var(--ease-out);
+    }
+    .letter-tile:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .letter-tile:disabled {
+      opacity: 0.28;
+      cursor: default;
+    }
+    .mini-actions {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    /* Activity 3: Fill in the Blanks */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-card-bright);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .bank-chip {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-featured);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .bank-chip.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 0 0 3px var(--secondary-container);
+    }
+    .bank-chip:disabled {
+      opacity: 0.35;
+      cursor: default;
+      text-decoration: line-through;
+    }
+    .cloze-passage {
+      background: var(--surface-card-bright);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      line-height: 2.2;
+    }
+    .cloze-blank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 120px;
+      min-height: 36px;
+      padding: 2px var(--space-md);
+      margin: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1.5px dashed var(--outline);
+      background: var(--background);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    .cloze-blank.is-active-target {
+      border-style: solid;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+    .cloze-blank.is-filled {
+      border-style: solid;
+      background: var(--secondary-container);
+      color: var(--on-surface);
+    }
+    .cloze-blank.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .cloze-blank.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Activity 4: Crossword */
+    .crossword-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .cw-grid-wrap {
+      overflow-x: auto;
+      padding: var(--space-sm);
+      background: var(--surface-card-bright);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+    }
+    .cw-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(30px, 42px));
+      gap: 3px;
+      justify-content: center;
+    }
+    .cw-cell-block {
+      aspect-ratio: 1;
+      background: var(--surface-container-high);
+      border-radius: 3px;
+    }
+    .cw-cell {
+      position: relative;
+      aspect-ratio: 1;
+      background: var(--background);
+      border: 1px solid var(--outline-button-sec);
+      border-radius: 3px;
+    }
+    .cw-cell.is-highlighted {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .cw-cell.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .cw-cell.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .cw-num {
+      position: absolute;
+      top: 1px;
+      left: 3px;
+      font-size: 0.625rem;
+      font-weight: 700;
+      color: var(--secondary);
+      pointer-events: none;
+      line-height: 1;
+    }
+    .cw-input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      padding: 6px 0 0 0;
+      cursor: pointer;
+    }
+    .cw-input:focus { outline: none; }
+    .cw-clues {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .clue-group h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--secondary);
+    }
+    .clue-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card-bright);
+      cursor: pointer;
+      font-size: var(--label-size);
+      line-height: 1.45;
+    }
+    .clue-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Activity 5: Sequencing Timeline */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      background: var(--surface-card-bright);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: grab;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .timeline-item:hover {
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .timeline-item.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--outline-emerald);
+    }
+    .timeline-item.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .timeline-step-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .timeline-controls {
+      display: flex;
+      gap: var(--space-xs);
+    }
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-button-sec);
+      background: var(--background);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .icon-btn:disabled { opacity: 0.35; cursor: default; }
+
+    /* Activity 6: Word Search */
+    .ws-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .ws-grid-wrap {
+      background: var(--surface-card-bright);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .ws-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(28px, 40px));
+      gap: 4px;
+      justify-content: center;
+      user-select: none;
+    }
+    .ws-cell {
+      aspect-ratio: 1;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .ws-cell.is-start {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .ws-cell.is-found {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .ws-cell.is-hint {
+      box-shadow: 0 0 0 3px var(--secondary);
+    }
+    .ws-words-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .ws-word-pill {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+      background: var(--surface-card-bright);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-align: center;
+    }
+    .ws-word-pill.is-found {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--outline-emerald);
+      text-decoration: line-through;
+    }
+
+    /* Activity 7: Hangman */
+    .hm-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .hm-stage-card {
+      background: var(--surface-card-bright);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: center;
+    }
+    .hm-round-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .hm-round-pill {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-button-sec);
+      background: var(--surface-card-bright);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hm-round-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .hm-round-pill.is-won {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--outline-emerald);
+    }
+    .hm-word-display {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin: var(--space-md) 0;
+    }
+    .hm-char-box {
+      min-width: 34px;
+      height: 42px;
+      border-bottom: 2px solid var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .hm-keyboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: 6px;
+      margin-top: var(--space-md);
+    }
+    .hm-key {
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-button-sec);
+      background: var(--surface-card-bright);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hm-key:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .hm-key.is-hit {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .hm-key.is-miss {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      opacity: 0.6;
+    }
+
+    /* Activity 8: Matching Pairs */
+    .match-board {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .match-col-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--secondary);
+    }
+    .match-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .match-card {
+      width: 100%;
+      min-height: 56px;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card-bright);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .match-card:hover {
+      box-shadow: var(--soft-shadow);
+    }
+    .match-card.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .match-card.is-paired {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+    }
+    .match-card.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .match-card.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .pair-tag {
+      flex-shrink: 0;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary);
+      color: var(--on-primary);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Activity 9: Reflection & Scorecard */
+    .reflection-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .reflection-card {
+      background: var(--surface-card-bright);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .reflection-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .reflection-textarea {
+      width: 100%;
+      min-height: 96px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .reflection-textarea:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+    .hint-details {
+      margin-top: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .hint-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .score-breakdown {
+      margin-top: var(--space-xl);
+      background: var(--surface-card-bright);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .score-table th {
+      background: var(--surface-container);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      border-bottom: var(--warm-hairline);
+    }
+    .score-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--warm-hairline);
+      font-size: var(--label-size);
+    }
+    .score-table tr:last-child td { border-bottom: none; }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+      margin: var(--space-md) 0;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Footer Source Note */
+    .page-footer {
+      padding: var(--space-lg) 0 var(--space-xl);
+      border-top: var(--warm-hairline);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-lg); }
+      .lesson-section { padding: var(--space-md); }
+      .prose-grid,
+      .crossword-layout,
+      .ws-layout,
+      .hm-layout,
+      .match-board {
+        grid-template-columns: 1fr;
+      }
+      .cw-grid {
+        grid-template-columns: repeat(10, minmax(26px, 1fr));
+      }
+      .ws-grid {
+        grid-template-columns: repeat(10, minmax(26px, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Hero Masthead -->
+    <header class="hero-block">
+      <div class="kicker-row">
+        <span class="kicker">Θρησκευτικά Α΄ Γυμνασίου · Μελέτη Πηγής &amp; Τυπολογία</span>
+        <span class="badge-emerald" id="global-progress-badge">Πρόοδος: 0 / 7 ασκήσεις</span>
+      </div>
+      <h1 class="title">Πώς ένα <em>Φίδι</em> Προμήνυσε τον <em>Σταυρό</em></h1>
+      <p class="hero-lede">
+        Ο χάλκινος όφις του Μωυσή στην έρημο (Αριθμοί 21, 4–9) και η τυπολογική προεικόνιση του Σταυρού του Χριστού (Κατά Ιωάννην 3, 14–15). Εξερεύνησε την ιστορία από τη <strong>«Σκιά»</strong> της Παλαιάς Διαθήκης στην <strong>«Αλήθεια»</strong> της Καινής μέσα από 9 σταθμούς μάθησης.
+      </p>
+
+      <div class="ornament-rule">◆ Πορεία Μαθήματος · 9 Σταθμοί ◆</div>
+
+      <nav class="lesson-nav" aria-label="Πλοήγηση στις ενότητες του μαθήματος">
+        <a class="nav-pill" href="#sec-1"><span class="nav-num">1</span> Σύνοψη</a>
+        <a class="nav-pill" href="#sec-2" id="nav-pill-2"><span class="nav-num">2</span> Αναγραμματισμός</a>
+        <a class="nav-pill" href="#sec-3" id="nav-pill-3"><span class="nav-num">3</span> Κενά</a>
+        <a class="nav-pill" href="#sec-4" id="nav-pill-4"><span class="nav-num">4</span> Σταυρόλεξο</a>
+        <a class="nav-pill" href="#sec-5" id="nav-pill-5"><span class="nav-num">5</span> Σειροθέτηση</a>
+        <a class="nav-pill" href="#sec-6" id="nav-pill-6"><span class="nav-num">6</span> Κρυπτόλεξο</a>
+        <a class="nav-pill" href="#sec-7" id="nav-pill-7"><span class="nav-num">7</span> Κρεμάλα</a>
+        <a class="nav-pill" href="#sec-8" id="nav-pill-8"><span class="nav-num">8</span> Αντιστοίχιση</a>
+        <a class="nav-pill" href="#sec-9" id="nav-pill-9"><span class="nav-num">9</span> Αναστοχασμός &amp; Κάρτα</a>
+      </nav>
+    </header>
+
+    <!-- Section 1: Introduction & Theological Context -->
+    <section class="lesson-section" id="sec-1">
+      <div class="section-header">
+        <div>
+          <span class="badge-brass">Σταθμός 1 · Θεωρητικό Πλαίσιο</span>
+          <h2 class="section-title">Από τη <em>Σκιά</em> της Ερήμου στην <em>Αλήθεια</em> του Σταυρού</h2>
+          <p class="section-subtitle">Η ιστορία του χάλκινού όφι και το μυστήριο της βιβλικής προεικόνισης.</p>
+        </div>
+      </div>
+
+      <div class="prose-grid">
+        <div class="prose-col">
+          <p>
+            Κατά τη μακρά πορεία στην έρημο προς τη Γη της Επαγγελίας, ο λαός του Ισραήλ κουράστηκε και άρχισε να <strong>γογγύζει</strong> κατά του Θεού και του <strong>Μωυσή</strong>. Τότε εμφανίστηκαν φαρμακερά φίδια στον καταυλισμό, τα δαγκώματα των οποίων έφερναν θανατηφόρο <strong>δηλητήριο</strong>.
+          </p>
+          <p>
+            Ο λαός αναγνώρισε το λάθος του, μετανόησε και ζήτησε από τον Μωυσή να προσευχηθεί. Ο Θεός έδωσε μια παράδοξη εντολή: να φτιάξει ο Μωυσής έναν <strong>χάλκινο όφι</strong> και να τον υψώσει πάνω σε ένα ψηλό ξύλο. Όποιος τον κοίταζε με <strong>πίστη</strong>, έβρισκε αμέσως <strong>θεραπεία</strong>.
+          </p>
+          <p>
+            Γιατί ένα φίδι να φέρνει ζωή; Οι Πατέρες της Εκκλησίας εξηγούν πως το χάλκινο φίδι είχε μόνο τη <strong>μορφή</strong> του φιδιού, χωρίς καθόλου δηλητήριο. Έτσι προεικόνισε (ως προφητική <strong>«Σκιά»</strong> στην Παλαιά Διαθήκη) την <strong>«Αλήθεια»</strong> της Καινής Διαθήκης: τον αναμάρτητο Ιησού Χριστό, ο οποίος πήρε την ανθρώπινη φύση και υψώθηκε στον <strong>Σταυρό</strong> για να θεραπεύσει τον άνθρωπο από τον πνευματικό θάνατο.
+          </p>
+          <blockquote class="scripture-quote">
+            «Καὶ καθὼς Μωϋσῆς ὕψωσε τὸν ὄφιν ἐν τῇ ἐρήμῳ, οὕτως ὑψωθῆναι δεῖ τὸν Υἱὸν τοῦ ἀνθρώπου, ἵνα πᾶς ὁ πιστεύων εἰς αὐτὸν μὴ ἀπόληται ἀλλ’ ἔχῃ ζωὴν αἰώνιον.»
+            <span class="scripture-cite">Κατά Ιωάννην 3, 14–15</span>
+          </blockquote>
+        </div>
+
+        <div class="diagram-panel">
+          <svg viewBox="0 0 420 290" width="100%" role="img" aria-label="Τυπολογικό διάγραμμα: από τον χάλκινο όφι (Σκιά) στον Σταυρό του Χριστού (Αλήθεια)">
+            <rect x="6" y="6" width="408" height="278" rx="12" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <!-- Left Panel: Shadow / Desert -->
+            <rect x="20" y="24" width="155" height="220" rx="16" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+            <text x="97" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">ΠΑΛΑΙΑ ΔΙΑΘΗΚΗ</text>
+            <text x="97" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">Η ΣΚΙΑ</text>
+            <!-- Pole & Bronze Serpent -->
+            <line x1="97" y1="84" x2="97" y2="196" stroke="var(--on-surface-variant)" stroke-width="5" stroke-linecap="round" />
+            <line x1="72" y1="108" x2="122" y2="108" stroke="var(--on-surface-variant)" stroke-width="4" stroke-linecap="round" />
+            <path d="M 85 170 C 75 152, 118 144, 110 124 C 104 110, 84 108, 92 94" fill="none" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" />
+            <circle cx="93" cy="91" r="4" fill="var(--primary)" />
+            <text x="97" y="216" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface)">Χάλκινος Όφις</text>
+            <text x="97" y="232" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">Σωματική θεραπεία</text>
+
+            <!-- Center Typology Bridge -->
+            <line x1="184" y1="134" x2="232" y2="134" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="4 3" />
+            <polygon points="232,128 242,134 232,140" fill="var(--secondary)" />
+            <text x="210" y="120" text-anchor="middle" font-size="10" font-weight="700" fill="var(--secondary)">ΠΡΟΜΗΝΥΕΙ</text>
+
+            <!-- Right Panel: Truth / Cross -->
+            <rect x="245" y="24" width="155" height="220" rx="16" fill="var(--tertiary-container)" stroke="var(--outline-emerald)" />
+            <text x="322" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tertiary)">ΚΑΙΝΗ ΔΙΑΘΗΚΗ</text>
+            <text x="322" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-tertiary-container)">Η ΑΛΗΘΕΙΑ</text>
+            <!-- Cross with subtle halo -->
+            <circle cx="322" cy="126" r="34" fill="var(--surface-card-bright)" opacity="0.7" />
+            <line x1="322" y1="86" x2="322" y2="194" stroke="var(--tertiary)" stroke-width="7" stroke-linecap="round" />
+            <line x1="288" y1="118" x2="356" y2="118" stroke="var(--tertiary)" stroke-width="7" stroke-linecap="round" />
+            <text x="322" y="216" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-tertiary-container)">Τίμιος Σταυρός</text>
+            <text x="322" y="232" text-anchor="middle" font-size="10" fill="var(--tertiary)">Αιώνια ζωή &amp; σωτηρία</text>
+
+            <text x="210" y="268" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface-variant)">Κοινός δρόμος: Η ύψωση στο ξύλο και το βλέμμα της πίστης</text>
+          </svg>
+          <p class="diagram-caption">Σύγκριση του «τύπου» (Σκιά) με την εκπλήρωσή του (Αλήθεια).</p>
+        </div>
+      </div>
+
+      <div class="arch-grid">
+        <div class="arch-card">
+          <div class="arch-kicker">Παλαιά Διαθήκη</div>
+          <div class="arch-figure">Σκιά</div>
+          <div class="arch-caption">Αριθμοί 21, 4–9 · Το προφητικό σημείο</div>
+        </div>
+        <div class="arch-card is-featured">
+          <div class="arch-kicker">Καινή Διαθήκη</div>
+          <div class="arch-figure">Αλήθεια</div>
+          <div class="arch-caption">Κατά Ιωάννην 3, 14–15 · Ο Χριστός</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-kicker">Δώρο Πίστης</div>
+          <div class="arch-figure">Θεραπεία</div>
+          <div class="arch-caption">Από το δηλητήριο στην αιώνια ζωή</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Stage A - Word Scramble -->
+    <section class="lesson-section band-alt" id="sec-2">
+      <div class="section-header">
+        <div>
+          <span class="badge-terracotta">Σταθμός 2 · Στάδιο Α΄</span>
+          <h2 class="section-title">Αναγραμματισμός: 6 <em>Λέξεις-Κλειδιά</em></h2>
+          <p class="section-subtitle">Πάτησε τα ανακατεμένα γράμματα στη σωστή σειρά για να σχηματίσεις καθεμία από τις 6 βασικές λέξεις και να τις ξεκλειδώσεις για το Στάδιο Β΄.</p>
+        </div>
+        <span class="badge-emerald" id="scramble-status-badge">0 / 6 λέξεις</span>
+      </div>
+
+      <div class="scramble-grid" id="scramble-container"></div>
+    </section>
+
+    <!-- Section 3: Stage B - Fill in the Blanks -->
+    <section class="lesson-section" id="sec-3">
+      <div class="section-header">
+        <div>
+          <span class="badge-terracotta">Σταθμός 3 · Στάδιο Β΄</span>
+          <h2 class="section-title">Συμπλήρωση Κενών: Η <em>Σύνθεση</em></h2>
+          <p class="section-subtitle">Επίλεξε ένα κενό στο κείμενο (ή μία λέξη από την ανακατεμένη τράπεζα λέξεων) για να τοποθετήσεις κάθε έννοια στη θέση της.</p>
+        </div>
+        <span class="badge-brass" id="cloze-unlock-note">Ξεκλειδωμένες από Στάδιο Α΄: 0 / 6</span>
+      </div>
+
+      <div class="word-bank" id="cloze-bank" aria-label="Ανακατεμένη τράπεζα λέξεων"></div>
+
+      <div class="cloze-passage" id="cloze-passage">
+        Στην έρημο, τα δαγκώματα των φιδιών έριχναν στον λαό θανατηφόρο
+        <button type="button" class="cloze-blank" data-blank="0" onclick="selectClozeBlank(0)">[ κενό 1 ]</button>.
+        Όταν ο λαός μετανόησε, ο
+        <button type="button" class="cloze-blank" data-blank="1" onclick="selectClozeBlank(1)">[ κενό 2 ]</button>
+        προσευχήθηκε και έφτιαξε το χάλκινο φίδι. Όποιος το κοίταζε με πίστη έβρισκε αμέσως
+        <button type="button" class="cloze-blank" data-blank="2" onclick="selectClozeBlank(2)">[ κενό 3 ]</button>.
+        Εκείνη η εικόνα στην Παλαιά Διαθήκη λειτουργούσε ως προφητική
+        <button type="button" class="cloze-blank" data-blank="3" onclick="selectClozeBlank(3)">[ κενό 4 ]</button>
+        του μέλλοντος. Η
+        <button type="button" class="cloze-blank" data-blank="4" onclick="selectClozeBlank(4)">[ κενό 5 ]</button>
+        που φωτίζει το μυστήριο της σωτηρίας φανερώθηκε από τον Χριστό: όπως υψώθηκε το φίδι στην έρημο, έτσι υψώθηκε και ο
+        <button type="button" class="cloze-blank" data-blank="5" onclick="selectClozeBlank(5)">[ κενό 6 ]</button>
+        του Κυρίου.
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="checkCloze()">Έλεγχος απαντήσεων</button>
+        <button type="button" class="btn btn-secondary" onclick="resetCloze()">Επαναφορά</button>
+      </div>
+      <div class="feedback-box" id="cloze-feedback" role="status"></div>
+    </section>
+
+    <!-- Section 4: Interactive Crossword -->
+    <section class="lesson-section band-alt" id="sec-4">
+      <div class="section-header">
+        <div>
+          <span class="badge-terracotta">Σταθμός 4 · Λεξιλόγιο Πηγής</span>
+          <h2 class="section-title">Διαδραστικό <em>Σταυρόλεξο</em> (6 Όροι)</h2>
+          <p class="section-subtitle">Πάτησε έναν ορισμό ή ένα τετράγωνο και πληκτρολόγησε τα κεφαλαία ελληνικά γράμματα (χωρίς τόνους).</p>
+        </div>
+        <span class="badge-emerald" id="cw-status-badge">0 / 6 λέξεις</span>
+      </div>
+
+      <div class="crossword-layout">
+        <div class="cw-grid-wrap">
+          <div class="cw-grid" id="cw-grid" role="grid" aria-label="Πλέγμα σταυρόλεξου"></div>
+        </div>
+        <div class="cw-clues">
+          <div class="clue-group">
+            <h3>Οριζόντια</h3>
+            <div id="cw-clues-across"></div>
+          </div>
+          <div class="clue-group">
+            <h3>Κάθετα</h3>
+            <div id="cw-clues-down"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="checkCrossword()">Έλεγχος σταυρόλεξου</button>
+        <button type="button" class="btn btn-secondary" onclick="hintCrossword()">Αποκάλυψη γράμματος</button>
+        <button type="button" class="btn btn-secondary" onclick="resetCrossword()">Καθαρισμός</button>
+      </div>
+      <div class="feedback-box" id="cw-feedback" role="status"></div>
+    </section>
+
+    <!-- Section 5: Sequencing Timeline -->
+    <section class="lesson-section" id="sec-5">
+      <div class="section-header">
+        <div>
+          <span class="badge-terracotta">Σταθμός 5 · Χρονική Αλληλουχία</span>
+          <h2 class="section-title">Σειροθέτηση <em>Ιστορικών</em> Γεγονότων</h2>
+          <p class="section-subtitle">Τοποθέτησε τα 6 κομβικά γεγονότα στη σωστή χρονική σειρά (1 έως 6), από τη δοκιμασία στην έρημο μέχρι την πλήρωση στον Σταυρό.</p>
+        </div>
+        <span class="badge-emerald" id="tl-status-badge">0 / 6 στη θέση τους</span>
+      </div>
+
+      <div class="timeline-list" id="timeline-list"></div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="checkTimeline()">Έλεγχος σειράς</button>
+        <button type="button" class="btn btn-secondary" onclick="resetTimeline()">Ανακάτεμα ξανά</button>
+      </div>
+      <div class="feedback-box" id="tl-feedback" role="status"></div>
+    </section>
+
+    <!-- Section 6: Word Search Grid -->
+    <section class="lesson-section band-alt" id="sec-6">
+      <div class="section-header">
+        <div>
+          <span class="badge-terracotta">Σταθμός 6 · Παρατηρητικότητα</span>
+          <h2 class="section-title">Κρυπτόλεξο: Βρες τις <em>6 Λέξεις</em></h2>
+          <p class="section-subtitle">Πάτησε το <strong>πρώτο γράμμα</strong> και έπειτα το <strong>τελευταίο γράμμα</strong> κάθε λέξης (οριζόντια, κάθετα ή διαγώνια).</p>
+        </div>
+        <span class="badge-emerald" id="ws-status-badge">0 / 6 βρέθηκαν</span>
+      </div>
+
+      <div class="ws-layout">
+        <div class="ws-grid-wrap">
+          <div class="ws-grid" id="ws-grid" role="grid" aria-label="Πλέγμα κρυπτόλεξου"></div>
+        </div>
+        <div>
+          <p style="margin-top:0; font-weight:600; color:var(--secondary);">Λέξεις προς αναζήτηση:</p>
+          <div class="ws-words-list" id="ws-words-list"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="hintWordSearch()">Υπόδειξη αρχικού γράμματος</button>
+            <button type="button" class="btn btn-secondary" onclick="resetWordSearch()">Επαναφορά</button>
+          </div>
+          <div class="feedback-box" id="ws-feedback" role="status"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Word Challenge / Hangman -->
+    <section class="lesson-section" id="sec-7">
+      <div class="section-header">
+        <div>
+          <span class="badge-terracotta">Σταθμός 7 · Παιχνίδι Κρεμάλας</span>
+          <h2 class="section-title">Κρεμάλα: 5 <em>Βασικοί</em> Όροι</h2>
+          <p class="section-subtitle">Μάντεψε τα γράμματα κάθε θεολογικού όρου πριν εξαντληθούν οι 6 προσπάθειες.</p>
+        </div>
+        <span class="badge-emerald" id="hm-status-badge">0 / 5 όροι</span>
+      </div>
+
+      <div class="hm-round-tabs" id="hm-round-tabs"></div>
+
+      <div class="hm-layout">
+        <div class="hm-stage-card">
+          <svg viewBox="0 0 220 210" width="210" height="200" aria-hidden="true">
+            <!-- Base & Gallows in Warm Plaster/Espresso -->
+            <line x1="25" y1="190" x2="145" y2="190" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round" />
+            <line x1="55" y1="190" x2="55" y2="25" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round" />
+            <line x1="55" y1="25" x2="145" y2="25" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round" />
+            <line x1="55" y1="55" x2="85" y2="25" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round" />
+            <line x1="145" y1="25" x2="145" y2="52" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round" />
+            <!-- 6 Progressive Figure Parts -->
+            <circle id="hm-part-0" cx="145" cy="70" r="17" fill="none" stroke="var(--primary)" stroke-width="3.5" style="display:none" />
+            <line id="hm-part-1" x1="145" y1="87" x2="145" y2="136" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" style="display:none" />
+            <line id="hm-part-2" x1="145" y1="98" x2="120" y2="120" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" style="display:none" />
+            <line id="hm-part-3" x1="145" y1="98" x2="170" y2="120" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" style="display:none" />
+            <line id="hm-part-4" x1="145" y1="136" x2="124" y2="168" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" style="display:none" />
+            <line id="hm-part-5" x1="145" y1="136" x2="166" y2="168" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" style="display:none" />
+          </svg>
+          <div id="hm-attempts-text" style="font-weight:700; color:var(--secondary); font-size:var(--label-size);">Λάθη: 0 / 6</div>
+        </div>
+
+        <div>
+          <p id="hm-clue-text" style="margin:0; font-weight:600; color:var(--on-surface-variant);"></p>
+          <div class="hm-word-display" id="hm-word-display"></div>
+          <div class="hm-keyboard" id="hm-keyboard"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="retryHangmanRound()">Επανάληψη όρου</button>
+            <button type="button" class="btn btn-primary" onclick="nextHangmanRound()">Επόμενος όρος</button>
+          </div>
+          <div class="feedback-box" id="hm-feedback" role="status"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Matching Pairs (Shadow & Truth) -->
+    <section class="lesson-section band-alt" id="sec-8">
+      <div class="section-header">
+        <div>
+          <span class="badge-terracotta">Σταθμός 8 · Τυπολογική Σύνδεση</span>
+          <h2 class="section-title">Αντιστοίχιση: <em>Σκιά</em> &amp; <em>Αλήθεια</em></h2>
+          <p class="section-subtitle">Πάτησε πρώτα ένα στοιχείο της Παλαιάς Διαθήκης (αριστερά) και έπειτα την εκπλήρωσή του στην Καινή Διαθήκη (δεξιά) για να συνδέσεις τα 6 ζεύγη.</p>
+        </div>
+        <span class="badge-emerald" id="match-status-badge">0 / 6 συνδέθηκαν</span>
+      </div>
+
+      <div class="match-board">
+        <div>
+          <h3 class="match-col-title">Η Σκιά (Παλαιά Διαθήκη)</h3>
+          <div class="match-stack" id="match-left"></div>
+        </div>
+        <div>
+          <h3 class="match-col-title">Η Αλήθεια (Καινή Διαθήκη)</h3>
+          <div class="match-stack" id="match-right"></div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="checkMatching()">Έλεγχος αντιστοίχισης</button>
+        <button type="button" class="btn btn-secondary" onclick="resetMatching()">Καθαρισμός ζευγών</button>
+      </div>
+      <div class="feedback-box" id="match-feedback" role="status"></div>
+    </section>
+
+    <!-- Section 9: Reflection & Digital Scorecard -->
+    <section class="lesson-section" id="sec-9">
+      <div class="section-header">
+        <div>
+          <span class="badge-emerald">Σταθμός 9 · Κριτική Σκέψη &amp; Απολογισμός</span>
+          <h2 class="section-title">Αναστοχασμός &amp; <em>Ψηφιακή</em> Κάρτα</h2>
+          <p class="section-subtitle">Σύνδεσε το μήνυμα της πηγής με τη δική σου καθημερινότητα και δες τη συνολική σου επίδοση.</p>
+        </div>
+      </div>
+
+      <div class="reflection-stack">
+        <div class="reflection-card">
+          <label class="reflection-label" for="refl-1">
+            1. Γιατί ο Θεός δεν εξαφάνισε αμέσως τα φίδια, αλλά ζήτησε από τους ανθρώπους να σηκώσουν το βλέμμα τους στο χάλκινο φίδι; Τι μας διδάσκει αυτό για την ελευθερία και την ευθύνη μας;
+          </label>
+          <textarea class="reflection-textarea" id="refl-1" oninput="updateReflection(0, this.value)"></textarea>
+          <details class="hint-details">
+            <summary>Ιδέα για να ξεκινήσεις</summary>
+            <p>Σκέψου ότι η σωτηρία δεν επιβάλλεται με το ζόρι: ο άνθρωπος χρειάζεται να αναγνωρίσει το λάθος του, να κάνει το βήμα εμπιστοσύνης και να επιλέξει να κοιτάξει ψηλά.</p>
+          </details>
+        </div>
+
+        <div class="reflection-card">
+          <label class="reflection-label" for="refl-2">
+            2. Ποια σύγχρονα «δηλητήρια» (π.χ. θυμός, ζήλια, αδιαφορία, σκληρά λόγια) πληγώνουν σήμερα τις σχέσεις μας στο σχολείο και πώς μπορεί η συγχώρεση να φέρει «θεραπεία»;
+          </label>
+          <textarea class="reflection-textarea" id="refl-2" oninput="updateReflection(1, this.value)"></textarea>
+          <details class="hint-details">
+            <summary>Ιδέα για να ξεκινήσεις</summary>
+            <p>Ανάφερε μια συγκεκριμένη κατάσταση στην τάξη ή με φίλους και σκέψου πώς η παραδοχή ενός λάθους και η καλοσύνη αλλάζουν το κλίμα.</p>
+          </details>
+        </div>
+
+        <div class="reflection-card">
+          <label class="reflection-label" for="refl-3">
+            3. Πώς θα εξηγούσες σε έναν φίλο σου με ένα καθημερινό παράδειγμα τη διαφορά ανάμεσα στη «Σκιά» και την «Αλήθεια»;
+          </label>
+          <textarea class="reflection-textarea" id="refl-3" oninput="updateReflection(2, this.value)"></textarea>
+          <details class="hint-details">
+            <summary>Ιδέα για να ξεκινήσεις</summary>
+            <p>Όπως η σκιά ενός ανθρώπου προαναγγέλλει ότι πλησιάζει το ίδιο το πρόσωπο, ή όπως το προσχέδιο ενός ζωγράφου προετοιμάζει τον τελικό πίνακα.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="ornament-rule">◆ Συγκεντρωτική Κάρτα Αποτελεσμάτων ◆</div>
+
+      <div class="arch-grid" id="scorecard-arches">
+        <div class="arch-card">
+          <div class="arch-kicker">Συνολικό Σκορ</div>
+          <div class="arch-figure" id="sc-total-points">0 / 41</div>
+          <div class="arch-caption" id="sc-total-pct">0% επιτυχία</div>
+        </div>
+        <div class="arch-card is-featured">
+          <div class="arch-kicker">Ολοκληρωμένοι Σταθμοί</div>
+          <div class="arch-figure" id="sc-completed-count">0 / 7</div>
+          <div class="arch-caption">Διαδραστικές ασκήσεις</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-kicker">Αναστοχασμός</div>
+          <div class="arch-figure" id="sc-refl-count">0 / 3</div>
+          <div class="arch-caption">Απαντημένα ερωτήματα</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-kicker">Βαθμίδα Προόδου</div>
+          <div class="arch-figure" id="sc-rank-title" style="font-size:1.45rem;">Αρχάριος</div>
+          <div class="arch-caption" id="sc-rank-sub">Ξεκίνα τις ασκήσεις</div>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-label="Συνολική πρόοδος">
+        <div class="progress-fill" id="sc-progress-fill"></div>
+      </div>
+
+      <div class="score-breakdown">
+        <table class="score-table">
+          <thead>
+            <tr>
+              <th>Δραστηριότητα</th>
+              <th>Επίδοση</th>
+              <th>Κατάσταση</th>
+            </tr>
+          </thead>
+          <tbody id="sc-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="exportScorecard()">Εξαγωγή αναφοράς (.txt)</button>
+        <button type="button" class="btn btn-secondary" id="reset-all-btn" onclick="handleResetAll(this)">Επαναφορά όλου του μαθήματος</button>
+      </div>
+      <div class="feedback-box" id="sc-feedback" role="status"></div>
+    </section>
+
+    <footer class="page-footer">
+      <span>Πηγές: Βιβλίο Αριθμών (21, 4–9), Κατά Ιωάννην Ευαγγέλιον (3, 14–15), Πατερική Τυπολογία («Σκιά» και «Αλήθεια»).</span>
+      <span>Η πρόοδός σου αποθηκεύεται αυτόματα.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ======================================================================
+       DATA DEFINITIONS (Strictly 5-6 items per activity; backtick strings)
+       ====================================================================== */
+
+    const SCRAMBLE_ITEMS = [
+      { word: `ΜΩΥΣΗΣ`, scrambled: [`Σ`, `Μ`, `Η`, `Ω`, `Σ`, `Υ`], clue: `Ο προφήτης που οδήγησε τον λαό του Ισραήλ στην έρημο.` },
+      { word: `ΣΤΑΥΡΟΣ`, scrambled: [`Ρ`, `Σ`, `Α`, `Ο`, `Τ`, `Σ`, `Υ`], clue: `Το σύμβολο θυσίας και σωτηρίας του Χριστού.` },
+      { word: `ΣΚΙΑ`, scrambled: [`Α`, `Σ`, `Ι`, `Κ`], clue: `Η προφητική προεικόνιση στην Παλαιά Διαθήκη.` },
+      { word: `ΑΛΗΘΕΙΑ`, scrambled: [`Θ`, `Α`, `Λ`, `Ε`, `Η`, `Α`, `Ι`], clue: `Η πλήρης αποκάλυψη που έφερε ο Ιησούς Χριστός.` },
+      { word: `ΘΕΡΑΠΕΙΑ`, scrambled: [`Π`, `Ε`, `Θ`, `Α`, `Ρ`, `Ι`, `Ε`, `Α`], clue: `Η ίαση που λάμβανε όποιος κοίταζε το χάλκινο φίδι με πίστη.` },
+      { word: `ΔΗΛΗΤΗΡΙΟ`, scrambled: [`Η`, `Δ`, `Τ`, `Λ`, `Ι`, `Η`, `Ρ`, `Ο`, `Ι`], clue: `Το θανατηφόρο υγρό από τα δαγκώματα των φιδιών.` }
+    ];
+
+    const CLOZE_ANSWERS = [`ΔΗΛΗΤΗΡΙΟ`, `ΜΩΥΣΗΣ`, `ΘΕΡΑΠΕΙΑ`, `ΣΚΙΑ`, `ΑΛΗΘΕΙΑ`, `ΣΤΑΥΡΟΣ`];
+    const CLOZE_BANK_SHUFFLED = [`ΑΛΗΘΕΙΑ`, `ΔΗΛΗΤΗΡΙΟ`, `ΣΤΑΥΡΟΣ`, `ΜΩΥΣΗΣ`, `ΘΕΡΑΠΕΙΑ`, `ΣΚΙΑ`];
+
+    /* 11 rows x 10 cols verified crossword */
+    const CW_ROWS = 11;
+    const CW_COLS = 10;
+    const CW_WORDS = [
+      { id: 1, dir: `down`, row: 0, col: 2, word: `ΞΥΛΟ`, clue: `1. Το σημείο πάνω στο οποίο υψώθηκε το χάλκινο φίδι (4)` },
+      { id: 2, dir: `across`, row: 2, col: 0, word: `ΧΑΛΚΙΝΟΣ`, clue: `2. Το υλικό από το οποίο κατασκευάστηκε το φίδι στην έρημο: ___ όφις (8)` },
+      { id: 3, dir: `down`, row: 2, col: 4, word: `ΙΩΑΝΝΗΣ`, clue: `3. Ο Ευαγγελιστής που κατέγραψε τη φράση του Χριστού για τον όφι (7)` },
+      { id: 4, dir: `across`, row: 7, col: 2, word: `ΕΡΗΜΟΣ`, clue: `4. Ο άνυδρος τόπος όπου δοκιμάστηκε ο λαός του Ισραήλ (6)` },
+      { id: 5, dir: `down`, row: 7, col: 6, word: `ΟΦΙΣ`, clue: `5. Η βιβλική ονομασία του φιδιού (4)` },
+      { id: 6, dir: `across`, row: 9, col: 5, word: `ΠΙΣΤΗ`, clue: `6. Η εσωτερική στάση με την οποία κοίταζαν το σύμβολο για να σωθούν (5)` }
+    ];
+
+    const TIMELINE_CORRECT = [
+      { id: 0, text: `Ο λαός του Ισραήλ κουράζεται στην έρημο και γογγύζει κατά του Θεού και του Μωυσή.` },
+      { id: 1, text: `Φαρμακερά φίδια εμφανίζονται στον καταυλισμό και δαγκώνουν τους Ισραηλίτες.` },
+      { id: 2, text: `Ο λαός μετανοεί, ζητά συγχώρεση και παρακαλεί τον Μωυσή να προσευχηθεί.` },
+      { id: 3, text: `Με εντολή του Θεού, ο Μωυσής κατασκευάζει έναν χάλκινο όφι και τον υψώνει σε ξύλο.` },
+      { id: 4, text: `Όσοι κοιτάζουν με πίστη το υψωμένο χάλκινο φίδι θεραπεύονται αμέσως.` },
+      { id: 5, text: `Στην Καινή Διαθήκη, ο Χριστός αποκαλύπτει ότι αυτό προμήνυσε την ύψωσή Του στον Σταυρό.` }
+    ];
+    const TIMELINE_INITIAL_ORDER = [3, 0, 5, 1, 4, 2];
+
+    const WS_GRID_ROWS = [
+      `ΠΝΛΚΜΒΤΓΘΔ`,
+      `ΑΣΤΑΥΡΟΣΞΠ`,
+      `ΕΒΓΜΠΝΛΘΧΚ`,
+      `ΦΡΣΚΛΜΠΝΑΒ`,
+      `ΙΓΝΚΤΠΡΔΛΜ`,
+      `ΔΖΩΗΙΜΝΠΚΒ`,
+      `ΙΠΤΓΒΑΡΜΟΝ`,
+      `ΛΜΝΠΚΒΤΓΣΘ`,
+      `ΒΓΕΡΗΜΟΣΔΠ`,
+      `ΝΘΠΤΜΛΚΡΓΑ`
+    ];
+    const WS_WORDS = [
+      { word: `ΣΤΑΥΡΟΣ`, cells: [`1,1`,`1,2`,`1,3`,`1,4`,`1,5`,`1,6`,`1,7`] },
+      { word: `ΕΡΗΜΟΣ`, cells: [`8,2`,`8,3`,`8,4`,`8,5`,`8,6`,`8,7`] },
+      { word: `ΧΑΛΚΟΣ`, cells: [`2,8`,`3,8`,`4,8`,`5,8`,`6,8`,`7,8`] },
+      { word: `ΦΙΔΙ`, cells: [`3,0`,`4,0`,`5,0`,`6,0`] },
+      { word: `ΣΚΙΑ`, cells: [`3,2`,`4,3`,`5,4`,`6,5`] },
+      { word: `ΖΩΗ`, cells: [`5,1`,`5,2`,`5,3`] }
+    ];
+
+    const HANGMAN_ROUNDS = [
+      { word: `ΠΡΟΕΙΚΟΝΙΣΗ`, clue: `Όρος 1: Όταν ένα γεγονός της Παλαιάς Διαθήκης δείχνει εκ των προτέρων τον Χριστό.` },
+      { word: `ΜΕΤΑΝΟΙΑ`, clue: `Όρος 2: Η αλλαγή καρδιάς του λαού όταν αναγνώρισε το λάθος του στην έρημο.` },
+      { word: `ΥΨΩΣΗ`, clue: `Όρος 3: Το ανέβασμα του χάλκινού φιδιού στο ξύλο και του Χριστού στον Σταυρό.` },
+      { word: `ΣΩΤΗΡΙΑ`, clue: `Όρος 4: Η απαλλαγή από τον θάνατο και το δώρο της αιώνιας ζωής.` },
+      { word: `ΓΟΓΓΥΣΜΟΣ`, clue: `Όρος 5: Τα παράπονα και η αγνωμοσύνη του λαού κατά τη δοκιμασία.` }
+    ];
+    const GREEK_ALPHABET = [`Α`,`Β`,`Γ`,`Δ`,`Ε`,`Ζ`,`Η`,`Θ`,`Ι`,`Κ`,`Λ`,`Μ`,`Ν`,`Ξ`,`Ο`,`Π`,`Ρ`,`Σ`,`Τ`,`Υ`,`Φ`,`Χ`,`Ψ`,`Ω`];
+
+    const MATCH_PAIRS = [
+      { id: 0, left: `Το θανατηφόρο δάγκωμα των φιδιών`, right: `Η αμαρτία και ο πνευματικός θάνατος` },
+      { id: 1, left: `Το υψωμένο ξύλο στην έρημο`, right: `Ο Τίμιος Σταυρός στον Γολγοθά` },
+      { id: 2, left: `Ο χάλκινος όφις χωρίς δηλητήριο`, right: `Ο αναμάρτητος Χριστός με ανθρώπινη φύση` },
+      { id: 3, left: `Το βλέμμα προς το χάλκινο φίδι`, right: `Η πίστη και η εμπιστοσύνη στον Χριστό` },
+      { id: 4, left: `Η σωματική θεραπεία στην έρημο`, right: `Η αιώνια ζωή και η σωτηρία της ψυχής` },
+      { id: 5, left: `Ο προφήτης Μωυσής ως μεσίτης`, right: `Ο Ιησούς Χριστός ως Σωτήρας του κόσμου` }
+    ];
+    const MATCH_RIGHT_ORDER = [2, 4, 0, 5, 1, 3];
+
+    /* ======================================================================
+       APPLICATION STATE
+       ====================================================================== */
+
+    function createDefaultState() {
+      return {
+        scramble: SCRAMBLE_ITEMS.map((item) => ({
+          placed: Array(item.word.length).fill(null),
+          usedIndices: [],
+          solved: false
+        })),
+        cloze: Array(6).fill(null),
+        clozeChecked: false,
+        crossword: {},
+        crosswordChecked: false,
+        timelineOrder: [...TIMELINE_INITIAL_ORDER],
+        timelineChecked: false,
+        wordSearchFound: [],
+        hangman: HANGMAN_ROUNDS.map(() => ({ guessed: [], status: `playing` })),
+        hangmanActiveRound: 0,
+        matchingPairs: {},
+        matchingChecked: false,
+        reflections: [``, ``, ``]
+      };
+    }
+
+    let appState = createDefaultState();
+
+    /* Ephemeral UI selections */
+    let activeClozeBlank = 0;
+    let selectedBankWord = null;
+    let cwActiveWordId = 2;
+    let cwSolutionMap = {};
+    let cwCellMeta = {};
+    let wsStartCell = null;
+    let matchSelectedLeft = null;
+    let draggedTimelineIndex = null;
+
+    /* ======================================================================
+       HELPERS & PERSISTENCE
+       ====================================================================== */
+
+    function normalizeGreekChar(ch) {
+      if (!ch) return ``;
+      const upper = ch.toUpperCase();
+      const map = {
+        'Ά': 'Α', 'Έ': 'Ε', 'Ή': 'Η', 'Ί': 'Ι', 'Ϊ': 'Ι', 'Ό': 'Ο', 'Ύ': 'Υ', 'Ϋ': 'Υ', 'Ώ': 'Ω', 'Σ': 'Σ', 'ς': 'Σ'
+      };
+      const clean = map[upper] || upper;
+      return GREEK_ALPHABET.includes(clean) ? clean : ``;
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* Safe fallback if running outside host */
+      }
+      updateScorecard();
+    }
+
+    function showFeedback(id, type, text) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = `feedback-box is-visible is-${type}`;
+      el.textContent = text;
+    }
+
+    function hideFeedback(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = `feedback-box`;
+      el.textContent = ``;
+    }
+
+    /* ======================================================================
+       ACTIVITY 2: WORD SCRAMBLE
+       ====================================================================== */
+
+    function renderScramble() {
+      const container = document.getElementById(`scramble-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      let solvedCount = 0;
+      SCRAMBLE_ITEMS.forEach((item, idx) => {
+        const st = appState.scramble[idx];
+        if (st.solved) solvedCount++;
+
+        const card = document.createElement(`div`);
+        card.className = `scramble-card${st.solved ? ` is-solved` : ``}`;
+
+        const header = document.createElement(`div`);
+        header.className = `mini-actions`;
+        const numSpan = document.createElement(`span`);
+        numSpan.style.fontWeight = `700`;
+        numSpan.style.color = `var(--secondary)`;
+        numSpan.textContent = `Λέξη ${idx + 1} (${item.word.length} γράμματα)`;
+        header.appendChild(numSpan);
+
+        if (st.solved) {
+          const doneTag = document.createElement(`span`);
+          doneTag.className = `badge-emerald`;
+          doneTag.textContent = `Ξεκλειδώθηκε`;
+          header.appendChild(doneTag);
+        }
+        card.appendChild(header);
+
+        const clueP = document.createElement(`p`);
+        clueP.className = `scramble-clue`;
+        clueP.textContent = item.clue;
+        card.appendChild(clueP);
+
+        const slotsRow = document.createElement(`div`);
+        slotsRow.className = `tile-row`;
+        st.placed.forEach((ch, slotIdx) => {
+          const slotBtn = document.createElement(`button`);
+          slotBtn.type = `button`;
+          slotBtn.className = `letter-slot${ch ? ` is-filled` : ``}`;
+          slotBtn.textContent = ch || ``;
+          slotBtn.setAttribute(`aria-label`, `Θέση ${slotIdx + 1}: ${ch || `κενή`}`);
+          slotBtn.disabled = st.solved || !ch;
+          slotBtn.onclick = function () { removeScrambleSlot(idx, slotIdx); };
+          slotsRow.appendChild(slotBtn);
+        });
+        card.appendChild(slotsRow);
+
+        const tilesRow = document.createElement(`div`);
+        tilesRow.className = `tile-row`;
+        item.scrambled.forEach((ch, tileIdx) => {
+          const tileBtn = document.createElement(`button`);
+          tileBtn.type = `button`;
+          tileBtn.className = `letter-tile`;
+          tileBtn.textContent = ch;
+          tileBtn.disabled = st.solved || st.usedIndices.includes(tileIdx);
+          tileBtn.onclick = function () { pickScrambleTile(idx, tileIdx); };
+          tilesRow.appendChild(tileBtn);
+        });
+        card.appendChild(tilesRow);
+
+        if (!st.solved) {
+          const actions = document.createElement(`div`);
+          actions.className = `mini-actions`;
+
+          const hintBtn = document.createElement(`button`);
+          hintBtn.type = `button`;
+          hintBtn.className = `btn btn-secondary btn-sm`;
+          hintBtn.textContent = `Βοήθεια`;
+          hintBtn.onclick = function () { hintScrambleWord(idx); };
+
+          const clearBtn = document.createElement(`button`);
+          clearBtn.type = `button`;
+          clearBtn.className = `btn btn-secondary btn-sm`;
+          clearBtn.textContent = `Καθαρισμός`;
+          clearBtn.onclick = function () { clearScrambleWord(idx); };
+
+          actions.appendChild(hintBtn);
+          actions.appendChild(clearBtn);
+          card.appendChild(actions);
+        }
+
+        container.appendChild(card);
+      });
+
+      const badge = document.getElementById(`scramble-status-badge`);
+      if (badge) badge.textContent = `${solvedCount} / 6 λέξεις`;
+      const unlockNote = document.getElementById(`cloze-unlock-note`);
+      if (unlockNote) unlockNote.textContent = `Ξεκλειδωμένες από Στάδιο Α΄: ${solvedCount} / 6`;
+      renderCloze();
+    }
+
+    function pickScrambleTile(wordIdx, tileIdx) {
+      const st = appState.scramble[wordIdx];
+      const item = SCRAMBLE_ITEMS[wordIdx];
+      if (!st || st.solved || st.usedIndices.includes(tileIdx)) return;
+
+      const emptySlot = st.placed.indexOf(null);
+      if (emptySlot === -1) return;
+
+      st.placed[emptySlot] = item.scrambled[tileIdx];
+      st.usedIndices.push(tileIdx);
+
+      if (!st.placed.includes(null)) {
+        if (st.placed.join(``) === item.word) {
+          st.solved = true;
+        }
+      }
+      renderScramble();
+      saveState();
+    }
+
+    function removeScrambleSlot(wordIdx, slotIdx) {
+      const st = appState.scramble[wordIdx];
+      const item = SCRAMBLE_ITEMS[wordIdx];
+      if (!st || st.solved || !st.placed[slotIdx]) return;
+
+      const ch = st.placed[slotIdx];
+      st.placed[slotIdx] = null;
+      const matchTileIdx = st.usedIndices.find((ti) => item.scrambled[ti] === ch);
+      if (matchTileIdx !== undefined) {
+        st.usedIndices = st.usedIndices.filter((ti) => ti !== matchTileIdx);
+      }
+      renderScramble();
+      saveState();
+    }
+
+    function clearScrambleWord(wordIdx) {
+      const item = SCRAMBLE_ITEMS[wordIdx];
+      appState.scramble[wordIdx] = {
+        placed: Array(item.word.length).fill(null),
+        usedIndices: [],
+        solved: false
+      };
+      renderScramble();
+      saveState();
+    }
+
+    function hintScrambleWord(wordIdx) {
+      const st = appState.scramble[wordIdx];
+      const item = SCRAMBLE_ITEMS[wordIdx];
+      if (!st || st.solved) return;
+
+      /* Find first slot that is either empty or wrong */
+      let targetSlot = -1;
+      for (let i = 0; i < item.word.length; i++) {
+        if (st.placed[i] !== item.word[i]) {
+          targetSlot = i;
+          break;
+        }
+      }
+      if (targetSlot === -1) return;
+
+      /* Clear any wrong letters from targetSlot onward so tile pool is clean */
+      for (let i = targetSlot; i < item.word.length; i++) {
+        if (st.placed[i]) {
+          const ch = st.placed[i];
+          st.placed[i] = null;
+          const ti = st.usedIndices.find((x) => item.scrambled[x] === ch);
+          if (ti !== undefined) st.usedIndices = st.usedIndices.filter((x) => x !== ti);
+        }
+      }
+
+      const neededChar = item.word[targetSlot];
+      const tileIdx = item.scrambled.findIndex((c, ti) => c === neededChar && !st.usedIndices.includes(ti));
+      if (tileIdx !== -1) {
+        st.placed[targetSlot] = neededChar;
+        st.usedIndices.push(tileIdx);
+      }
+      if (!st.placed.includes(null) && st.placed.join(``) === item.word) {
+        st.solved = true;
+      }
+      renderScramble();
+      saveState();
+    }
+
+    /* ======================================================================
+       ACTIVITY 3: CONTEXTUAL FILL-IN-THE-BLANKS
+       ====================================================================== */
+
+    function renderCloze() {
+      const bankEl = document.getElementById(`cloze-bank`);
+      if (!bankEl) return;
+      bankEl.innerHTML = ``;
+
+      const solvedWords = new Set(
+        SCRAMBLE_ITEMS.filter((_, idx) => appState.scramble[idx].solved).map((x) => x.word)
+      );
+
+      CLOZE_BANK_SHUFFLED.forEach((word) => {
+        const isUsed = appState.cloze.includes(word);
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `bank-chip${selectedBankWord === word ? ` is-selected` : ``}`;
+        btn.textContent = solvedWords.has(word) ? `${word} ✓` : word;
+        btn.disabled = isUsed;
+        btn.onclick = function () { pickBankWord(word); };
+        bankEl.appendChild(btn);
+      });
+
+      const blanks = document.querySelectorAll(`#cloze-passage .cloze-blank`);
+      blanks.forEach((blankBtn, idx) => {
+        const val = appState.cloze[idx];
+        blankBtn.className = `cloze-blank`;
+        if (val) {
+          blankBtn.textContent = val;
+          blankBtn.classList.add(`is-filled`);
+        } else {
+          blankBtn.textContent = `[ κενό ${idx + 1} ]`;
+        }
+        if (activeClozeBlank === idx && !appState.clozeChecked) {
+          blankBtn.classList.add(`is-active-target`);
+        }
+        if (appState.clozeChecked) {
+          if (val === CLOZE_ANSWERS[idx]) {
+            blankBtn.classList.add(`is-correct`);
+          } else {
+            blankBtn.classList.add(`is-wrong`);
+          }
+        }
+      });
+    }
+
+    function pickBankWord(word) {
+      if (appState.cloze.includes(word)) return;
+      if (activeClozeBlank !== null) {
+        appState.cloze[activeClozeBlank] = word;
+        appState.clozeChecked = false;
+        hideFeedback(`cloze-feedback`);
+        /* Advance to next empty blank */
+        const nextEmpty = appState.cloze.indexOf(null);
+        activeClozeBlank = nextEmpty !== -1 ? nextEmpty : null;
+        selectedBankWord = null;
+      } else {
+        selectedBankWord = selectedBankWord === word ? null : word;
+      }
+      renderCloze();
+      saveState();
+    }
+
+    function selectClozeBlank(idx) {
+      appState.clozeChecked = false;
+      hideFeedback(`cloze-feedback`);
+
+      if (appState.cloze[idx] && !selectedBankWord) {
+        /* Clear filled blank back to bank */
+        appState.cloze[idx] = null;
+        activeClozeBlank = idx;
+      } else if (selectedBankWord) {
+        appState.cloze[idx] = selectedBankWord;
+        selectedBankWord = null;
+        const nextEmpty = appState.cloze.indexOf(null);
+        activeClozeBlank = nextEmpty !== -1 ? nextEmpty : null;
+      } else {
+        activeClozeBlank = idx;
+      }
+      renderCloze();
+      saveState();
+    }
+
+    function checkCloze() {
+      if (appState.cloze.includes(null)) {
+        showFeedback(`cloze-feedback`, `warning`, `Συμπλήρωσε πρώτα και τα 6 κενά από την τράπεζα λέξεων.`);
+        return;
+      }
+      appState.clozeChecked = true;
+      let correct = 0;
+      for (let i = 0; i < 6; i++) {
+        if (appState.cloze[i] === CLOZE_ANSWERS[i]) correct++;
+      }
+      if (correct === 6) {
+        showFeedback(`cloze-feedback`, `success`, `Άριστα! 6 / 6 σωστές τοποθετήσεις. Συνέδεσες άψογα τις έννοιες της πηγής.`);
+      } else {
+        showFeedback(`cloze-feedback`, `warning`, `Βρήκες ${correct} / 6 σωστά κενά. Πάτησε τα κόκκινα κενά για να τα διορθώσεις.`);
+      }
+      renderCloze();
+      saveState();
+    }
+
+    function resetCloze() {
+      appState.cloze = Array(6).fill(null);
+      appState.clozeChecked = false;
+      activeClozeBlank = 0;
+      selectedBankWord = null;
+      hideFeedback(`cloze-feedback`);
+      renderCloze();
+      saveState();
+    }
+
+    /* ======================================================================
+       ACTIVITY 4: INTERACTIVE CROSSWORD
+       ====================================================================== */
+
+    function buildCrosswordMaps() {
+      cwSolutionMap = {};
+      cwCellMeta = {};
+      CW_WORDS.forEach((w) => {
+        for (let i = 0; i < w.word.length; i++) {
+          const r = w.dir === `across` ? w.row : w.row + i;
+          const c = w.dir === `across` ? w.col + i : w.col;
+          const key = `${r},${c}`;
+          cwSolutionMap[key] = w.word[i];
+          if (!cwCellMeta[key]) cwCellMeta[key] = { wordIds: [], number: null };
+          cwCellMeta[key].wordIds.push(w.id);
+          if (i === 0) cwCellMeta[key].number = w.id;
+        }
+      });
+    }
+
+    function renderCrossword() {
+      const grid = document.getElementById(`cw-grid`);
+      const acrossEl = document.getElementById(`cw-clues-across`);
+      const downEl = document.getElementById(`cw-clues-down`);
+      if (!grid || !acrossEl || !downEl) return;
+
+      grid.innerHTML = ``;
+      for (let r = 0; r < CW_ROWS; r++) {
+        for (let c = 0; c < CW_COLS; c++) {
+          const key = `${r},${c}`;
+          const meta = cwCellMeta[key];
+          if (!meta) {
+            const block = document.createElement(`div`);
+            block.className = `cw-cell-block`;
+            grid.appendChild(block);
+            continue;
+          }
+
+          const cell = document.createElement(`div`);
+          const isHighlighted = meta.wordIds.includes(cwActiveWordId);
+          let statusCls = ``;
+          const val = appState.crossword[key] || ``;
+          if (appState.crosswordChecked && val) {
+            statusCls = val === cwSolutionMap[key] ? ` is-correct` : ` is-wrong`;
+          }
+          cell.className = `cw-cell${isHighlighted ? ` is-highlighted` : ``}${statusCls}`;
+
+          if (meta.number) {
+            const num = document.createElement(`span`);
+            num.className = `cw-num`;
+            num.textContent = meta.number;
+            cell.appendChild(num);
+          }
+
+          const inp = document.createElement(`input`);
+          inp.type = `text`;
+          inp.maxLength = 1;
+          inp.className = `cw-input`;
+          inp.id = `cw-inp-${r}-${c}`;
+          inp.value = val;
+          inp.setAttribute(`aria-label`, `Γραμμή ${r + 1}, Στήλη ${c + 1}`);
+          inp.onfocus = function () {
+            inp.select();
+            if (!meta.wordIds.includes(cwActiveWordId)) {
+              cwActiveWordId = meta.wordIds[0];
+              updateCrosswordHighlights();
+            }
+          };
+          inp.oninput = function (e) {
+            handleCrosswordInput(r, c, e.target.value);
+          };
+          inp.onkeydown = function (e) {
+            handleCrosswordKeydown(r, c, e);
+          };
+          cell.appendChild(inp);
+          grid.appendChild(cell);
+        }
+      }
+
+      acrossEl.innerHTML = ``;
+      downEl.innerHTML = ``;
+      CW_WORDS.forEach((w) => {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `clue-btn${cwActiveWordId === w.id ? ` is-active` : ``}`;
+        btn.textContent = w.clue;
+        btn.onclick = function () { focusCrosswordWord(w.id); };
+        if (w.dir === `across`) acrossEl.appendChild(btn);
+        else downEl.appendChild(btn);
+      });
+
+      updateCrosswordBadge();
+    }
+
+    function updateCrosswordHighlights() {
+      for (let r = 0; r < CW_ROWS; r++) {
+        for (let c = 0; c < CW_COLS; c++) {
+          const key = `${r},${c}`;
+          const meta = cwCellMeta[key];
+          if (!meta) continue;
+          const inp = document.getElementById(`cw-inp-${r}-${c}`);
+          if (!inp || !inp.parentElement) continue;
+          if (meta.wordIds.includes(cwActiveWordId)) {
+            inp.parentElement.classList.add(`is-highlighted`);
+          } else {
+            inp.parentElement.classList.remove(`is-highlighted`);
+          }
+        }
+      }
+      document.querySelectorAll(`.clue-btn`).forEach((btn, idx) => {
+        const word = CW_WORDS[idx];
+        if (word) btn.classList.toggle(`is-active`, word.id === cwActiveWordId);
+      });
+    }
+
+    function focusCrosswordWord(wordId) {
+      cwActiveWordId = wordId;
+      updateCrosswordHighlights();
+      const w = CW_WORDS.find((item) => item.id === wordId);
+      if (!w) return;
+      const inp = document.getElementById(`cw-inp-${w.row}-${w.col}`);
+      if (inp) inp.focus();
+    }
+
+    function handleCrosswordInput(r, c, rawVal) {
+      const clean = normalizeGreekChar(rawVal);
+      const key = `${r},${c}`;
+      appState.crosswordChecked = false;
+      hideFeedback(`cw-feedback`);
+
+      const inp = document.getElementById(`cw-inp-${r}-${c}`);
+      if (clean) {
+        appState.crossword[key] = clean;
+        if (inp) inp.value = clean;
+        moveCrosswordCursor(r, c, 1);
+      } else {
+        delete appState.crossword[key];
+        if (inp) inp.value = ``;
+      }
+      updateCrosswordBadge();
+      saveState();
+    }
+
+    function handleCrosswordKeydown(r, c, e) {
+      if (e.key === `Backspace` && !e.target.value) {
+        e.preventDefault();
+        moveCrosswordCursor(r, c, -1);
+      } else if (e.key === `ArrowRight`) {
+        const next = document.getElementById(`cw-inp-${r}-${c + 1}`);
+        if (next) next.focus();
+      } else if (e.key === `ArrowLeft`) {
+        const prev = document.getElementById(`cw-inp-${r}-${c - 1}`);
+        if (prev) prev.focus();
+      } else if (e.key === `ArrowDown`) {
+        const down = document.getElementById(`cw-inp-${r + 1}-${c}`);
+        if (down) down.focus();
+      } else if (e.key === `ArrowUp`) {
+        const up = document.getElementById(`cw-inp-${r - 1}-${c}`);
+        if (up) up.focus();
+      }
+    }
+
+    function moveCrosswordCursor(r, c, step) {
+      const w = CW_WORDS.find((item) => item.id === cwActiveWordId);
+      if (!w) return;
+      const nr = w.dir === `down` ? r + step : r;
+      const nc = w.dir === `across` ? c + step : c;
+      const nextInp = document.getElementById(`cw-inp-${nr}-${nc}`);
+      if (nextInp) nextInp.focus();
+    }
+
+    function getSolvedCrosswordCount() {
+      let solved = 0;
+      CW_WORDS.forEach((w) => {
+        let ok = true;
+        for (let i = 0; i < w.word.length; i++) {
+          const r = w.dir === `across` ? w.row : w.row + i;
+          const c = w.dir === `across` ? w.col + i : w.col;
+          if (appState.crossword[`${r},${c}`] !== w.word[i]) {
+            ok = false;
+            break;
+          }
+        }
+        if (ok) solved++;
+      });
+      return solved;
+    }
+
+    function updateCrosswordBadge() {
+      const badge = document.getElementById(`cw-status-badge`);
+      if (badge) badge.textContent = `${getSolvedCrosswordCount()} / 6 λέξεις`;
+    }
+
+    function checkCrossword() {
+      appState.crosswordChecked = true;
+      const solved = getSolvedCrosswordCount();
+      renderCrossword();
+      if (solved === 6) {
+        showFeedback(`cw-feedback`, `success`, `Μπράβο! Ολοκλήρωσες και τις 6 λέξεις του σταυρόλεξου!`);
+      } else {
+        showFeedback(`cw-feedback`, `warning`, `Έχεις ολοκληρώσει σωστά ${solved} / 6 λέξεις. Τα πράσινα τετράγωνα είναι σωστά.`);
+      }
+      saveState();
+    }
+
+    function hintCrossword() {
+      const w = CW_WORDS.find((item) => item.id === cwActiveWordId) || CW_WORDS[0];
+      for (let i = 0; i < w.word.length; i++) {
+        const r = w.dir === `across` ? w.row : w.row + i;
+        const c = w.dir === `across` ? w.col + i : w.col;
+        const key = `${r},${c}`;
+        if (appState.crossword[key] !== w.word[i]) {
+          appState.crossword[key] = w.word[i];
+          appState.crosswordChecked = false;
+          renderCrossword();
+          saveState();
+          return;
+        }
+      }
+    }
+
+    function resetCrossword() {
+      appState.crossword = {};
+      appState.crosswordChecked = false;
+      hideFeedback(`cw-feedback`);
+      renderCrossword();
+      saveState();
+    }
+
+    /* ======================================================================
+       ACTIVITY 5: SEQUENCING TIMELINE
+       ====================================================================== */
+
+    function renderTimeline() {
+      const list = document.getElementById(`timeline-list`);
+      if (!list) return;
+      list.innerHTML = ``;
+
+      let correctCount = 0;
+      appState.timelineOrder.forEach((eventId, pos) => {
+        const ev = TIMELINE_CORRECT.find((item) => item.id === eventId);
+        if (!ev) return;
+        const isPosCorrect = pos === eventId;
+        if (isPosCorrect) correctCount++;
+
+        const row = document.createElement(`div`);
+        let statusCls = ``;
+        if (appState.timelineChecked) {
+          statusCls = isPosCorrect ? ` is-correct` : ` is-wrong`;
+        }
+        row.className = `timeline-item${statusCls}`;
+        row.draggable = true;
+        row.ondragstart = function () { draggedTimelineIndex = pos; };
+        row.ondragover = function (e) { e.preventDefault(); };
+        row.ondrop = function (e) {
+          e.preventDefault();
+          if (draggedTimelineIndex !== null && draggedTimelineIndex !== pos) {
+            const moved = appState.timelineOrder.splice(draggedTimelineIndex, 1)[0];
+            appState.timelineOrder.splice(pos, 0, moved);
+            appState.timelineChecked = false;
+            hideFeedback(`tl-feedback`);
+            renderTimeline();
+            saveState();
+          }
+          draggedTimelineIndex = null;
+        };
+
+        const badge = document.createElement(`span`);
+        badge.className = `timeline-step-badge`;
+        badge.textContent = `${pos + 1}`;
+        row.appendChild(badge);
+
+        const textSpan = document.createElement(`span`);
+        textSpan.textContent = ev.text;
+        row.appendChild(textSpan);
+
+        const controls = document.createElement(`div`);
+        controls.className = `timeline-controls`;
+
+        const upBtn = document.createElement(`button`);
+        upBtn.type = `button`;
+        upBtn.className = `icon-btn`;
+        upBtn.textContent = `↑`;
+        upBtn.setAttribute(`aria-label`, `Μετακίνηση βήματος ${pos + 1} επάνω`);
+        upBtn.disabled = pos === 0;
+        upBtn.onclick = function () { moveTimelineItem(pos, -1); };
+
+        const downBtn = document.createElement(`button`);
+        downBtn.type = `button`;
+        downBtn.className = `icon-btn`;
+        downBtn.textContent = `↓`;
+        downBtn.setAttribute(`aria-label`, `Μετακίνηση βήματος ${pos + 1} κάτω`);
+        downBtn.disabled = pos === appState.timelineOrder.length - 1;
+        downBtn.onclick = function () { moveTimelineItem(pos, 1); };
+
+        controls.appendChild(upBtn);
+        controls.appendChild(downBtn);
+        row.appendChild(controls);
+
+        list.appendChild(row);
+      });
+
+      const badge = document.getElementById(`tl-status-badge`);
+      if (badge) {
+        badge.textContent = appState.timelineChecked ? `${correctCount} / 6 στη θέση τους` : `6 βήματα προς κατάταξη`;
+      }
+    }
+
+    function moveTimelineItem(pos, delta) {
+      const target = pos + delta;
+      if (target < 0 || target >= appState.timelineOrder.length) return;
+      const temp = appState.timelineOrder[pos];
+      appState.timelineOrder[pos] = appState.timelineOrder[target];
+      appState.timelineOrder[target] = temp;
+      appState.timelineChecked = false;
+      hideFeedback(`tl-feedback`);
+      renderTimeline();
+      saveState();
+    }
+
+    function checkTimeline() {
+      appState.timelineChecked = true;
+      let correct = 0;
+      appState.timelineOrder.forEach((evId, pos) => {
+        if (evId === pos) correct++;
+      });
+      renderTimeline();
+      if (correct === 6) {
+        showFeedback(`tl-feedback`, `success`, `Τέλεια αλληλουχία! Και τα 6 γεγονότα βρίσκονται στη σωστή χρονική σειρά.`);
+      } else {
+        showFeedback(`tl-feedback`, `warning`, `Σωστή θέση για ${correct} / 6 γεγονότα. Δοκίμασε να μετακινήσεις όσα σημειώθηκαν με κόκκινο.`);
+      }
+      saveState();
+    }
+
+    function resetTimeline() {
+      appState.timelineOrder = [...TIMELINE_INITIAL_ORDER];
+      appState.timelineChecked = false;
+      hideFeedback(`tl-feedback`);
+      renderTimeline();
+      saveState();
+    }
+
+    /* ======================================================================
+       ACTIVITY 6: WORD SEARCH GRID
+       ====================================================================== */
+
+    function renderWordSearch() {
+      const grid = document.getElementById(`ws-grid`);
+      const listEl = document.getElementById(`ws-words-list`);
+      if (!grid || !listEl) return;
+
+      const foundCells = new Set();
+      WS_WORDS.forEach((w) => {
+        if (appState.wordSearchFound.includes(w.word)) {
+          w.cells.forEach((c) => foundCells.add(c));
+        }
+      });
+
+      grid.innerHTML = ``;
+      for (let r = 0; r < 10; r++) {
+        for (let c = 0; c < 10; c++) {
+          const key = `${r},${c}`;
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.id = `ws-cell-${r}-${c}`;
+          btn.className = `ws-cell`;
+          if (wsStartCell && wsStartCell.r === r && wsStartCell.c === c) {
+            btn.classList.add(`is-start`);
+          }
+          if (foundCells.has(key)) {
+            btn.classList.add(`is-found`);
+          }
+          btn.textContent = WS_GRID_ROWS[r][c];
+          btn.onclick = function () { clickWordSearchCell(r, c); };
+          grid.appendChild(btn);
+        }
+      }
+
+      listEl.innerHTML = ``;
+      WS_WORDS.forEach((w) => {
+        const pill = document.createElement(`div`);
+        const isFound = appState.wordSearchFound.includes(w.word);
+        pill.className = `ws-word-pill${isFound ? ` is-found` : ``}`;
+        pill.textContent = w.word;
+        listEl.appendChild(pill);
+      });
+
+      const badge = document.getElementById(`ws-status-badge`);
+      if (badge) badge.textContent = `${appState.wordSearchFound.length} / 6 βρέθηκαν`;
+    }
+
+    function clickWordSearchCell(r, c) {
+      if (!wsStartCell) {
+        wsStartCell = { r, c };
+        hideFeedback(`ws-feedback`);
+        renderWordSearch();
+        return;
+      }
+
+      if (wsStartCell.r === r && wsStartCell.c === c) {
+        wsStartCell = null;
+        renderWordSearch();
+        return;
+      }
+
+      /* Compute straight-line path between wsStartCell and (r, c) */
+      const dr = r - wsStartCell.r;
+      const dc = c - wsStartCell.c;
+      const stepR = dr === 0 ? 0 : dr / Math.abs(dr);
+      const stepC = dc === 0 ? 0 : dc / Math.abs(dc);
+
+      if (dr !== 0 && dc !== 0 && Math.abs(dr) !== Math.abs(dc)) {
+        wsStartCell = null;
+        showFeedback(`ws-feedback`, `warning`, `Η επιλογή πρέπει να είναι ευθεία γραμμή (οριζόντια, κάθετη ή διαγώνια).`);
+        renderWordSearch();
+        return;
+      }
+
+      const len = Math.max(Math.abs(dr), Math.abs(dc)) + 1;
+      const path = [];
+      for (let i = 0; i < len; i++) {
+        path.push(`${wsStartCell.r + i * stepR},${wsStartCell.c + i * stepC}`);
+      }
+      const pathStr = path.join(`|`);
+      const revStr = [...path].reverse().join(`|`);
+
+      const match = WS_WORDS.find((w) => w.cells.join(`|`) === pathStr || w.cells.join(`|`) === revStr);
+      wsStartCell = null;
+
+      if (match) {
+        if (!appState.wordSearchFound.includes(match.word)) {
+          appState.wordSearchFound.push(match.word);
+        }
+        if (appState.wordSearchFound.length === 6) {
+          showFeedback(`ws-feedback`, `success`, `Συγχαρητήρια! Εντόπισες και τις 6 λέξεις στο κρυπτόλεξο.`);
+        } else {
+          showFeedback(`ws-feedback`, `success`, `Βρήκες τη λέξη: ${match.word}!`);
+        }
+        saveState();
+      } else {
+        showFeedback(`ws-feedback`, `warning`, `Δεν αντιστοιχεί σε κάποια από τις 6 ζητούμενες λέξεις. Δοκίμασε ξανά!`);
+      }
+      renderWordSearch();
+    }
+
+    function hintWordSearch() {
+      const nextWord = WS_WORDS.find((w) => !appState.wordSearchFound.includes(w.word));
+      if (!nextWord) return;
+      const [r, c] = nextWord.cells[0].split(`,`);
+      const el = document.getElementById(`ws-cell-${r}-${c}`);
+      if (el) {
+        el.classList.add(`is-hint`);
+        showFeedback(`ws-feedback`, `warning`, `Υπόδειξη: Το πρώτο γράμμα της λέξης ${nextWord.word} επισημάνθηκε με χρυσό πλαίσιο.`);
+      }
+    }
+
+    function resetWordSearch() {
+      appState.wordSearchFound = [];
+      wsStartCell = null;
+      hideFeedback(`ws-feedback`);
+      renderWordSearch();
+      saveState();
+    }
+
+    /* ======================================================================
+       ACTIVITY 7: HANGMAN (5 ROUNDS)
+       ====================================================================== */
+
+    function renderHangman() {
+      const tabsEl = document.getElementById(`hm-round-tabs`);
+      const wordDisplay = document.getElementById(`hm-word-display`);
+      const kbEl = document.getElementById(`hm-keyboard`);
+      const clueEl = document.getElementById(`hm-clue-text`);
+      const attemptsEl = document.getElementById(`hm-attempts-text`);
+      if (!tabsEl || !wordDisplay || !kbEl || !clueEl || !attemptsEl) return;
+
+      let wonCount = 0;
+      tabsEl.innerHTML = ``;
+      HANGMAN_ROUNDS.forEach((round, idx) => {
+        const rst = appState.hangman[idx];
+        if (rst.status === `won`) wonCount++;
+        const tabBtn = document.createElement(`button`);
+        tabBtn.type = `button`;
+        tabBtn.className = `hm-round-pill${appState.hangmanActiveRound === idx ? ` is-active` : ``}${rst.status === `won` ? ` is-won` : ``}`;
+        tabBtn.textContent = rst.status === `won` ? `Όρος ${idx + 1} ✓` : `Όρος ${idx + 1}`;
+        tabBtn.onclick = function () {
+          appState.hangmanActiveRound = idx;
+          hideFeedback(`hm-feedback`);
+          renderHangman();
+          saveState();
+        };
+        tabsEl.appendChild(tabBtn);
+      });
+
+      const activeIdx = appState.hangmanActiveRound;
+      const round = HANGMAN_ROUNDS[activeIdx];
+      const st = appState.hangman[activeIdx];
+      clueEl.textContent = round.clue;
+
+      const wrongLetters = st.guessed.filter((ch) => !round.word.includes(ch));
+      attemptsEl.textContent = `Λάθη: ${wrongLetters.length} / 6`;
+
+      for (let p = 0; p < 6; p++) {
+        const part = document.getElementById(`hm-part-${p}`);
+        if (part) part.style.display = p < wrongLetters.length ? `block` : `none`;
+      }
+
+      wordDisplay.innerHTML = ``;
+      [...round.word].forEach((ch) => {
+        const box = document.createElement(`span`);
+        box.className = `hm-char-box`;
+        const show = st.guessed.includes(ch) || st.status === `lost`;
+        box.textContent = show ? ch : ``;
+        wordDisplay.appendChild(box);
+      });
+
+      kbEl.innerHTML = ``;
+      GREEK_ALPHABET.forEach((letter) => {
+        const keyBtn = document.createElement(`button`);
+        keyBtn.type = `button`;
+        keyBtn.className = `hm-key`;
+        keyBtn.textContent = letter;
+        const used = st.guessed.includes(letter);
+        if (used) {
+          keyBtn.classList.add(round.word.includes(letter) ? `is-hit` : `is-miss`);
+        }
+        keyBtn.disabled = used || st.status !== `playing`;
+        keyBtn.onclick = function () { guessHangmanLetter(letter); };
+        kbEl.appendChild(keyBtn);
+      });
+
+      if (st.status === `won`) {
+        showFeedback(`hm-feedback`, `success`, `Εξαιρετικά! Αποκρυπτογράφησες τη λέξη ${round.word}.`);
+      } else if (st.status === `lost`) {
+        showFeedback(`hm-feedback`, `error`, `Εξαντλήθηκαν οι προσπάθειες! Η λέξη ήταν: ${round.word}. Πάτησε «Επανάληψη όρου» για να δοκιμάσεις ξανά.`);
+      } else {
+        hideFeedback(`hm-feedback`);
+      }
+
+      const badge = document.getElementById(`hm-status-badge`);
+      if (badge) badge.textContent = `${wonCount} / 5 όροι`;
+    }
+
+    function guessHangmanLetter(letter) {
+      const st = appState.hangman[appState.hangmanActiveRound];
+      const round = HANGMAN_ROUNDS[appState.hangmanActiveRound];
+      if (!st || st.status !== `playing` || st.guessed.includes(letter)) return;
+
+      st.guessed.push(letter);
+      const wrongCount = st.guessed.filter((ch) => !round.word.includes(ch)).length;
+      const allFound = [...round.word].every((ch) => st.guessed.includes(ch));
+
+      if (allFound) st.status = `won`;
+      else if (wrongCount >= 6) st.status = `lost`;
+
+      renderHangman();
+      saveState();
+    }
+
+    function retryHangmanRound() {
+      appState.hangman[appState.hangmanActiveRound] = { guessed: [], status: `playing` };
+      hideFeedback(`hm-feedback`);
+      renderHangman();
+      saveState();
+    }
+
+    function nextHangmanRound() {
+      appState.hangmanActiveRound = (appState.hangmanActiveRound + 1) % HANGMAN_ROUNDS.length;
+      hideFeedback(`hm-feedback`);
+      renderHangman();
+      saveState();
+    }
+
+    /* ======================================================================
+       ACTIVITY 8: MATCHING PAIRS (SHADOW <-> TRUTH)
+       ====================================================================== */
+
+    function renderMatching() {
+      const leftEl = document.getElementById(`match-left`);
+      const rightEl = document.getElementById(`match-right`);
+      if (!leftEl || !rightEl) return;
+
+      leftEl.innerHTML = ``;
+      rightEl.innerHTML = ``;
+
+      const pairedCount = Object.keys(appState.matchingPairs).length;
+
+      MATCH_PAIRS.forEach((item, idx) => {
+        const isPaired = appState.matchingPairs[item.id] !== undefined;
+        const isSelected = matchSelectedLeft === item.id;
+        let cls = `match-card`;
+        if (isSelected) cls += ` is-selected`;
+        else if (appState.matchingChecked && isPaired) {
+          cls += appState.matchingPairs[item.id] === item.id ? ` is-correct` : ` is-wrong`;
+        } else if (isPaired) {
+          cls += ` is-paired`;
+        }
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = cls;
+        const labelSpan = document.createElement(`span`);
+        labelSpan.textContent = item.left;
+        btn.appendChild(labelSpan);
+
+        const tag = document.createElement(`span`);
+        tag.className = `pair-tag`;
+        tag.textContent = isPaired ? `Ζεύγος ${idx + 1}` : `Α${idx + 1}`;
+        btn.appendChild(tag);
+
+        btn.onclick = function () { selectMatchLeft(item.id); };
+        leftEl.appendChild(btn);
+      });
+
+      MATCH_RIGHT_ORDER.forEach((pairId) => {
+        const item = MATCH_PAIRS.find((p) => p.id === pairId);
+        if (!item) return;
+        const linkedLeftId = Object.keys(appState.matchingPairs).find(
+          (k) => appState.matchingPairs[k] === pairId
+        );
+        const isPaired = linkedLeftId !== undefined;
+        let cls = `match-card`;
+        if (appState.matchingChecked && isPaired) {
+          cls += Number(linkedLeftId) === pairId ? ` is-correct` : ` is-wrong`;
+        } else if (isPaired) {
+          cls += ` is-paired`;
+        }
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = cls;
+        const labelSpan = document.createElement(`span`);
+        labelSpan.textContent = item.right;
+        btn.appendChild(labelSpan);
+
+        if (isPaired) {
+          const tag = document.createElement(`span`);
+          tag.className = `pair-tag`;
+          tag.textContent = `Ζεύγος ${Number(linkedLeftId) + 1}`;
+          btn.appendChild(tag);
+        }
+
+        btn.onclick = function () { selectMatchRight(pairId); };
+        rightEl.appendChild(btn);
+      });
+
+      const badge = document.getElementById(`match-status-badge`);
+      if (badge) badge.textContent = `${pairedCount} / 6 συνδέθηκαν`;
+    }
+
+    function selectMatchLeft(leftId) {
+      appState.matchingChecked = false;
+      hideFeedback(`match-feedback`);
+      if (appState.matchingPairs[leftId] !== undefined && matchSelectedLeft === null) {
+        delete appState.matchingPairs[leftId];
+      } else {
+        matchSelectedLeft = matchSelectedLeft === leftId ? null : leftId;
+      }
+      renderMatching();
+      saveState();
+    }
+
+    function selectMatchRight(rightId) {
+      appState.matchingChecked = false;
+      hideFeedback(`match-feedback`);
+      if (matchSelectedLeft === null) {
+        /* Unlink if already paired */
+        const existingLeft = Object.keys(appState.matchingPairs).find((k) => appState.matchingPairs[k] === rightId);
+        if (existingLeft !== undefined) {
+          delete appState.matchingPairs[existingLeft];
+          renderMatching();
+          saveState();
+        }
+        return;
+      }
+      /* Ensure rightId isn't linked to another leftId */
+      Object.keys(appState.matchingPairs).forEach((k) => {
+        if (appState.matchingPairs[k] === rightId) delete appState.matchingPairs[k];
+      });
+      appState.matchingPairs[matchSelectedLeft] = rightId;
+      matchSelectedLeft = null;
+      renderMatching();
+      saveState();
+    }
+
+    function checkMatching() {
+      if (Object.keys(appState.matchingPairs).length < 6) {
+        showFeedback(`match-feedback`, `warning`, `Σύνδεσε πρώτα και τα 6 ζεύγη (Σκιά με Αλήθεια).`);
+        return;
+      }
+      appState.matchingChecked = true;
+      let correct = 0;
+      MATCH_PAIRS.forEach((p) => {
+        if (appState.matchingPairs[p.id] === p.id) correct++;
+      });
+      renderMatching();
+      if (correct === 6) {
+        showFeedback(`match-feedback`, `success`, `Άριστα! 6 / 6 σωστές τυπολογικές αντιστοιχίσεις.`);
+      } else {
+        showFeedback(`match-feedback`, `warning`, `Βρήκες ${correct} / 6 σωστά ζεύγη. Πάτησε τα κόκκινα ζεύγη για να τα αποσυνδέσεις και να τα διορθώσεις.`);
+      }
+      saveState();
+    }
+
+    function resetMatching() {
+      appState.matchingPairs = {};
+      appState.matchingChecked = false;
+      matchSelectedLeft = null;
+      hideFeedback(`match-feedback`);
+      renderMatching();
+      saveState();
+    }
+
+    /* ======================================================================
+       ACTIVITY 9: REFLECTION & DIGITAL SCORECARD
+       ====================================================================== */
+
+    function updateReflection(idx, value) {
+      appState.reflections[idx] = value;
+      saveState();
+    }
+
+    function restoreReflectionsUI() {
+      for (let i = 0; i < 3; i++) {
+        const ta = document.getElementById(`refl-${i + 1}`);
+        if (ta) ta.value = appState.reflections[i] || ``;
+      }
+    }
+
+    function computeScores() {
+      const sScramble = appState.scramble.filter((x) => x.solved).length; /* /6 */
+      let sCloze = 0;
+      for (let i = 0; i < 6; i++) {
+        if (appState.cloze[i] === CLOZE_ANSWERS[i]) sCloze++;
+      }
+      const sCrossword = getSolvedCrosswordCount(); /* /6 */
+      let sTimeline = 0;
+      appState.timelineOrder.forEach((evId, pos) => {
+        if (evId === pos) sTimeline++;
+      });
+      const sWordSearch = appState.wordSearchFound.length; /* /6 */
+      const sHangman = appState.hangman.filter((h) => h.status === `won`).length; /* /5 */
+      let sMatching = 0;
+      MATCH_PAIRS.forEach((p) => {
+        if (appState.matchingPairs[p.id] === p.id) sMatching++;
+      });
+
+      const rows = [
+        { navId: `nav-pill-2`, name: `2. Αναγραμματισμός (Στάδιο Α΄)`, score: sScramble, max: 6, done: sScramble === 6 },
+        { navId: `nav-pill-3`, name: `3. Συμπλήρωση Κενών (Στάδιο Β΄)`, score: appState.clozeChecked ? sCloze : 0, max: 6, done: appState.clozeChecked && sCloze === 6 },
+        { navId: `nav-pill-4`, name: `4. Διαδραστικό Σταυρόλεξο`, score: sCrossword, max: 6, done: sCrossword === 6 },
+        { navId: `nav-pill-5`, name: `5. Σειροθέτηση Γεγονότων`, score: appState.timelineChecked ? sTimeline : 0, max: 6, done: appState.timelineChecked && sTimeline === 6 },
+        { navId: `nav-pill-6`, name: `6. Κρυπτόλεξο`, score: sWordSearch, max: 6, done: sWordSearch === 6 },
+        { navId: `nav-pill-7`, name: `7. Παιχνίδι Κρεμάλας`, score: sHangman, max: 5, done: sHangman === 5 },
+        { navId: `nav-pill-8`, name: `8. Αντιστοίχιση (Σκιά ↔ Αλήθεια)`, score: appState.matchingChecked ? sMatching : 0, max: 6, done: appState.matchingChecked && sMatching === 6 }
+      ];
+
+      /* Wait: total max = 6+6+6+6+6+5+6 = 41 points! Let's display exact total / 41 */
+      const totalScore = rows.reduce((acc, r) => acc + r.score, 0);
+      const totalMax = rows.reduce((acc, r) => acc + r.max, 0);
+      const completedExercises = rows.filter((r) => r.done).length;
+      const reflCompleted = appState.reflections.filter((t) => t.trim().length >= 10).length;
+
+      return { rows, totalScore, totalMax, completedExercises, reflCompleted };
+    }
+
+    function updateScorecard() {
+      const { rows, totalScore, totalMax, completedExercises, reflCompleted } = computeScores();
+      const pct = Math.round((totalScore / totalMax) * 100);
+
+      const ptsEl = document.getElementById(`sc-total-points`);
+      const pctEl = document.getElementById(`sc-total-pct`);
+      const compEl = document.getElementById(`sc-completed-count`);
+      const reflEl = document.getElementById(`sc-refl-count`);
+      const rankEl = document.getElementById(`sc-rank-title`);
+      const rankSubEl = document.getElementById(`sc-rank-sub`);
+      const fillEl = document.getElementById(`sc-progress-fill`);
+      const globalBadge = document.getElementById(`global-progress-badge`);
+      const tbody = document.getElementById(`sc-table-body`);
+
+      if (ptsEl) ptsEl.textContent = `${totalScore} / ${totalMax}`;
+      if (pctEl) pctEl.textContent = `${pct}% επιτυχία`;
+      if (compEl) compEl.textContent = `${completedExercises} / 7`;
+      if (reflEl) reflEl.textContent = `${reflCompleted} / 3`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (globalBadge) globalBadge.textContent = `Πρόοδος: ${completedExercises} / 7 ασκήσεις`;
+
+      let rank = `Αρχάριος`;
+      let rankSub = `Ξεκίνα τους σταθμούς`;
+      if (pct >= 90 && reflCompleted === 3) {
+        rank = `Μάστορας της Πηγής`;
+        rankSub = `Πλήρης κατάκτηση μαθήματος`;
+      } else if (pct >= 70) {
+        rank = `Μελετητής Τυπολογίας`;
+        rankSub = `Εξαιρετική κατανόηση`;
+      } else if (pct >= 30) {
+        rank = `Εξερευνητής`;
+        rankSub = `Καλή πορεία, συνέχισε`;
+      }
+      if (rankEl) rankEl.textContent = rank;
+      if (rankSubEl) rankSubEl.textContent = rankSub;
+
+      if (tbody) {
+        tbody.innerHTML = ``;
+        rows.forEach((r) => {
+          const tr = document.createElement(`tr`);
+          const td1 = document.createElement(`td`);
+          td1.style.fontWeight = `600`;
+          td1.textContent = r.name;
+          const td2 = document.createElement(`td`);
+          td2.textContent = `${r.score} / ${r.max}`;
+          const td3 = document.createElement(`td`);
+          const statusBadge = document.createElement(`span`);
+          statusBadge.className = r.done ? `badge-emerald` : `badge-brass`;
+          statusBadge.textContent = r.done ? `Ολοκληρώθηκε` : `Σε εξέλιξη`;
+          td3.appendChild(statusBadge);
+          tr.appendChild(td1);
+          tr.appendChild(td2);
+          tr.appendChild(td3);
+          tbody.appendChild(tr);
+
+          const navPill = document.getElementById(r.navId);
+          if (navPill) navPill.classList.toggle(`is-done`, r.done);
+        });
+
+        const reflTr = document.createElement(`tr`);
+        const rTd1 = document.createElement(`td`);
+        rTd1.style.fontWeight = `600`;
+        rTd1.textContent = `9. Ερωτήσεις Αναστοχασμού`;
+        const rTd2 = document.createElement(`td`);
+        rTd2.textContent = `${reflCompleted} / 3`;
+        const rTd3 = document.createElement(`td`);
+        const rBadge = document.createElement(`span`);
+        rBadge.className = reflCompleted === 3 ? `badge-emerald` : `badge-brass`;
+        rBadge.textContent = reflCompleted === 3 ? `Ολοκληρώθηκε` : `Προαιρετικό / Ανοιχτό`;
+        rTd3.appendChild(rBadge);
+        reflTr.appendChild(rTd1);
+        reflTr.appendChild(rTd2);
+        reflTr.appendChild(rTd3);
+        tbody.appendChild(reflTr);
+
+        const nav9 = document.getElementById(`nav-pill-9`);
+        if (nav9) nav9.classList.toggle(`is-done`, reflCompleted === 3 && completedExercises === 7);
+      }
+    }
+
+    function exportScorecard() {
+      const { rows, totalScore, totalMax, completedExercises, reflCompleted } = computeScores();
+      const lines = [
+        `ΑΝΑΦΟΡΑ ΜΑΘΗΜΑΤΟΣ: Πώς ένα Φίδι Προμήνυσε τον Σταυρό (Α' Γυμνασίου)`,
+        `================================================================`,
+        `Συνολικό Σκορ: ${totalScore} / ${totalMax} (${Math.round((totalScore / totalMax) * 100)}%)`,
+        `Ολοκληρωμένες Ασκήσεις: ${completedExercises} / 7`,
+        `Απαντήσεις Αναστοχασμού: ${reflCompleted} / 3`,
+        ``,
+        `ΑΝΑΛΥΣΗ ΑΝΑ ΣΤΑΘΜΟ:`
+      ];
+      rows.forEach((r) => {
+        lines.push(`- ${r.name}: ${r.score} / ${r.max} [${r.done ? `Ολοκληρώθηκε` : `Σε εξέλιξη`}]`);
+      });
+      lines.push(``);
+      lines.push(`ΑΠΑΝΤΗΣΕΙΣ ΑΝΑΣΤΟΧΑΣΜΟΥ:`);
+      appState.reflections.forEach((ans, i) => {
+        lines.push(`${i + 1}. ${ans.trim() || `(Χωρίς απάντηση)`}`);
+      });
+
+      const report = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: report,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `apotelesmata_xalkinos_ofis.txt`
+        });
+        showFeedback(`sc-feedback`, `success`, `Η αναφορά αποτελεσμάτων κατέβηκε σε αρχείο κειμένου.`);
+      } else {
+        showFeedback(`sc-feedback`, `warning`, `Η εξαγωγή αρχείου είναι διαθέσιμη μέσα από το περιβάλλον Gemini Notebook.`);
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `Πάτησε ξανά για επιβεβαίωση επαναφοράς`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.textContent = `Επαναφορά όλου του μαθήματος`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.textContent = `Επαναφορά όλου του μαθήματος`;
+
+      appState = createDefaultState();
+      activeClozeBlank = 0;
+      selectedBankWord = null;
+      wsStartCell = null;
+      matchSelectedLeft = null;
+
+      [`cloze-feedback`, `cw-feedback`, `tl-feedback`, `ws-feedback`, `hm-feedback`, `match-feedback`, `sc-feedback`].forEach(hideFeedback);
+      renderAll();
+      saveState();
+      showFeedback(`sc-feedback`, `success`, `Όλες οι ασκήσεις επαναφέρθηκαν στην αρχική τους κατάσταση.`);
+    }
+
+    function renderAll() {
+      renderScramble();
+      renderCloze();
+      renderCrossword();
+      renderTimeline();
+      renderWordSearch();
+      renderHangman();
+      renderMatching();
+      restoreReflectionsUI();
+      updateScorecard();
+    }
+
+    async function initApp() {
+      buildCrosswordMaps();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            const def = createDefaultState();
+            appState = {
+              scramble: Array.isArray(saved.scramble) && saved.scramble.length === 6 ? saved.scramble : def.scramble,
+              cloze: Array.isArray(saved.cloze) && saved.cloze.length === 6 ? saved.cloze : def.cloze,
+              clozeChecked: Boolean(saved.clozeChecked),
+              crossword: saved.crossword && typeof saved.crossword === `object` ? saved.crossword : def.crossword,
+              crosswordChecked: Boolean(saved.crosswordChecked),
+              timelineOrder: Array.isArray(saved.timelineOrder) && saved.timelineOrder.length === 6 ? saved.timelineOrder : def.timelineOrder,
+              timelineChecked: Boolean(saved.timelineChecked),
+              wordSearchFound: Array.isArray(saved.wordSearchFound) ? saved.wordSearchFound : def.wordSearchFound,
+              hangman: Array.isArray(saved.hangman) && saved.hangman.length === 5 ? saved.hangman : def.hangman,
+              hangmanActiveRound: typeof saved.hangmanActiveRound === `number` ? saved.hangmanActiveRound : 0,
+              matchingPairs: saved.matchingPairs && typeof saved.matchingPairs === `object` ? saved.matchingPairs : def.matchingPairs,
+              matchingChecked: Boolean(saved.matchingChecked),
+              reflections: Array.isArray(saved.reflections) && saved.reflections.length === 3 ? saved.reflections : def.reflections
+            };
+          }
+        }
+      } catch (err) {
+        /* Fallback to default state */
+      }
+
+      renderAll();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        /* Ignore outside host */
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

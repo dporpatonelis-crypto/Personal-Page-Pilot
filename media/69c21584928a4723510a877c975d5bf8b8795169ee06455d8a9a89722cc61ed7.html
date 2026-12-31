@@ -1,0 +1,2783 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Ο Άσωτος Υιός — Δέντρο Αποφάσεων, Αλυσίδα Συνεπειών &amp; Τριπλή Προσέγγιση</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta palette & tokens */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --primary-border: #c98a6b;
+
+      --secondary: #8f6524;
+      --secondary-border: #c4b29e;
+
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --tertiary-border: #b5d6c9;
+
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #f6e3e2;
+      --on-error-container: #7a1c1c;
+
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      --font-headline: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Noto Sans', sans-serif;
+      --font-label: 'Noto Sans', sans-serif;
+
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--outline-variant), var(--data-3), var(--outline-variant));
+
+      /* 2. Shared design foundation tokens */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero & Typography */
+    .hero {
+      padding-block: var(--space-md) var(--space-lg);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 24ch;
+    }
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      margin: 0;
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-xl) var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Arch cards (Terracotta signature) */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .arch-figure {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(2rem, 1.6rem + 1.2vw, 2.75rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums;
+    }
+    .arch-caption {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Section Structure */
+    .section-band {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-band-tinted {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      border: var(--warm-hairline);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-md);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      letter-spacing: 0.05em;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Badges & Pills */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      width: fit-content;
+    }
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      width: fit-content;
+    }
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border: 1px solid var(--secondary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      border-color: var(--secondary-border);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .btn-emerald {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background-color: var(--on-tertiary-container);
+    }
+
+    /* Stage A: Initial Vote */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .vote-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-block: var(--space-md);
+    }
+
+    .vote-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-in-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .vote-card:hover {
+      background: var(--primary-container);
+      box-shadow: var(--soft-shadow);
+    }
+    .vote-card.is-selected {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary), var(--soft-shadow);
+    }
+    .vote-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .vote-text {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .text-input, .textarea-input, .select-input {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.85rem;
+      color: var(--on-surface);
+      width: 100%;
+      transition: box-shadow var(--dur-micro) var(--ease-in-out), background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .select-input {
+      padding-right: 2.25rem;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .textarea-input {
+      min-height: 86px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .text-input:focus, .textarea-input:focus, .select-input:focus {
+      box-shadow: 0 0 0 2px var(--primary);
+      outline: none;
+    }
+
+    /* Core Interactive Studio: Decision Tree + Consequence Chain */
+    .perspective-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .perspective-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .perspective-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .perspective-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .perspective-btn:hover:not(.is-active) {
+      background: var(--primary-container);
+    }
+
+    .progress-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Interactive SVG Decision Tree Wrapper */
+    .tree-canvas-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .tree-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .tree-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+    }
+    .swatch-active { background: var(--primary); }
+    .swatch-grace { background: var(--tertiary); }
+    .swatch-risk { background: var(--error); }
+    .swatch-unexplored { background: var(--outline-variant); }
+
+    .tree-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: var(--space-xs);
+    }
+
+    .tree-svg {
+      width: 100%;
+      min-width: 660px;
+      height: auto;
+      display: block;
+    }
+
+    .tree-node-btn {
+      cursor: pointer;
+    }
+    .tree-node-btn:focus-visible rect {
+      stroke: var(--focus);
+      stroke-width: 3;
+    }
+
+    /* Station Workspace: Dilemma + Choices (Left) & Consequence Chain (Right) */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .station-nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .station-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .station-pill:hover {
+      background: var(--surface-container);
+    }
+    .station-pill.is-current {
+      background: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+    .station-pill.is-done:not(.is-current) {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+
+    .verse-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.45;
+      color: var(--tertiary);
+      border-left: 2px solid var(--secondary);
+      padding-left: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+
+    .choices-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .choice-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-in-out);
+    }
+    .choice-card:hover {
+      transform: translateY(-1px);
+      background: var(--primary-container);
+      box-shadow: var(--soft-shadow);
+    }
+    .choice-card.is-picked-grace {
+      background: var(--tertiary-container);
+      box-shadow: inset 0 0 0 2px var(--tertiary), var(--soft-shadow);
+    }
+    .choice-card.is-picked-risk {
+      background: var(--error-container);
+      box-shadow: inset 0 0 0 2px var(--error), var(--soft-shadow);
+    }
+    .choice-card.is-picked-neutral {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary), var(--soft-shadow);
+    }
+
+    .choice-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .choice-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .choice-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.3rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .choice-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Consequence Chain */
+    .chain-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .chain-empty {
+      padding: var(--space-xl) var(--space-md);
+      text-align: center;
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      color: var(--on-surface-variant);
+    }
+
+    .chain-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .chain-link-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      animation: fadeDrift var(--dur-long) var(--ease-out) both;
+    }
+
+    .chain-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 26px;
+      color: var(--secondary);
+    }
+
+    .chain-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .chain-step-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .chain-step-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: 1rem;
+    }
+    .chain-step-body {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .counterfactual-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+    }
+
+    .station-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    /* Trajectory Chart */
+    .chart-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+      height: 320px;
+    }
+
+    /* Stage B: Court of Concepts (Δικαστήριο Εννοιών) */
+    .court-grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .court-case {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .debate-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .debate-side {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .debate-side.is-prosecution {
+      border-left: 3px solid var(--error);
+    }
+    .debate-side.is-defense {
+      border-left: 3px solid var(--tertiary);
+    }
+    .verdict-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .verdict-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-border);
+      background: var(--background);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .verdict-btn:hover {
+      background: var(--primary-container);
+    }
+    .verdict-btn.is-chosen {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    /* Stage C: Theological Reversal & 5 Gifts + Word Bank */
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .gift-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-in-out);
+    }
+    .gift-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .gift-card.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .gift-title {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .gift-meaning {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .synthesis-box {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      line-height: 2.1;
+      font-size: 1.0625rem;
+    }
+    .inline-select {
+      display: inline-block;
+      min-height: 38px;
+      padding: 0.2rem 1.75rem 0.2rem 0.6rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      font-weight: 600;
+      color: var(--primary);
+      margin-inline: 2px;
+      vertical-align: baseline;
+    }
+    .inline-select.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .inline-select.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    /* Scaffolding Levels (3 Levels) */
+    .scaffold-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .scaffold-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+    .scaffold-level-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .scaffold-questions {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    /* Before/After Comparison */
+    .comparison-table-wrap {
+      overflow-x: auto;
+    }
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .comparison-table th {
+      background: var(--surface-container);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .comparison-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .footer-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+      border-top: var(--warm-hairline);
+    }
+
+    .status-note {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .error-note {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--error);
+    }
+
+    .sources-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    @keyframes fadeDrift {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .section-band-tinted {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .arch-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="kicker-row">
+        <span>ΕΥΑΓΓΕΛΙΚΗ ΠΑΡΑΒΟΛΗ · ΛΟΥΚ. 15,11–32</span>
+        <span>ΤΡΙΠΛΗ ΥΠΑΡΞΙΑΚΗ ΠΡΟΣΕΓΓΙΣΗ</span>
+      </div>
+      <h1 class="title">Ο Άσωτος Υιός: Ανάμεσα στην <em>Ελευθερία</em> και τη Χάρη</h1>
+      <p class="lede">
+        Ένα διαδραστικό εργαστήριο αποφάσεων και συνεπειών. Εξερεύνησε τα διακλαδιζόμενα μονοπάτια τόσο του Νεότερου Υιού όσο και του Μεγαλύτερου Αδελφού, δες πώς κάθε επιλογή γεννά μια αλυσίδα άμεσων και μακροπρόθεσμων συνεπειών, και στοχάσου πάνω στη σύγκρουση αυστηρής δικαιοσύνης και ανιδιοτελούς αγάπης.
+      </p>
+
+      <div class="ornament-rule">◆ ΤΕΣΣΕΡΑ ΣΚΗΝΙΚΑ · ΔΥΟ ΑΔΕΛΦΙΑ · ΜΙΑ ΑΝΟΙΧΤΗ ΠΥΛΗ ◆</div>
+
+      <section class="arch-grid" aria-label="Σύνοψη δομής του σεναρίου">
+        <article class="arch-card is-featured">
+          <span class="arch-label">ΠΡΟΣΩΠΑ ΔΙΛΗΜΜΑΤΟΣ</span>
+          <span class="arch-figure">2</span>
+          <span class="arch-caption">Νεότερος Υιός &amp; Μεγαλύτερος Αδελφός</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-label">ΚΟΜΒΟΙ ΑΠΟΦΑΣΕΩΝ</span>
+          <span class="arch-figure">8</span>
+          <span class="arch-caption">4 σταθμοί ανά πρόσωπο</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-label">ΑΛΥΣΙΔΑ ΣΥΝΕΠΕΙΩΝ</span>
+          <span class="arch-figure">3</span>
+          <span class="arch-caption">Άμεση · Εσωτερική · Μακροπρόθεσμη</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-label">ΚΛΙΜΑΚΩΤΗ ΜΕΘΟΔΟΣ</span>
+          <span class="arch-figure">3</span>
+          <span class="arch-caption">Βιωματικό · Διαλεκτικό · Θεολογικό</span>
+        </article>
+      </section>
+    </header>
+
+    <!-- STAGE A: INITIAL DILEMMA & PRE-VOTE -->
+    <section class="section-band section-band-tinted" id="stage-a" aria-labelledby="stage-a-heading">
+      <div class="section-header">
+        <span class="section-kicker">ΣΤΑΔΙΟ Α΄ · ΑΡΧΙΚΟ ΔΙΛΗΜΜΑ ΚΑΙ ΑΠΟΔΟΜΗΣΗ ΤΗΣ ΕΠΙΦΑΝΕΙΑΚΗΣ ΕΙΚΟΝΑΣ</span>
+        <h2 class="section-title" id="stage-a-heading">Πριν από το Δέντρο Αποφάσεων: <em>Ποια σκηνή</em> κρατά το κλειδί της ιστορίας;</h2>
+        <p class="section-intro">
+          Συχνά διαβάζουμε την παραβολή επιφανειακά: είτε ως μια ιστορία «απερίσκεπτης νεότητας» είτε ως επιβράβευση ενός άδικου παραλόγου. Πριν εξερευνήσεις τις διακλαδώσεις, κατέγραψε την αρχική σου εκτίμηση (Ψηφοφορία Πριν).
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="badge-terracotta">Ερώτημα Εκκίνησης Τάξης (Πριν την Εξερεύνηση)</div>
+        <p style="font-weight: 600; margin-block: var(--space-md) var(--space-xs);">
+          Ποια στιγμή θα επέλεγες ως αφετηρία για να κατανοήσεις τη σχέση του πατέρα με τα δύο παιδιά του;
+        </p>
+
+        <div class="vote-options-grid" role="radiogroup" aria-label="Αρχική επιλογή σκηνής">
+          <button type="button" class="vote-card" id="pre-vote-A" onclick="setPreVote('A')">
+            <span class="vote-key">ΕΠΙΛΟΓΗ A</span>
+            <span class="vote-text">Την απόφαση του νεότερου υιού να φύγει και έπειτα να επιστρέψει</span>
+          </button>
+          <button type="button" class="vote-card" id="pre-vote-B" onclick="setPreVote('B')">
+            <span class="vote-key">ΕΠΙΛΟΓΗ B</span>
+            <span class="vote-text">Την αγκαλιά, τη στολή, το δαχτυλίδι και το δείπνο του πατέρα</span>
+          </button>
+          <button type="button" class="vote-card" id="pre-vote-C" onclick="setPreVote('C')">
+            <span class="vote-key">ΕΠΙΛΟΓΗ C</span>
+            <span class="vote-text">Την ανοιχτή πύλη και την οργισμένη στάση του μεγαλύτερου αδελφού</span>
+          </button>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="pre-justification">Η αρχική μου αιτιολόγηση (γιατί επέλεξα αυτή τη στιγμή;)</label>
+          <textarea id="pre-justification" class="textarea-input" placeholder="Γράψε με δικά σου λόγια τι σε οδήγησε σε αυτή την πρώτη επιλογή..." oninput="updateTextField('preJustification', this.value)"></textarea>
+        </div>
+        <div id="pre-vote-status" class="status-note" style="margin-top: var(--space-sm);" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- CORE ENGINE: DECISION TREE & CONSEQUENCE CHAIN -->
+    <section class="section-band" id="decision-engine" aria-labelledby="engine-heading">
+      <div class="section-header">
+        <span class="section-kicker">ΔΙΑΔΡΑΣΤΙΚΟ ΕΡΓΑΣΤΗΡΙΟ · ΔΕΝΤΡΟ ΑΠΟΦΑΣΕΩΝ ΚΑΙ ΑΛΥΣΙΔΑ ΣΥΝΕΠΕΙΩΝ</span>
+        <h2 class="section-title" id="engine-heading">Διακλαδιζόμενα Μονοπάτια: <em>Δύο αδέλφια</em>, οκτώ κρίσιμες στάσεις</h2>
+        <p class="section-intro">
+          Επίλεξε πρόσωπο και πάρε αποφάσεις σε κάθε σταθμό. Παρατήρησε στον χάρτη πώς διακλαδίζεται η πορεία και δες στην Αλυσίδα Συνεπειών τι μεταβάλλεται άμεσα, εσωτερικά και μακροπρόθεσμα.
+        </p>
+      </div>
+
+      <!-- Perspective Switcher -->
+      <div class="perspective-bar">
+        <div class="perspective-tabs" role="tablist" aria-label="Επιλογή προσώπου παραβολής">
+          <button type="button" role="tab" id="tab-younger" class="perspective-btn is-active" aria-selected="true" onclick="switchPerspective('younger')">
+            <i data-lucide="compass" style="width:18px;height:18px;" aria-hidden="true"></i>
+            <span>Νεότερος Υιός (Αποχώρηση &amp; Επιστροφή)</span>
+          </button>
+          <button type="button" role="tab" id="tab-elder" class="perspective-btn" aria-selected="false" onclick="switchPerspective('elder')">
+            <i data-lucide="scale" style="width:18px;height:18px;" aria-hidden="true"></i>
+            <span>Μεγαλύτερος Αδελφός (Υπακοή &amp; Δικαιοσύνη)</span>
+          </button>
+        </div>
+        <div class="progress-pill-group">
+          <span class="badge-emerald" id="progress-younger-badge">Νεότερος: 0/4 στάσεις</span>
+          <span class="badge-terracotta" id="progress-elder-badge">Μεγαλύτερος: 0/4 στάσεις</span>
+        </div>
+      </div>
+
+      <!-- Interactive SVG Decision Tree Map -->
+      <div class="tree-canvas-card">
+        <div class="tree-header-row">
+          <div>
+            <strong id="tree-map-title" style="font-family: var(--font-headline); font-size: 1.35rem;">Χάρτης Διακλαδώσεων — Νεότερος Υιός</strong>
+            <div style="font-size: 0.875rem; color: var(--on-surface-variant);">Πάτησε οποιονδήποτε σταθμό στο διάγραμμα για να μεταβείς και να συγκρίνεις τις επιλογές.</div>
+          </div>
+          <div class="tree-legend">
+            <span class="legend-item"><span class="legend-swatch swatch-grace"></span>Αποκατάσταση / Χάρη</span>
+            <span class="legend-item"><span class="legend-swatch swatch-risk"></span>Αποξένωση / Κρίση</span>
+            <span class="legend-item"><span class="legend-swatch swatch-active"></span>Τρέχων Σταθμός</span>
+            <span class="legend-item"><span class="legend-swatch swatch-unexplored"></span>Μη επιλεγμένο</span>
+          </div>
+        </div>
+        <div class="tree-svg-wrap">
+          <svg id="decision-tree-svg" class="tree-svg" viewBox="0 0 920 260" role="img" aria-label="Διάγραμμα δέντρου αποφάσεων τεσσάρων σταθμών"></svg>
+        </div>
+      </div>
+
+      <!-- Station Workspace: Dilemma + Choices (Left) & Consequence Chain (Right) -->
+      <div class="workspace-grid">
+        <!-- Left: Active Station & Choices -->
+        <div class="panel">
+          <div class="station-nav-pills" id="station-nav-pills" aria-label="Σταθμοί διαδρομής"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="badge-brass" id="station-scene-tag">Σκηνικό: Αυλή</span>
+            <span style="font-size: 0.8125rem; font-weight: 700; color: var(--secondary);" id="station-step-counter">Σταθμός 1 από 4</span>
+          </div>
+
+          <h3 id="station-title" style="font-family:var(--font-headline); font-size:var(--subhead-size); margin: var(--space-md) 0 var(--space-xs) 0;"></h3>
+          <p id="station-context" style="margin: 0; color: var(--on-surface-variant);"></p>
+
+          <blockquote class="verse-quote" id="station-verse"></blockquote>
+
+          <div style="font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; color: var(--primary); margin-top: var(--space-md);">
+            ΕΠΙΛΕΞΕ ΣΤΑΣΗ &amp; ΑΠΟΦΑΣΗ:
+          </div>
+          <div class="choices-stack" id="station-choices"></div>
+
+          <div class="station-footer-actions">
+            <button type="button" class="btn btn-secondary" id="prev-station-btn" onclick="stepStation(-1)">
+              <i data-lucide="arrow-left" style="width:16px;height:16px;" aria-hidden="true"></i>
+              <span>Προηγούμενος σταθμός</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="next-station-btn" onclick="stepStation(1)">
+              <span>Επόμενος σταθμός</span>
+              <i data-lucide="arrow-right" style="width:16px;height:16px;" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Visualized Consequence Chain -->
+        <aside class="chain-panel" aria-labelledby="chain-heading">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <h3 id="chain-heading" style="font-family:var(--font-headline); font-size:var(--subhead-size); margin:0;">
+              Αλυσίδα Συνεπειών
+            </h3>
+            <span class="badge-emerald" id="chain-outcome-badge">Αναμονή επιλογής</span>
+          </div>
+          <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+            Κάθε επιλογή ξεδιπλώνει τρεις αλληλένδετους κρίκους: την ορατή πράξη στη σκηνή, την εσωτερική μετατόπιση της καρδιάς και τη μακροπρόθεσμη κατεύθυνση ζωής.
+          </p>
+
+          <div id="chain-content"></div>
+        </aside>
+      </div>
+
+      <!-- Trajectory Chart -->
+      <div class="chart-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:var(--space-md); margin-bottom:var(--space-md);">
+          <div>
+            <span class="section-kicker">ΔΙΑΓΡΑΜΜΑ ΕΞΕΛΙΞΗΣ · ΠΟΣΟΤΙΚΗ ΑΠΕΙΚΟΝΙΣΗ ΣΤΑΣΕΩΝ</span>
+            <h3 style="font-family:var(--font-headline); font-size:var(--subhead-size); margin:var(--space-xs) 0 0 0;">
+              Καμπύλη Υπαρξιακής Πορείας (Ανάλογα με τις Επιλογές σου)
+            </h3>
+          </div>
+          <div style="font-size:0.875rem; color:var(--on-surface-variant);">
+            Παρατήρησε πώς μεταβάλλονται η αίσθηση αυτονομίας, η σχέση και η εσωτερική ειρήνη από στάση σε στάση.
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="trajectory-chart" aria-label="Γράφημα υπαρξιακής πορείας για τους τέσσερις σταθμούς"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE B: DIALECTICAL COURT OF CONCEPTS -->
+    <section class="section-band section-band-tinted" id="stage-b" aria-labelledby="stage-b-heading">
+      <div class="section-header">
+        <span class="section-kicker">ΣΤΑΔΙΟ Β΄ · ΦΙΛΟΣΟΦΙΚΗ ΚΑΙ ΔΙΑΛΕΚΤΙΚΗ ΑΝΤΙΠΑΡΑΘΕΣΗ (ΔΙΚΑΣΤΗΡΙΟ ΕΝΝΟΙΩΝ)</span>
+        <h2 class="section-title" id="stage-b-heading">Αυστηρή Δικαιοσύνη <em>εναντίον</em> Ανιδιοτελούς Χάριτος</h2>
+        <p class="section-intro">
+          Στην πύλη της αυλής συγκρούονται δύο ολόκληροι κόσμοι αξιών: ο κόσμος της ανταπόδοσης («έκαστος κατά τα έργα του») και ο κόσμος της χάριτος («νεκρός ην και ανέζησεν»). Ζύγισε τα επιχειρήματα και κατέθεσε την κρίση σου ως ένορκος.
+        </p>
+      </div>
+
+      <div class="court-grid" id="court-cases-container"></div>
+    </section>
+
+    <!-- STAGE C: THEOLOGICAL REVERSAL & SYNTHESIS -->
+    <section class="section-band" id="stage-c" aria-labelledby="stage-c-heading">
+      <div class="section-header">
+        <span class="section-kicker">ΣΤΑΔΙΟ Γ΄ · ΒΙΒΛΙΚΗ ΚΑΙ ΠΑΤΕΡΙΚΗ ΠΡΟΣΕΓΓΙΣΗ (Η ΘΕΟΛΟΓΙΚΗ ΑΝΑΤΡΟΠΗ)</span>
+        <h2 class="section-title" id="stage-c-heading">Από το Δικαστήριο στην <em>Ευχαριστιακή</em> Τράπεζα</h2>
+        <p class="section-intro">
+          Η κένωση του πατέρα ανατρέπει τόσο τον εγωκεντρισμό της σπατάλης όσο και την ψυχρότητα της ηθικής αυτάρκειας. Δεν αρκείται στη συγχώρηση· αποκαθιστά τον γιο με σύμβολα ζωής και καλεί και τον μεγαλύτερο στη γιορτή.
+        </p>
+      </div>
+
+      <!-- 5 Gifts of Restoration -->
+      <div>
+        <h3 style="font-family:var(--font-headline); font-size:var(--subhead-size); margin:0 0 var(--space-md) 0;">
+          Τα Πέντε Σύμβολα Αποκατάστασης στον Πάγκο των Δώρων
+        </h3>
+        <div class="gifts-grid" id="gifts-grid"></div>
+        <div class="panel" id="gift-detail-panel" style="margin-top:var(--space-md);">
+          <div class="badge-emerald" id="gift-detail-badge">Σύμβολο Επιστροφής</div>
+          <h4 id="gift-detail-title" style="font-family:var(--font-headline); font-size:1.45rem; margin:var(--space-sm) 0 var(--space-xs) 0;"></h4>
+          <p id="gift-detail-text" style="margin:0; color:var(--on-surface-variant);"></p>
+        </div>
+      </div>
+
+      <!-- Word Bank Synthesis -->
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="section-kicker">ΕΡΜΗΝΕΥΤΙΚΗ ΣΥΝΘΕΣΗ ΤΑΞΗΣ</span>
+            <h3 style="font-family:var(--font-headline); font-size:var(--subhead-size); margin:var(--space-xs) 0 0 0;">
+              Συνθέτουμε την Ερμηνεία με την Τράπεζα Λέξεων
+            </h3>
+          </div>
+          <button type="button" class="btn btn-emerald" onclick="checkSynthesis()">
+            <i data-lucide="check-circle" style="width:18px;height:18px;" aria-hidden="true"></i>
+            <span>Έλεγχος Σύνθεσης</span>
+          </button>
+        </div>
+
+        <p style="font-size:0.9375rem; color:var(--on-surface-variant); margin-top:0;">
+          Τράπεζα λέξεων: <strong>Χριστού · πορεία · Ευχαριστία · Θεό · Αγίου Πνεύματος · Βάπτισμα · μετάνοια</strong>
+        </p>
+
+        <div class="synthesis-box">
+          Ο άσωτος υιός συμβολίζει τον άνθρωπο που απομακρύνεται από τον
+          <select class="inline-select" id="syn-0" aria-label="Κενό 1: από τον..." onchange="updateSynthesis(0, this.value)"></select>.
+          Μέσα από τη
+          <select class="inline-select" id="syn-1" aria-label="Κενό 2: μέσα από τη..." onchange="updateSynthesis(1, this.value)"></select>
+          επιστρέφει και δέχεται την αγάπη και τη συγχώρησή Του. Η πρώτη στολή συμβολίζει το
+          <select class="inline-select" id="syn-2" aria-label="Κενό 3: συμβολίζει το..." onchange="updateSynthesis(2, this.value)"></select>
+          και το δαχτυλίδι τη σφραγίδα του
+          <select class="inline-select" id="syn-3" aria-label="Κενό 4: σφραγίδα του..." onchange="updateSynthesis(3, this.value)"></select>.
+          Τα υποδήματα φανερώνουν τη νέα
+          <select class="inline-select" id="syn-4" aria-label="Κενό 5: τη νέα..." onchange="updateSynthesis(4, this.value)"></select>
+          του ανθρώπου. Ο μόσχος ο σιτευτός συμβολίζει τη θυσία του
+          <select class="inline-select" id="syn-5" aria-label="Κενό 6: θυσία του..." onchange="updateSynthesis(5, this.value)"></select>,
+          ενώ το εορταστικό δείπνο παραπέμπει στη Θεία
+          <select class="inline-select" id="syn-6" aria-label="Κενό 7: στη Θεία..." onchange="updateSynthesis(6, this.value)"></select>.
+        </div>
+        <div id="synthesis-feedback" style="margin-top:var(--space-md);" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SCAFFOLDING QUESTIONS & FINAL VOTE -->
+    <section class="section-band section-band-tinted" id="scaffolding" aria-labelledby="scaffold-heading">
+      <div class="section-header">
+        <span class="section-kicker">ΜΗΧΑΝΙΣΜΟΣ ΚΛΙΜΑΚΩΤΩΝ ΕΡΩΤΗΜΑΤΩΝ · ΤΡΙΑ ΕΠΙΠΕΔΑ ΒΑΘΟΥΣ</span>
+        <h2 class="section-title" id="scaffold-heading">Κλιμακωτός Αναστοχασμός &amp; <em>Δεύτερη</em> Ψηφοφορία</h2>
+        <p class="section-intro">
+          Αφού διέτρεξες τις αποφάσεις και των δύο αδελφών, προχώρησε σταδιακά από το βίωμα στη φιλοσοφική διαλεκτική και από εκεί στην υπαρξιακή στάση ζωής.
+        </p>
+      </div>
+
+      <div class="scaffold-grid">
+        <article class="scaffold-card">
+          <span class="scaffold-level-tag">ΕΠΙΠΕΔΟ 1 · ΒΙΩΜΑΤΙΚΟ (ΑΝΑΓΝΩΡΙΣΗΣ &amp; ΕΜΠΕΙΡΙΑΣ)</span>
+          <h3 style="font-family:var(--font-headline); font-size:1.35rem; margin:0;">Ο καθρέφτης της καθημερινότητας</h3>
+          <ul class="scaffold-questions">
+            <li>Πού αναγνωρίζουμε στην καθημερινότητά μας την επιθυμία να «φύγουμε» από όρια και σχέσεις για να νιώσουμε ελεύθεροι;</li>
+            <li>Πότε η επιφανειακή ευχαρίστηση («συμπόσιο») αφήνει τελικά μεγαλύτερη μοναξιά («φάτνη»);</li>
+          </ul>
+          <div class="field-group">
+            <label class="field-label" for="reflect-1">Η βιωματική μου παρατήρηση</label>
+            <textarea id="reflect-1" class="textarea-input" placeholder="Σημείωσε ένα παράδειγμα από την εμπειρία ή την παρατήρησή σου..." oninput="updateTextField('reflect1', this.value)"></textarea>
+          </div>
+        </article>
+
+        <article class="scaffold-card">
+          <span class="scaffold-level-tag">ΕΠΙΠΕΔΟ 2 · ΦΙΛΟΣΟΦΙΚΟ (ΔΙΑΛΕΚΤΙΚΗΣ &amp; ΑΜΦΙΣΒΗΤΗΣΗΣ)</span>
+          <h3 style="font-family:var(--font-headline); font-size:1.35rem; margin:0;">Τα όρια της ανταπόδοσης</h3>
+          <ul class="scaffold-questions">
+            <li>Μπορεί η απόλυτη δικαιοσύνη χωρίς αγάπη να γίνει σκληρή, ψυχρή και τελικά άδικη απέναντι στον άνθρωπο;</li>
+            <li>Γιατί ο μεγαλύτερος αδελφός, ενώ έμεινε τυπικά «μέσα», αποκαλύπτεται ψυχικά εξίσου ξένος με τον μικρότερο;</li>
+          </ul>
+          <div class="field-group">
+            <label class="field-label" for="reflect-2">Ο διαλεκτικός μου συλλογισμός</label>
+            <textarea id="reflect-2" class="textarea-input" placeholder="Πώς απαντάς στην ένσταση του μεγαλύτερου αδελφού;" oninput="updateTextField('reflect2', this.value)"></textarea>
+          </div>
+        </article>
+
+        <article class="scaffold-card">
+          <span class="scaffold-level-tag">ΕΠΙΠΕΔΟ 3 · ΘΕΟΛΟΓΙΚΟ / ΥΠΑΡΞΙΑΚΟ (ΣΤΑΣΗΣ ΖΩΗΣ)</span>
+          <h3 style="font-family:var(--font-headline); font-size:1.35rem; margin:0;">Η ανατροπή της κένωσης</h3>
+          <ul class="scaffold-questions">
+            <li>Γιατί ο πατέρας δεν αρκείται να συγχωρήσει τον γιο στην πύλη, αλλά τον προσκαλεί στο τραπέζι και βγαίνει έξω και για τον άλλον;</li>
+            <li>Πώς η συγχώρηση και η χάρη μεταμορφώνουν την αξία που δίνουμε στον «αδελφό» που επιστρέφει;</li>
+          </ul>
+          <div class="field-group">
+            <label class="field-label" for="reflect-3">Η υπαρξιακή μου σύνθεση</label>
+            <textarea id="reflect-3" class="textarea-input" placeholder="Ποια στάση ζωής προτείνει αυτή η ανατροπή;" oninput="updateTextField('reflect3', this.value)"></textarea>
+          </div>
+        </article>
+      </div>
+
+      <!-- Post Vote & Before/After Comparison -->
+      <div class="panel">
+        <div class="badge-emerald">Δεύτερη Ψηφοφορία (Μετά την Εξερεύνηση)</div>
+        <p style="font-weight: 600; margin-block: var(--space-md) var(--space-xs);">
+          Μετά το Δέντρο Αποφάσεων και τη σύγκριση των δύο αδελφών, ποια είναι τώρα η επιλογή σου;
+        </p>
+
+        <div class="vote-options-grid" role="radiogroup" aria-label="Τελική επιλογή σκηνής">
+          <button type="button" class="vote-card" id="post-vote-A" onclick="setPostVote('A')">
+            <span class="vote-key">ΕΠΙΛΟΓΗ A</span>
+            <span class="vote-text">Η απόφαση του νεότερου υιού να φύγει και να επιστρέψει</span>
+          </button>
+          <button type="button" class="vote-card" id="post-vote-B" onclick="setPostVote('B')">
+            <span class="vote-key">ΕΠΙΛΟΓΗ B</span>
+            <span class="vote-text">Η αγκαλιά, τα δώρα και το ευχαριστιακό δείπνο του πατέρα</span>
+          </button>
+          <button type="button" class="vote-card" id="post-vote-C" onclick="setPostVote('C')">
+            <span class="vote-key">ΕΠΙΛΟΓΗ C</span>
+            <span class="vote-text">Η ανοιχτή πύλη και η εκκρεμής στάση του μεγαλύτερου αδελφού</span>
+          </button>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="post-justification">Τι επηρέασε την τελική μου απόφαση; (Ποιο τεκμήριο ή συνέπεια άλλαξε ή ενίσχυσε τη σκέψη σου;)</label>
+          <textarea id="post-justification" class="textarea-input" placeholder="Σύγκρινε την αρχική σου στάση με όσα ανέδειξε η αλυσίδα συνεπειών..." oninput="updateTextField('postJustification', this.value)"></textarea>
+        </div>
+
+        <div class="comparison-table-wrap" style="margin-top:var(--space-lg);">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Δείκτης Διαδρομής</th>
+                <th>Πριν την Εξερεύνηση</th>
+                <th>Μετά την Εξερεύνηση</th>
+              </tr>
+            </thead>
+            <tbody id="summary-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="footer-actions-bar">
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="exportReflection()">
+              <i data-lucide="download" style="width:18px;height:18px;" aria-hidden="true"></i>
+              <span>Εξαγωγή Φύλλου Εργασίας (.txt)</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="reset-btn" onclick="handleReset(this)">
+              <i data-lucide="rotate-ccw" style="width:18px;height:18px;" aria-hidden="true"></i>
+              <span>Επαναφορά διαδρομής</span>
+            </button>
+          </div>
+          <span id="save-indicator" class="status-note" aria-live="polite">Η πρόοδος αποθηκεύεται αυτόματα.</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <strong>Πηγές περιεχομένου:</strong> Κατά Λουκάν Ευαγγέλιο (Λουκ. 15,11–32)· Παιδαγωγικός Οδηγός «Κλιμακωτά Ερωτήματα &amp; Τριπλή Υπαρξιακή Προσέγγιση»· Σκηνικές ροές και φύλλα εργασίας MindPalaceVR «Ο Άσωτος Υιός – Ανακαλύπτοντας το Βαθύτερο Νόημα».
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA MODEL (using template literals safely for all Greek strings)
+    // =========================================================================
+
+    const SCENARIOS = {
+      younger: {
+        label: `Νεότερος Υιός`,
+        stations: [
+          {
+            id: `y1`,
+            shortTitle: `1. Αυλή`,
+            sceneTag: `Σκηνικό: Πατρική Αυλή · Πουγκί`,
+            title: `Το Αίτημα της Αποχώρησης`,
+            context: `Ο νεότερος γιος βρίσκεται στην ασφάλεια του πατρικού σπιτιού, αλλά βιώνει τη σχέση με τον πατέρα ως περιορισμό της ελευθερίας του. Ζητά το μερίδιό του πριν από τον χρόνο της κληρονομιάς.`,
+            verse: `«Πάτερ, δός μοι τὸ ἐπιβάλλον μέρος τῆς οὐσίας.» (Λουκ. 15,12)`,
+            choices: [
+              {
+                key: `A`,
+                tone: `risk`,
+                tag: `ΑΠΟΧΩΡΗΣΗ ΚΑΙ ΑΥΤΟΝΟΜΙΑ`,
+                title: `Παίρνω το πουγκί και φεύγω σε «χώρα μακράν»`,
+                desc: `Διεκδικώ την πλήρη ανεξαρτησία μου μακριά από το βλέμμα και τη σχέση του πατέρα.`,
+                scores: { autonomy: 90, relation: 20, peace: 35 },
+                chain: [
+                  {
+                    step: `ΚΡΙΚΟΣ 1 · ΑΜΕΣΗ ΠΡΑΞΗ`,
+                    title: `Διάρρηξη της οικιακής κοινωνίας`,
+                    body: `Ο πατέρας μοιράζει το βιος χωρίς εξαναγκασμό· η ελευθερία γίνεται σεβαστή, όμως ο γιος μετατρέπει το δώρο σε ιδιοκτησία αποκομμένη από τον δότη.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 2 · ΕΣΩΤΕΡΙΚΗ ΜΕΤΑΤΟΠΙΣΗ`,
+                    title: `Η ψευδαίσθηση της αυτάρκειας`,
+                    body: `Η απομάκρυνση από τον Θεό βιώνεται αρχικά ως απελευθέρωση από κανόνες, ενώ στην πραγματικότητα κόβει τη ρίζα της ταυτότητας.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 3 · ΜΑΚΡΟΠΡΟΘΕΣΜΗ ΣΥΝΕΠΕΙΑ`,
+                    title: `Ευαλωτότητα στη «χώρα μακράν»`,
+                    body: `Χωρίς δεσμό εμπιστοσύνης, η αξία του ανθρώπου θα κριθεί πλέον μόνο από όσα κατέχει και ξοδεύει.`
+                  }
+                ],
+                counterfactual: `Αν έμενε σε ειλικρινή διάλογο μέσα στην αυλή, θα ανακάλυπτε ότι η κληρονομιά ήταν ήδη σχέση, όχι ανταλλακτικό κεφάλαιο.`
+              },
+              {
+                key: `B`,
+                tone: `grace`,
+                tag: `ΠΑΡΑΜΟΝΗ ΜΕ ΔΙΑΛΟΓΟ`,
+                title: `Μένω στην αυλή και εκφράζω την απορία μου`,
+                desc: `Εξετάζω αν μπορώ να είμαι ελεύθερος χωρίς να κόψω τον δεσμό με τον πατέρα.`,
+                scores: { autonomy: 65, relation: 85, peace: 78 },
+                chain: [
+                  {
+                    step: `ΚΡΙΚΟΣ 1 · ΑΜΕΣΗ ΠΡΑΞΗ`,
+                    title: `Η σύγκρουση μετατρέπεται σε διάλογο`,
+                    body: `Αντί για ρήξη και αναχώρηση, το ερώτημα για την ελευθερία τίθεται ανοιχτά μέσα στην οικογένεια.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 2 · ΕΣΩΤΕΡΙΚΗ ΜΕΤΑΤΟΠΙΣΗ`,
+                    title: `Ανάληψη ευθύνης μέσα στη σχέση`,
+                    body: `Ο γιος διακρίνει την ωρίμανση από την απομόνωση και αρχίζει να βλέπει τον πατέρα ως πρόσωπο, όχι ως εμπόδιο.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 3 · ΜΑΚΡΟΠΡΟΘΕΣΜΗ ΣΥΝΕΠΕΙΑ`,
+                    title: `Αποφυγή της πτώσης, αλλά κίνδυνος επιφανειακότητας`,
+                    body: `Αποφεύγει την εξαθλίωση της «χώρας μακράν», χρειάζεται όμως επαγρύπνηση ώστε να μην καταλήξει στη δική του ψυχρή υπακοή.`
+                  }
+                ],
+                counterfactual: `Στην πραγματική πορεία της παραβολής, ο νεότερος επιλέγει τη φυγή — και μέσα από αυτήν αποκαλύπτεται τόσο η τραγωδία της αποξένωσης όσο και το βάθος της αγάπης.`
+              }
+            ]
+          },
+          {
+            id: `y2`,
+            shortTitle: `2. Συμπόσιο`,
+            sceneTag: `Σκηνικό: Τραπέζι Συμποσίου · Νόμισμα`,
+            title: `Η Σπατάλη και η Ψευδαίσθηση Πληρότητας`,
+            context: `Στη μακρινή χώρα, τα χρήματα ανοίγουν πόρτες, γιορτές και πρόσκαιρες φιλίες. Το νόμισμα στο τραπέζι γίνεται το μέτρο της αποδοχής.`,
+            verse: `«Διεσκόρπισε τὴν οὐσίαν αὐτοῦ ζῶν ἀσώτως.» (Λουκ. 15,13)`,
+            choices: [
+              {
+                key: `A`,
+                tone: `risk`,
+                tag: `ΑΣΩΤΗ ΣΠΑΤΑΛΗ`,
+                title: `Ξοδεύω αλόγιστα για να διατηρήσω τη χαρά και τους φίλους`,
+                desc: `Επενδύω την ελευθερία μου στην κατανάλωση και τη διασκέδαση χωρίς όριο.`,
+                scores: { autonomy: 55, relation: 15, peace: 20 },
+                chain: [
+                  {
+                    step: `ΚΡΙΚΟΣ 1 · ΑΜΕΣΗ ΠΡΑΞΗ`,
+                    title: `Εξάντληση των πόρων και λιμός`,
+                    body: `Μόλις αδειάζει το πουγκί, το σκηνικό του συμποσίου σβήνει. Ο λιμός στη χώρα απογυμνώνει τις σχέσεις συμφέροντος.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 2 · ΕΣΩΤΕΡΙΚΗ ΜΕΤΑΤΟΠΙΣΗ`,
+                    title: `Η ελευθερία μετατρέπεται σε εξάρτηση`,
+                    body: `Εκείνος που έφυγε για να μη «δουλεύει» στον πατέρα, καταλήγει να προσκολλάται σε έναν ξένο πολίτη που τον στέλνει στους χοίρους.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 3 · ΜΑΚΡΟΠΡΟΘΕΣΜΗ ΣΥΝΕΠΕΙΑ`,
+                    title: `Οδυνηρή απομυθοποίηση`,
+                    body: `«Καὶ οὐδεὶς ἐδίδου αὐτῷ» — αποκαλύπτεται ότι η επιφανειακή χαρά δεν διώχνει τη μοναξιά.`
+                  }
+                ],
+                counterfactual: `Αν είχε ανακόψει εγκαίρως τη σπατάλη, ίσως διατηρούσε μια εύθραυστη οικονομική ισορροπία, χωρίς όμως να θεραπεύσει τον δεσμό με τον πατέρα.`
+              },
+              {
+                key: `B`,
+                tone: `neutral`,
+                tag: `ΠΡΟΩΡΗ ΑΥΤΑΡΚΕΙΑ`,
+                title: `Συγκρατώ τα έξοδα και χτίζω μια αυτάρκη ζωή μακριά`,
+                desc: `Προσπαθώ να επιβιώσω έντιμα στη ξένη χώρα χωρίς να επιστρέψω στο σπίτι.`,
+                scores: { autonomy: 75, relation: 30, peace: 45 },
+                chain: [
+                  {
+                    step: `ΚΡΙΚΟΣ 1 · ΑΜΕΣΗ ΠΡΑΞΗ`,
+                    title: `Σταθερή διαχείριση χωρίς εξαθλίωση`,
+                    body: `Αποφεύγεται η υλική καταστροφή, αλλά η απόσταση από την πατρική εστία παγιώνεται.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 2 · ΕΣΩΤΕΡΙΚΗ ΜΕΤΑΤΟΠΙΣΗ`,
+                    title: `Η αυτάρκεια καλύπτει τη νοσταλγία`,
+                    body: `Η επιτυχία στη ξένη χώρα κρύβει την υπαρξιακή πείνα: ο άνθρωπος πιστεύει ότι δεν χρειάζεται συγχώρηση ή επιστροφή.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 3 · ΜΑΚΡΟΠΡΟΘΕΣΜΗ ΣΥΝΕΠΕΙΑ`,
+                    title: `Μόνιμη ξενιτιά της καρδιάς`,
+                    body: `Χωρίς την κρίση της έλλειψης, δεν γεννιέται η κίνηση της επιστροφής και η χαρά της υιοθεσίας παραμένει άγνωστη.`
+                  }
+                ],
+                counterfactual: `Παραδόξως, η απόλυτη οικονομική αποτυχία του ασώτου έγινε η αφορμή να ξυπνήσει η μνήμη του πατρικού σπιτιού.`
+              }
+            ]
+          },
+          {
+            id: `y3`,
+            shortTitle: `3. Φάτνη`,
+            sceneTag: `Σκηνικό: Φάτνη Χοίρων · Ξυλοκέρατα`,
+            title: `Το Αδιέξοδο και η Αφύπνιση της Μνήμης`,
+            context: `Δίπλα στα ξυλοκέρατα των χοίρων, ο νεότερος γιος αγγίζει τον πάτο της αποξένωσης. Κανείς δεν του δίνει τροφή. Τη στιγμή αυτή ανοίγουν δύο εσωτερικοί δρόμοι.`,
+            verse: `«Εἰς ἑαυτὸν δὲ ἐλθὼν εἶπε· πόσοι μίσθιοι τοῦ πατρός μου περισσεύουσιν ἄρτων, ἐγὼ δὲ λιμῷ ἀπόλλυμαι.» (Λουκ. 15,17)`,
+            choices: [
+              {
+                key: `A`,
+                tone: `risk`,
+                tag: `ΝΤΡΟΠΗ ΚΑΙ ΑΠΟΓΝΩΣΗ`,
+                title: `Παγιδεύομαι στην ενοχή και αρνούμαι να γυρίσω`,
+                desc: `Θεωρώ ότι το λάθος μου είναι αμετάκλητο και προτιμώ να κρυφτώ στη ντροπή μου.`,
+                scores: { autonomy: 15, relation: 10, peace: 10 },
+                chain: [
+                  {
+                    step: `ΚΡΙΚΟΣ 1 · ΑΜΕΣΗ ΠΡΑΞΗ`,
+                    title: `Ακινησία μπροστά στο αδιέξοδο`,
+                    body: `Η πείνα και η ντροπή καθηλώνουν τον νέο στη φάτνη· η απουσία ελπίδας τον εμποδίζει να κάνει το πρώτο βήμα.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 2 · ΕΣΩΤΕΡΙΚΗ ΜΕΤΑΤΟΠΙΣΗ`,
+                    title: `Αυτοτιμωρία αντί για μετάνοια`,
+                    body: `Η μεταμέλεια χωρίς εμπιστοσύνη στην αγάπη του πατέρα μετατρέπεται σε απόγνωση και αυτοαπόρριψη.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 3 · ΜΑΚΡΟΠΡΟΘΕΣΜΗ ΣΥΝΕΠΕΙΑ`,
+                    title: `Απώλεια στην «χώρα μακράν»`,
+                    body: `Παραμένει δέσμιος της πτώσης του, αγνοώντας ότι η πύλη του πατέρα είναι ήδη στραμμένη προς τον δρόμο της επιστροφής.`
+                  }
+                ],
+                counterfactual: `Η αληθινή μετάνοια διαφέρει από την ενοχική απόγνωση: δεν κοιτά μόνο το βάθος της πτώσης, αλλά θυμάται την καλοσύνη του πατέρα.`
+              },
+              {
+                key: `B`,
+                tone: `grace`,
+                tag: `ΜΕΤΑΝΟΙΑ ΚΑΙ ΕΠΙΣΤΡΟΦΗ`,
+                title: `«Ἀναστὰς πορεύσομαι» — Θυμάμαι το σπίτι και παίρνω τον δρόμο της επιστροφής`,
+                desc: `Αναγνωρίζω την πλάνη μου, δεν την εξωραΐζω και σηκώνομαι για να συναντήσω τον πατέρα.`,
+                scores: { autonomy: 60, relation: 75, peace: 68 },
+                chain: [
+                  {
+                    step: `ΚΡΙΚΟΣ 1 · ΑΜΕΣΗ ΠΡΑΞΗ`,
+                    title: `Εσωτερική αφύπνιση και έμπρακτο βήμα`,
+                    body: `Η μνήμη ενεργοποιείται μπροστά στα ξυλοκέρατα· η πρόθεση γίνεται απόφαση πορείας προς την πατρική αυλή.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 2 · ΕΣΩΤΕΡΙΚΗ ΜΕΤΑΤΟΠΙΣΗ`,
+                    title: `Αποδοχή της αλήθειας χωρίς δικαιολογίες`,
+                    body: `«Ἥμαρτον εἰς τὸν οὐρανὸν καὶ ἐνώπιόν σου» — η ειλικρινής παραδοχή σπάει το τείχος της αυταπάτης.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 3 · ΜΑΚΡΟΠΡΟΘΕΣΜΗ ΣΥΝΕΠΕΙΑ`,
+                    title: `Άνοιγμα στον ορίζοντα της συμφιλίωσης`,
+                    body: `Ο γιος βαδίζει ακόμη με φόβο μισθωτού, αλλά η κίνησή του συναντά την αναμονή του πατέρα.`
+                  }
+                ],
+                counterfactual: `Η κίνηση επιστροφής δεν είναι ακόμη το πλήρες τέλος: μένει να φανεί αν ο γιος θα αφήσει τον πατέρα να τον αγαπήσει ως υιό.`
+              }
+            ]
+          },
+          {
+            id: `y4`,
+            shortTitle: `4. Πύλη & Τράπεζα`,
+            sceneTag: `Σκηνικό: Πύλη · Δώρα & Αγία Τράπεζα`,
+            title: `Η Υποδοχή: Φόβος Μισθωτού ή Αποδοχή Υιοθεσίας`,
+            context: `Ενώ βρίσκεται ακόμη μακριά, ο πατέρας τον βλέπει, τρέχει και τον αγκαλιάζει πριν καν προφέρει όλη την απολογία του. Στην αυλή ετοιμάζονται στολή, δαχτυλίδι, υποδήματα και δείπνο.`,
+            verse: `«Ταχέως ἐξενέγκατε τὴν στολὴν τὴν πρώτην καὶ ἐνδύσατε αὐτόν...» (Λουκ. 15,22)`,
+            choices: [
+              {
+                key: `A`,
+                tone: `risk`,
+                tag: `ΕΠΙΜΟΝΗ ΣΤΗΝ ΑΝΤΑΠΟΔΟΣΗ`,
+                title: `Επιμένω να με δεχτεί μόνο ως υπηρέτη για να «ξεπληρώσω»`,
+                desc: `Δεν μπορώ να δεχτώ δώρο που δεν κέρδισα· ζητώ ποινή και καθεστώς μισθωτού.`,
+                scores: { autonomy: 40, relation: 45, peace: 38 },
+                chain: [
+                  {
+                    step: `ΚΡΙΚΟΣ 1 · ΑΜΕΣΗ ΠΡΑΞΗ`,
+                    title: `Αντίσταση στη χαρά της υποδοχής`,
+                    body: `Προσπαθεί να μετατρέψει την πατρική αγκαλιά σε συμβόλαιο εργασίας για να νιώσει ότι εξαγοράζει τη θέση του.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 2 · ΕΣΩΤΕΡΙΚΗ ΜΕΤΑΤΟΠΙΣΗ`,
+                    title: `Δυσπιστία στη δωρεάν αγάπη`,
+                    body: `Εξακολουθεί να μετρά τη σχέση με όρους ανταλλάγματος, μη επιτρέποντας στον εαυτό του να δεχτεί τη θεραπεία.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 3 · ΜΑΚΡΟΠΡΟΘΕΣΜΗ ΣΥΝΕΠΕΙΑ`,
+                    title: `Υπηρεσία χωρίς ελευθερία`,
+                    body: `Κινδυνεύει να γίνει ένας δεύτερος «εργάτης» στην αυλή, φοβισμένος μπροστά στον πατέρα αντί να χαίρεται ως παιδί.`
+                  }
+                ],
+                counterfactual: `Παρατηρήστε πως η άρνηση της χάριτος ενώνει παραδόξως τον φοβισμένο νεότερο με τον οργισμένο μεγαλύτερο αδελφό!`
+              },
+              {
+                key: `B`,
+                tone: `grace`,
+                tag: `ΑΠΟΔΟΧΗ ΤΗΣ ΧΑΡΙΤΟΣ`,
+                title: `Δέχομαι την αγκαλιά, τη στολή, το δαχτυλίδι και το δείπνο`,
+                desc: `Αφήνω τη λογική της τιμωρίας και εμπιστεύομαι τη φιλανθρωπία του πατέρα.`,
+                scores: { autonomy: 92, relation: 98, peace: 96 },
+                chain: [
+                  {
+                    step: `ΚΡΙΚΟΣ 1 · ΑΜΕΣΗ ΠΡΑΞΗ`,
+                    title: `Ένδυση με τα σύμβολα της νέας ζωής`,
+                    body: `Πρώτη στολή (Βάπτισμα), δαχτυλίδι (σφραγίδα Αγίου Πνεύματος &amp; υιοθεσία), υποδήματα (νέα πορεία) και συμμετοχή στο εορταστικό τραπέζι.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 2 · ΕΣΩΤΕΡΙΚΗ ΜΕΤΑΤΟΠΙΣΗ`,
+                    title: `Θεραπεία της ελευθερίας μέσα στην αγάπη`,
+                    body: `Η αληθινή ελευθερία δεν είναι η φυγή, αλλά η επιστροφή στον πατέρα που σέβεται, ανασταίνει και ξανακάνει υιό.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 3 · ΜΑΚΡΟΠΡΟΘΕΣΜΗ ΣΥΝΕΠΕΙΑ`,
+                    title: `Ευχαριστιακή κοινωνία`,
+                    body: `Ο πατέρας δεν αρκείται σε μια ψυχρή αμνηστία· τον προσκαλεί στο δείπνο, μεταμορφώνοντας την πείνα της φάτνης σε κοινωνία ζωής.`
+                  }
+                ],
+                counterfactual: `Εδώ κορυφώνεται το μυστήριο για τον νεότερο — κι όμως, την ίδια στιγμή, στην άδεια θέση της αυλής ξεκινά το δράμα του μεγαλύτερου αδελφού.`
+              }
+            ]
+          }
+        ]
+      },
+
+      elder: {
+        label: `Μεγαλύτερος Αδελφός`,
+        stations: [
+          {
+            id: `e1`,
+            shortTitle: `1. Αγρός`,
+            sceneTag: `Σκηνικό: Ο Αγρός της Καθημερινής Εργασίας`,
+            title: `Υπακοή Καθήκοντος ή Κοινωνία Σπιτιού`,
+            context: `Ενώ ο μικρότερος λείπει, ο μεγαλύτερος μένει κοντά στον πατέρα και εργάζεται αδιάκοπα στον αγρό. Όμως, πώς βιώνει εσωτερικά αυτή τη μόνιμη παρουσία;`,
+            verse: `«Ἰδοὺ τοσαῦτα ἔτη δουλεύω σοι καὶ οὐδέποτε ἐντολήν σου παρῆλθον.» (Λουκ. 15,29)`,
+            choices: [
+              {
+                key: `A`,
+                tone: `risk`,
+                tag: `ΤΥΠΙΚΗ ΔΟΥΛΕΙΑ`,
+                title: `Τηρώ κάθε εντολή ως εργάτης που περιμένει ανταμοιβή`,
+                desc: `Βλέπω την υπακοή ως συναλλαγή: δεν παραβαίνω κανέναν κανόνα, άρα δικαιούμαι προνόμια.`,
+                scores: { autonomy: 45, relation: 35, peace: 40 },
+                chain: [
+                  {
+                    step: `ΚΡΙΚΟΣ 1 · ΑΜΕΣΗ ΠΡΑΞΗ`,
+                    title: `Άψογη εξωτερική συνέπεια`,
+                    body: `Κανένα παράπτωμα, καμία σπατάλη· η παρουσία στον αγρό φαίνεται υποδειγματική.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 2 · ΕΣΩΤΕΡΙΚΗ ΜΕΤΑΤΟΠΙΣΗ`,
+                    title: `Αποξένωση μέσα στο ίδιο το σπίτι`,
+                    body: `Η λέξη «δουλεύω» φανερώνει ότι αισθάνεται δούλος και όχι υιός. Ζει στο σπίτι, αλλά η καρδιά του ζει σε νοητό υπολογισμό.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 3 · ΜΑΚΡΟΠΡΟΘΕΣΜΗ ΣΥΝΕΠΕΙΑ`,
+                    title: `Εύθραυστη αρετή έτοιμη για ρήξη`,
+                    body: `Μόλις φανεί η χάρη προς κάποιον άλλον, αυτή η τυπική υπακοή θα μετατραπεί σε πικρία και αγανάκτηση.`
+                  }
+                ],
+                counterfactual: `Η τραγωδία είναι αόρατη όσο ο μικρός λείπει· η επιστροφή του αδελφού απλώς φέρνει στην επιφάνεια ό,τι έκρυβε η καρδιά του μεγαλύτερου.`
+              },
+              {
+                key: `B`,
+                tone: `grace`,
+                tag: `ΚΟΙΝΩΝΙΑ ΥΙΟΥ`,
+                title: `Εργάζομαι με συνείδηση ότι «πάντα τὰ ἐμὰ σά ἐστιν»`,
+                desc: `Αναγνωρίζω ότι η ίδια η συμβίωση με τον πατέρα είναι ήδη το δώρο, όχι ο μισθός.`,
+                scores: { autonomy: 85, relation: 90, peace: 88 },
+                chain: [
+                  {
+                    step: `ΚΡΙΚΟΣ 1 · ΑΜΕΣΗ ΠΡΑΞΗ`,
+                    title: `Ελεύθερη συμμετοχή στη ζωή του σπιτιού`,
+                    body: `Η εργασία στον αγρό γίνεται φροντίδα για το κοινό σπίτι και όχι καταναγκαστική υπηρεσία.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 2 · ΕΣΩΤΕΡΙΚΗ ΜΕΤΑΤΟΠΙΣΗ`,
+                    title: `Εσωτερική πληρότητα χωρίς σύγκριση`,
+                    body: `Εκείνος που ξέρει ότι αγαπιέται, δεν φοβάται μήπως η αγάπη προς τον άλλον του στερήσει τη δική του αξία.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 3 · ΜΑΚΡΟΠΡΟΘΕΣΜΗ ΣΥΝΕΠΕΙΑ`,
+                    title: `Προετοιμασία για αληθινή αδελφοσύνη`,
+                    body: `Η καρδιά παραμένει ευρύχωρη και έτοιμη να υποδεχτεί τον χαμένο αδελφό χωρίς φθόνο.`
+                  }
+                ],
+                counterfactual: `Στην αφήγηση του Ευαγγελίου, ο μεγαλύτερος αδελφός παγιδεύεται στη λογική του «εργάτη» — γι' αυτό η γιορτή τον ξαφνιάζει εχθρικά.`
+              }
+            ]
+          },
+          {
+            id: `e2`,
+            shortTitle: `2. Μουσική & Οργή`,
+            sceneTag: `Σκηνικό: Έξω από την Πύλη · Συμφωνία & Χοροί`,
+            title: `Το Άκουσμα της Γιορτής`,
+            context: `Επιστρέφοντας από τον αγρό, ακούει μουσική και χορούς. Μαθαίνει από τον υπηρέτη ότι ο αδελφός του γύρισε υγιής και ο πατέρας έσφαξε τον σιτευτό μόσχο.`,
+            verse: `«Ὠργίσθη δὲ καὶ οὐκ ἤθελεν εἰσελθεῖν. ὁ οὖν πατὴρ αὐτοῦ ἐξελθὼν παρεκάλει αὐτόν.» (Λουκ. 15,28)`,
+            choices: [
+              {
+                key: `A`,
+                tone: `risk`,
+                tag: `ΟΡΓΗ ΚΑΙ ΑΠΟΚΛΕΙΣΜΟΣ`,
+                title: `Οργίζομαι και αρνούμαι να περάσω το κατώφλι`,
+                desc: `Μένω έξω από το σπίτι ως διαμαρτυρία για την ανισότιμη μεταχείριση.`,
+                scores: { autonomy: 35, relation: 15, peace: 15 },
+                chain: [
+                  {
+                    step: `ΚΡΙΚΟΣ 1 · ΑΜΕΣΗ ΠΡΑΞΗ`,
+                    title: `Αυτοαποκλεισμός από τη γιορτή`,
+                    body: `Κανείς δεν του έκλεισε την πόρτα· ο ίδιος μένει έξω, αναγκάζοντας τον πατέρα να βγει και πάλι από την πύλη για να τον παρακαλέσει.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 2 · ΕΣΩΤΕΡΙΚΗ ΜΕΤΑΤΟΠΙΣΗ`,
+                    title: `Η οργή τυφλώνει τη χαρά της επιστροφής`,
+                    body: `Αδυνατεί να δει ότι ένας νεκρός ανέζησε· βλέπει μόνο μια προσβολή της δικής του ηθικής τάξης.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 3 · ΜΑΚΡΟΠΡΟΘΕΣΜΗ ΣΥΝΕΠΕΙΑ`,
+                    title: `Μοναξιά στην ίδια του την αυλή`,
+                    body: `Ενώ μέσα τελείται η συμφιλίωση, έξω ο θυμός χτίζει μια νέα «χώρα μακράν», λίγα βήματα από το τραπέζι.`
+                  }
+                ],
+                counterfactual: `Η κένωση του πατέρα φανερώνεται διπλά: βγήκε έξω για τον άσωτο, βγαίνει έξω και για τον οργισμένο «δίκαιο».`
+              },
+              {
+                key: `B`,
+                tone: `grace`,
+                tag: `ΠΡΟΘΥΜΙΑ ΑΚΡΟΑΣΗΣ`,
+                title: `Πλησιάζω στην πύλη για να ακούσω τι συνέβη στον αδελφό μου`,
+                desc: `Παρά την απορία και τον αιφνιδιασμό, δεν επιτρέπω στον θυμό να κλείσει την πόρτα.`,
+                scores: { autonomy: 75, relation: 78, peace: 72 },
+                chain: [
+                  {
+                    step: `ΚΡΙΚΟΣ 1 · ΑΜΕΣΗ ΠΡΑΞΗ`,
+                    title: `Αναστολή της βιαστικής καταδίκης`,
+                    body: `Αντί για άρνηση εισόδου, ζητά να μάθει από τον πατέρα το νόημα της επιστροφής.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 2 · ΕΣΩΤΕΡΙΚΗ ΜΕΤΑΤΟΠΙΣΗ`,
+                    title: `Σύγκρουση μέσα του, αλλά ανοιχτή καρδιά`,
+                    body: `Δεν αρνείται τον κόπο του, μα αφήνει χώρο για το ερώτημα: τι αξίζει περισσότερο, ένα έθιμο ή ένας άνθρωπος;`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 3 · ΜΑΚΡΟΠΡΟΘΕΣΜΗ ΣΥΝΕΠΕΙΑ`,
+                    title: `Δυνατότητα κοινού διαλόγου`,
+                    body: `Παραμένει παρών στη στιγμή της συμφιλίωσης, έτοιμος να ανακαλύψει το μέτρο της πατρικής αγάπης.`
+                  }
+                ],
+                counterfactual: `Το να αναστείλει κανείς την οργή του είναι το πιο δύσκολο βήμα όταν νιώθει ότι αδικήθηκε από την επιείκεια προς τον άλλον.`
+              }
+            ]
+          },
+          {
+            id: `e3`,
+            shortTitle: `3. Κρίση στην Πύλη`,
+            sceneTag: `Σκηνικό: Διάλογος Πατέρα & Μεγαλύτερου Υιού`,
+            title: `Αυστηρή Δικαιοσύνη εναντίον Χάριτος`,
+            context: `Ο πατέρας βγαίνει έξω και τον παρακαλεί. Ο μεγαλύτερος ξεσπά: θυμίζει τα χρόνια του μόχθου του, το κατσίκι που δεν πήρε ποτέ για τους φίλους του, και αποκαλεί τον αδελφό του «ο υιός σου ούτος».`,
+            verse: `«Ὁ δὲ εἶπεν αὐτῷ· τέκνον, σὺ πάντοτε μετ’ ἐμοῦ εἶ, καὶ πάντα τὰ ἐμὰ σά ἐστιν.» (Λουκ. 15,31)`,
+            choices: [
+              {
+                key: `A`,
+                tone: `risk`,
+                tag: `ΑΠΑΙΤΗΣΗ ΑΥΣΤΗΡΗΣ ΔΙΚΑΙΟΣΥΝΗΣ`,
+                title: `Επιμένω: «Έκαστος πρέπει να παίρνει ό,τι του αξίζει»`,
+                desc: `Η ισονομία απαιτεί συνέπειες και τιμωρία, όχι γιορτή για εκείνον που κατέστρεψε την περιουσία.`,
+                scores: { autonomy: 50, relation: 12, peace: 18 },
+                chain: [
+                  {
+                    step: `ΚΡΙΚΟΣ 1 · ΑΜΕΣΗ ΠΡΑΞΗ`,
+                    title: `Άρνηση της συγγένειας («ὁ υἱός σου οὗτος»)`,
+                    body: `Δεν τον λέει «αδελφό μου», αλλά τον ρίχνει στον πατέρα («αυτός ο γιος σου»), κόβοντας τον αδελφικό δεσμό.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 2 · ΕΣΩΤΕΡΙΚΗ ΜΕΤΑΤΟΠΙΣΗ`,
+                    title: `Εγωκεντρική ηθική και ζήλια`,
+                    body: `Η δικαιοσύνη χωρίς αγάπη μετατρέπεται σε σκληρότητα: θεωρεί δικό του κεκτημένο την αγάπη του πατέρα και δυσανασχετεί με τη σωτηρία του άλλου.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 3 · ΜΑΚΡΟΠΡΟΘΕΣΜΗ ΣΥΝΕΠΕΙΑ`,
+                    title: `Η θλίψη του αυτοδικαιωμένου`,
+                    body: `Ζητά ένα «κατσίκι» για τους δικούς του φίλους χωριστά από τον πατέρα, αποδεικνύοντας ότι κι εκείνος ποθούσε μια γιορτή χωρίς τον πατέρα.`
+                  }
+                ],
+                counterfactual: `Ακριβώς εδώ η παραβολή αποδομεί το στερεότυπο του «καλού παιδιού»: η ανυπακοή της σπατάλης και η ψυχρότητα της αυτάρκειας πάσχουν από την ίδια έλλειψη αγάπης.`
+              },
+              {
+                key: `B`,
+                tone: `grace`,
+                tag: `ΑΝΑΓΝΩΡΙΣΗ ΤΗΣ ΧΑΡΙΤΟΣ`,
+                title: `Ακούω τη φράση του πατέρα: «Ὁ ἀδελφός σου οὗτος νεκρὸς ἦν»`,
+                desc: `Κατανοώ ότι η ανάσταση ενός προσώπου δεν μετριέται με λογιστικούς κανόνες.`,
+                scores: { autonomy: 88, relation: 92, peace: 90 },
+                chain: [
+                  {
+                    step: `ΚΡΙΚΟΣ 1 · ΑΜΕΣΗ ΠΡΑΞΗ`,
+                    title: `Μετάβαση από το «υιός σου» στο «αδελφός μου»`,
+                    body: `Η υπενθύμιση του πατέρα «ο αδελφός σου» αποκαθιστά τη χαμένη σχέση ανάμεσα στα δύο παιδιά.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 2 · ΕΣΩΤΕΡΙΚΗ ΜΕΤΑΤΟΠΙΣΗ`,
+                    title: `Υπέρβαση της δικαιοσύνης του ανταλλάγματος`,
+                    body: `Ανακαλύπτει ότι τα αγαθά της αγάπης δεν εξαντλούνται όταν μοιράζονται: «πάντα τα εμά σα εστιν».`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 3 · ΜΑΚΡΟΠΡΟΘΕΣΜΗ ΣΥΝΕΠΕΙΑ`,
+                    title: `Ελευθερία από τον φθόνο`,
+                    body: `Μετατρέπεται από αγέλαστο επιτηρητή της τάξης σε συνδαιτυμόνα της χαράς.`
+                  }
+                ],
+                counterfactual: `Η φράση του πατέρα δεν αναιρεί την αρετή του μεγαλύτερου· την καλεί να ωριμάσει σε αγάπη.`
+              }
+            ]
+          },
+          {
+            id: `e4`,
+            shortTitle: `4. Άδεια Θέση`,
+            sceneTag: `Σκηνικό: Η Άδεια Θέση στο Δείπνο`,
+            title: `Το Ανοιχτό Τέλος της Παραβολής`,
+            context: `Το Ευαγγέλιο τελειώνει απότομα: δεν λέει αν ο μεγαλύτερος αδελφός μπήκε τελικά στη γιορτή ή έμεινε στην αυλή. Η άδεια θέση στο τραπέζι απευθύνεται στον κάθε ακροατή.`,
+            verse: `«Εὐφρανθῆναι δὲ καὶ χαρῆναι ἔδει, ὅτι ὁ ἀδελφός σου οὗτος νεκρὸς ἦν καὶ ἀνέζησε.» (Λουκ. 15,32)`,
+            choices: [
+              {
+                key: `A`,
+                tone: `risk`,
+                tag: `ΠΑΡΑΜΟΝΗ ΕΞΩ ΑΠΟ ΤΗ ΓΙΟΡΤΗ`,
+                title: `Μένω έξω στην αυλή — δεν συμβιβάζομαι με αυτή τη «δικαιοσύνη»`,
+                desc: `Κρατώ την ηθική μου υπεροχή, αρνούμενος να καθίσω στο ίδιο τραπέζι με τον αδελφό μου.`,
+                scores: { autonomy: 30, relation: 10, peace: 12 },
+                chain: [
+                  {
+                    step: `ΚΡΙΚΟΣ 1 · ΑΜΕΣΗ ΠΡΑΞΗ`,
+                    title: `Η θέση στο δείπνο μένει κενή`,
+                    body: `Η γιορτή συνεχίζεται μέσα, μα ο μεγαλύτερος αποχωρεί ψυχικά από την κοινή τράπεζα.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 2 · ΕΣΩΤΕΡΙΚΗ ΜΕΤΑΤΟΠΙΣΗ`,
+                    title: `Η τραγωδία του άκαμπτου «δικαίου»`,
+                    body: `Ενώ ο νεότερος θεραπεύτηκε από την πτώση του, ο μεγαλύτερος εγκλωβίζεται στην αυτάρκεια της αρετής του.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 3 · ΜΑΚΡΟΠΡΟΘΕΣΜΗ ΣΥΝΕΠΕΙΑ`,
+                    title: `Αποξένωση δίπλα στην πηγή της χαράς`,
+                    body: `Το μεγαλύτερο εμπόδιο για τη χάρη δεν αποδείχτηκε η αδυναμία του ασώτου, αλλά η σκληρότητα της καρδιάς που δεν συγχωρεί.`
+                  }
+                ],
+                counterfactual: `Αυτό το ενδεχόμενο μένει ανοιχτό στην παραβολή ως προειδοποίηση προς κάθε ακροατή που βλέπει τη θρησκεία ή την ηθική ως ανωτερότητα έναντι των άλλων.`
+              },
+              {
+                key: `B`,
+                tone: `grace`,
+                tag: `ΕΙΣΟΔΟΣ ΣΤΟ ΣΥΜΠΟΣΙΟ`,
+                title: `Αφήνω τον εγωκεντρισμό και μπαίνω στη χαρά της συμφιλίωσης`,
+                desc: `Αποδέχομαι τον αδελφό μου και κάθομαι μαζί του στο τραπέζι του πατέρα.`,
+                scores: { autonomy: 92, relation: 98, peace: 95 },
+                chain: [
+                  {
+                    step: `ΚΡΙΚΟΣ 1 · ΑΜΕΣΗ ΠΡΑΞΗ`,
+                    title: `Η άδεια θέση πληρώνεται`,
+                    body: `Και οι δύο γιοι, ο καθένας από τον δικό του δρόμο, βρίσκονται πλέον μαζί στην κοινή ευχαριστιακή τράπεζα.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 2 · ΕΣΩΤΕΡΙΚΗ ΜΕΤΑΤΟΠΙΣΗ`,
+                    title: `Θεραπεία της ψυχρής υπακοής`,
+                    body: `Ο μεγαλύτερος μαθαίνει ότι η αληθινή δικαιοσύνη του πατέρα είναι η αγάπη που ανασταίνει τον πεσμένο.`
+                  },
+                  {
+                    step: `ΚΡΙΚΟΣ 3 · ΜΑΚΡΟΠΡΟΘΕΣΜΗ ΣΥΝΕΠΕΙΑ`,
+                    title: `Ολοκλήρωση της οικογένειας`,
+                    body: `Η Εκκλησία φανερώνεται όχι ως δικαστήριο που ξεχωρίζει αθώους και ενόχους, αλλά ως θεραπευτήριο όπου όλοι καλούνται σε κοινή ζωή.`
+                  }
+                ],
+                counterfactual: `Η απάντηση σε αυτόν τον τελευταίο κόμβο δεν γράφτηκε στο κείμενο του Λουκά, γιατί καλείται να τη δώσει ο ίδιος ο μαθητής με τη στάση του.`
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    const COURT_CASES = [
+      {
+        id: `c1`,
+        title: `Αξίωμα 1: «Ελευθερία σημαίνει να κόβω κάθε εξάρτηση»`,
+        prosecutionTitle: `Λογική της Αυτόνομης Φυγής`,
+        prosecutionText: `Κάθε άνθρωπος έχει δικαίωμα να διεκδικήσει το μερίδιό του και να ζήσει χωρίς κανόνες, προσδοκίες ή πατρικό έλεγχο, ακόμα κι αν διαρρήξει τις σχέσεις του.`,
+        defenseTitle: `Κριτική της Υπαρξιακής Σχέσης`,
+        defenseText: `Η ελευθερία χωρίς σχέση οδηγεί τον νεότερο από την αυλή στη φάτνη. Όταν κόβεις τη ρίζα, καταλήγεις εξαρτημένος από εφήμερες απολαύσεις και ξένους κυρίους.`,
+        verdicts: [`Μονόπλευρη αυτονομία`, `Ελευθερία εντός σχέσης`, `Χρειάζεται διάκριση ορίων`]
+      },
+      {
+        id: `c2`,
+        title: `Αξίωμα 2: «Ο πατέρας αδίκησε τον μεγαλύτερο υιό»`,
+        prosecutionTitle: `Κατηγορία (Αυστηρή Δικαιοσύνη)`,
+        prosecutionText: `Αν ο άσωτος που σπατάλησε τα πάντα παίρνει δαχτυλίδι, στολή και γιορτή χωρίς τιμωρία, τότε η υπακοή και η συνέπεια του μεγαλύτερου αδελφού ακυρώνονται.`,
+        defenseTitle: `Υπεράσπιση (Λογική της Χάριτος)`,
+        defenseText: `Ο μεγαλύτερος δεν στερήθηκε τίποτα («πάντα τα εμά σα εστιν»). Η χαρά για την ανάσταση ενός χαμένου αδελφού δεν αφαιρεί αξία από τον πιστό· θεραπεύει όλο το σπίτι.`,
+        verdicts: [`Δίκαιη η διαμαρτυρία`, `Η χάρη υπερβαίνει το μέτρο`, `Δικαιοσύνη με έλεος`]
+      },
+      {
+        id: `c3`,
+        title: `Αξίωμα 3: «Η συγχώρηση απαιτεί πρώτα απόδειξη εξόφλησης»`,
+        prosecutionTitle: `Συναλλακτικό Δίκαιο`,
+        prosecutionText: `Για να επιστρέψει κάποιος στη θέση του υιού, πρέπει πρώτα να εργαστεί ως μισθωτός και να αποδείξει με κόπο ότι αξίζει τη δεύτερη ευκαιρία.`,
+        defenseTitle: `Ευαγγελική Ανατροπή`,
+        defenseText: `Ο πατέρας δεν περιμένει έργα εξόφλησης· τρέχει στην πύλη και δίνει τη στολή και το δαχτυλίδι πριν καν μιλήσει ο γιος για μισθωτούς. Η αγάπη προηγείται και γεννά τη νέα πορεία.`,
+        verdicts: [`Πρώτα εξόφληση`, `Πρώτα η χάρη που ανασταίνει`, `Ευθύνη μετά τη συγχώρηση`]
+      }
+    ];
+
+    const FIVE_GIFTS = [
+      {
+        id: `robe`,
+        title: `Η Πρώτη Στολή`,
+        badge: `Μυστήριο Βαπτίσματος`,
+        short: `Ένδυση του Χριστού`,
+        detail: `Στην πατερική ερμηνεία, η πρώτη στολή δεν είναι απλώς καινούριο ρούχο μετά τα κουρέλια της ξενιτιάς· συμβολίζει το Βάπτισμα, κατά το οποίο ο άνθρωπος αποθέτει τη φθορά και ενδύεται τον Χριστό.`
+      },
+      {
+        id: `ring`,
+        title: `Το Δαχτυλίδι`,
+        badge: `Άγιο Πνεύμα & Υιοθεσία`,
+        short: `Αποκατάσταση αξίας`,
+        detail: `Το δαχτυλίδι στο χέρι του γιου φανερώνει τη σφραγίδα του Αγίου Πνεύματος και την πλήρη αποκατάσταση της υιοθεσίας: ο επιστρέφων δεν αντιμετωπίζεται ως δούλος, αλλά ως κληρονόμος.`
+      },
+      {
+        id: `sandals`,
+        title: `Τα Υποδήματα`,
+        badge: `Νέα Πορεία Ζωής`,
+        short: `Σταθερό βάδισμα`,
+        detail: `Οι δούλοι περπατούσαν ξυπόλυτοι. Τα υποδήματα μαρτυρούν την ελευθερία του παιδιού και συμβολίζουν τη νέα, σταθερή πορεία του ανθρώπου στον δρόμο του Θεού.`
+      },
+      {
+        id: `calf`,
+        title: `Ο Μόσχος ο Σιτευτός`,
+        badge: `Θυσία του Χριστού`,
+        short: `Σταυρική προσφορά`,
+        detail: `Στη σκηνική και πατερική παράδοση, η θυσία του σιτευτού μόσχου συνδέεται ερμηνευτικά με τον Χριστό, ο οποίος θυσιάζεται για τη σωτηρία και την ανακαίνιση του ανθρώπου.`
+      },
+      {
+        id: `banquet`,
+        title: `Το Δείπνο (Άρτος & Οίνος)`,
+        badge: `Θεία Ευχαριστία`,
+        short: `Κοινωνία, όχι αμνηστία`,
+        detail: `Ο πατέρας δεν αρκείται σε μια τυπική συγχώρηση στην αυλή, αλλά καλεί στο κοινό τραπέζι. Το εορταστικό δείπνο παραπέμπει στη Θεία Ευχαριστία, την κορυφαία κοινωνία με τον Χριστό.`
+      }
+    ];
+
+    const WORD_BANK = [`Θεό`, `μετάνοια`, `Βάπτισμα`, `Αγίου Πνεύματος`, `πορεία`, `Χριστού`, `Ευχαριστία`];
+    const SYNTHESIS_ANSWERS = [`Θεό`, `μετάνοια`, `Βάπτισμα`, `Αγίου Πνεύματος`, `πορεία`, `Χριστού`, `Ευχαριστία`];
+
+    const VOTE_LABELS = {
+      A: `A · Απόφαση φυγής & επιστροφής του νεότερου υιού`,
+      B: `B · Αγκαλιά, δώρα & ευχαριστιακό δείπνο του πατέρα`,
+      C: `C · Ανοιχτή πύλη & στάση του μεγαλύτερου αδελφού`
+    };
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+
+    const DEFAULT_STATE = {
+      activePerspective: `younger`,
+      activeStationIndex: { younger: 0, elder: 0 },
+      choices: { younger: [null, null, null, null], elder: [null, null, null, null] },
+      preVote: null,
+      preJustification: ``,
+      postVote: null,
+      postJustification: ``,
+      verdicts: { c1: null, c2: null, c3: null },
+      activeGiftId: `robe`,
+      synthesis: [` `, ` `, ` `, ` `, ` `, ` `, ` `],
+      reflect1: ``,
+      reflect2: ``,
+      reflect3: ``
+    };
+
+    let appState = cloneState(DEFAULT_STATE);
+    let trajectoryChartInstance = null;
+
+    function cloneState(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    async function persistState() {
+      const indicator = document.getElementById(`save-indicator`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (indicator) indicator.textContent = `Αποθηκεύτηκε στη συνεδρία σου.`;
+        } catch (err) {
+          if (indicator) indicator.textContent = `Ενεργή τοπική προβολή.`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE HANDLERS (Hoisted function declarations)
+    // =========================================================================
+
+    function setPreVote(choice) {
+      appState.preVote = choice;
+      renderVotes();
+      renderSummaryTable();
+      persistState();
+    }
+
+    function setPostVote(choice) {
+      appState.postVote = choice;
+      renderVotes();
+      renderSummaryTable();
+      persistState();
+    }
+
+    function updateTextField(key, value) {
+      appState[key] = value;
+      persistState();
+    }
+
+    function switchPerspective(perspective) {
+      if (perspective !== `younger` && perspective !== `elder`) return;
+      appState.activePerspective = perspective;
+      renderPerspectiveBar();
+      renderDecisionTreeSVG();
+      renderStationWorkspace();
+      renderTrajectoryChart();
+      persistState();
+    }
+
+    function selectStation(index) {
+      const p = appState.activePerspective;
+      if (index < 0 || index > 3) return;
+      appState.activeStationIndex[p] = index;
+      renderDecisionTreeSVG();
+      renderStationWorkspace();
+      persistState();
+    }
+
+    function stepStation(delta) {
+      const p = appState.activePerspective;
+      const next = appState.activeStationIndex[p] + delta;
+      if (next >= 0 && next <= 3) {
+        selectStation(next);
+      } else if (delta > 0 && next > 3) {
+        const other = p === `younger` ? `elder` : `younger`;
+        switchPerspective(other);
+      }
+    }
+
+    function makeChoice(choiceKey) {
+      const p = appState.activePerspective;
+      const idx = appState.activeStationIndex[p];
+      appState.choices[p][idx] = choiceKey;
+      renderPerspectiveBar();
+      renderDecisionTreeSVG();
+      renderStationWorkspace();
+      renderTrajectoryChart();
+      renderSummaryTable();
+      persistState();
+    }
+
+    function setVerdict(caseId, verdictText) {
+      appState.verdicts[caseId] = verdictText;
+      renderCourtCases();
+      persistState();
+    }
+
+    function selectGift(giftId) {
+      appState.activeGiftId = giftId;
+      renderGifts();
+      persistState();
+    }
+
+    function updateSynthesis(slotIdx, value) {
+      appState.synthesis[slotIdx] = value;
+      const sel = document.getElementById(`syn-` + slotIdx);
+      if (sel) {
+        sel.classList.remove(`is-correct`, `is-wrong`);
+      }
+      persistState();
+    }
+
+    function checkSynthesis() {
+      let correctCount = 0;
+      for (let i = 0; i < SYNTHESIS_ANSWERS.length; i++) {
+        const sel = document.getElementById(`syn-` + i);
+        if (!sel) continue;
+        sel.classList.remove(`is-correct`, `is-wrong`);
+        if (appState.synthesis[i] === SYNTHESIS_ANSWERS[i]) {
+          sel.classList.add(`is-correct`);
+          correctCount++;
+        } else {
+          sel.classList.add(`is-wrong`);
+        }
+      }
+      const fb = document.getElementById(`synthesis-feedback`);
+      if (!fb) return;
+      if (correctCount === SYNTHESIS_ANSWERS.length) {
+        fb.className = `status-note`;
+        fb.textContent = `Άριστη σύνθεση (7/7): συνέδεσες με ακρίβεια τα σκηνικά σύμβολα με τη μυστηριακή και πατερική ερμηνεία.`;
+      } else {
+        fb.className = `error-note`;
+        fb.textContent = `Ολοκληρώθηκαν σωστά ` + correctCount + ` από 7 όροι. Έλεγξε τα επισημασμένα πεδία με βάση τα πέντε δώρα παραπάνω.`;
+      }
+    }
+
+    function exportReflection() {
+      const lines = [
+        `ΦΥΛΛΟ ΕΡΓΑΣΙΑΣ · Ο ΑΣΩΤΟΣ ΥΙΟΣ (ΛΟΥΚ. 15,11-32)`,
+        `====================================================`,
+        ``,
+        `1. ΑΡΧΙΚΗ ΨΗΦΟΦΟΡΙΑ (ΠΡΙΝ): ` + (appState.preVote ? VOTE_LABELS[appState.preVote] : `Δεν επιλέχθηκε`),
+        `Αιτιολόγηση: ` + (appState.preJustification || `-`),
+        ``,
+        `2. ΔΕΝΤΡΟ ΑΠΟΦΑΣΕΩΝ — ΝΕΟΤΕΡΟΣ ΥΙΟΣ:`
+      ];
+      SCENARIOS.younger.stations.forEach(function (st, i) {
+        const picked = appState.choices.younger[i];
+        const ch = st.choices.find(function (c) { return c.key === picked; });
+        lines.push(`- ` + st.title + `: ` + (ch ? ch.title : `Χωρίς επιλογή`));
+      });
+      lines.push(``);
+      lines.push(`3. ΔΕΝΤΡΟ ΑΠΟΦΑΣΕΩΝ — ΜΕΓΑΛΥΤΕΡΟΣ ΑΔΕΛΦΟΣ:`);
+      SCENARIOS.elder.stations.forEach(function (st, i) {
+        const picked = appState.choices.elder[i];
+        const ch = st.choices.find(function (c) { return c.key === picked; });
+        lines.push(`- ` + st.title + `: ` + (ch ? ch.title : `Χωρίς επιλογή`));
+      });
+      lines.push(``);
+      lines.push(`4. ΔΙΚΑΣΤΗΡΙΟ ΕΝΝΟΙΩΝ:`);
+      COURT_CASES.forEach(function (cc) {
+        lines.push(`- ` + cc.title + ` -> ` + (appState.verdicts[cc.id] || `Εκκρεμεί`));
+      });
+      lines.push(``);
+      lines.push(`5. ΚΛΙΜΑΚΩΤΟΣ ΑΝΑΣΤΟΧΑΣΜΟΣ:`);
+      lines.push(`- Επίπεδο 1 (Βιωματικό): ` + (appState.reflect1 || `-`));
+      lines.push(`- Επίπεδο 2 (Φιλοσοφικό): ` + (appState.reflect2 || `-`));
+      lines.push(`- Επίπεδο 3 (Θεολογικό): ` + (appState.reflect3 || `-`));
+      lines.push(``);
+      lines.push(`6. ΤΕΛΙΚΗ ΨΗΦΟΦΟΡΙΑ (ΜΕΤΑ): ` + (appState.postVote ? VOTE_LABELS[appState.postVote] : `Δεν επιλέχθηκε`));
+      lines.push(`Αιτιολόγηση μεταβολής/διατήρησης: ` + (appState.postJustification || `-`));
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `asotos-uios-ergasia.txt`
+        });
+      }
+    }
+
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Πάτησε ξανά για επιβεβαίωση επαναφοράς`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" style="width:18px;height:18px;" aria-hidden="true"></i><span>Επαναφορά διαδρομής</span>`;
+      appState = cloneState(DEFAULT_STATE);
+      renderAll();
+      persistState();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function renderVotes() {
+      [`A`, `B`, `C`].forEach(function (letter) {
+        const preBtn = document.getElementById(`pre-vote-` + letter);
+        if (preBtn) {
+          preBtn.classList.toggle(`is-selected`, appState.preVote === letter);
+        }
+        const postBtn = document.getElementById(`post-vote-` + letter);
+        if (postBtn) {
+          postBtn.classList.toggle(`is-selected`, appState.postVote === letter);
+        }
+      });
+
+      const preStatus = document.getElementById(`pre-vote-status`);
+      if (preStatus) {
+        preStatus.textContent = appState.preVote
+          ? `Καταγράφηκε αρχική επιλογή: ` + VOTE_LABELS[appState.preVote]
+          : `Επίλεξε A, B ή C πριν ξεκινήσεις τη διαδρομή.`;
+      }
+
+      const preArea = document.getElementById(`pre-justification`);
+      if (preArea && preArea.value !== appState.preJustification) preArea.value = appState.preJustification;
+
+      const postArea = document.getElementById(`post-justification`);
+      if (postArea && postArea.value !== appState.postJustification) postArea.value = appState.postJustification;
+
+      [`reflect1`, `reflect2`, `reflect3`].forEach(function (key, i) {
+        const el = document.getElementById(`reflect-` + (i + 1));
+        if (el && el.value !== appState[key]) el.value = appState[key];
+      });
+    }
+
+    function renderPerspectiveBar() {
+      const p = appState.activePerspective;
+      const tabY = document.getElementById(`tab-younger`);
+      const tabE = document.getElementById(`tab-elder`);
+      if (tabY) {
+        tabY.classList.toggle(`is-active`, p === `younger`);
+        tabY.setAttribute(`aria-selected`, p === `younger` ? `true` : `false`);
+      }
+      if (tabE) {
+        tabE.classList.toggle(`is-active`, p === `elder`);
+        tabE.setAttribute(`aria-selected`, p === `elder` ? `true` : `false`);
+      }
+
+      const doneY = appState.choices.younger.filter(Boolean).length;
+      const doneE = appState.choices.elder.filter(Boolean).length;
+      const badgeY = document.getElementById(`progress-younger-badge`);
+      const badgeE = document.getElementById(`progress-elder-badge`);
+      if (badgeY) badgeY.textContent = `Νεότερος: ` + doneY + `/4 στάσεις`;
+      if (badgeE) badgeE.textContent = `Μεγαλύτερος: ` + doneE + `/4 στάσεις`;
+
+      const mapTitle = document.getElementById(`tree-map-title`);
+      if (mapTitle) {
+        mapTitle.textContent = `Χάρτης Διακλαδώσεων — ` + SCENARIOS[p].label;
+      }
+    }
+
+    function renderDecisionTreeSVG() {
+      const svg = document.getElementById(`decision-tree-svg`);
+      if (!svg) return;
+
+      const p = appState.activePerspective;
+      const stations = SCENARIOS[p].stations;
+      const activeIdx = appState.activeStationIndex[p];
+      const pickedArr = appState.choices[p];
+
+      const cPrimary = getCssToken(`--primary`);
+      const cTertiary = getCssToken(`--tertiary`);
+      const cTertiaryBg = getCssToken(`--tertiary-container`);
+      const cError = getCssToken(`--error`);
+      const cErrorBg = getCssToken(`--error-container`);
+      const cSurface = getCssToken(`--background`);
+      const cSurfaceLow = getCssToken(`--surface-container-low`);
+      const cInk = getCssToken(`--on-surface`);
+      const cInkVar = getCssToken(`--on-surface-variant`);
+      const cOutline = getCssToken(`--outline-variant`);
+      const cBrass = getCssToken(`--secondary`);
+
+      const colX = [115, 345, 575, 805];
+      const hubY = 130;
+      const topY = 58;
+      const botY = 202;
+
+      let svgHtml = ``;
+
+      // Connecting trunk and branch lines
+      for (let i = 0; i < 4; i++) {
+        const x = colX[i];
+        const chA = stations[i].choices[0];
+        const chB = stations[i].choices[1];
+        const picked = pickedArr[i];
+
+        // Link from previous hub
+        if (i > 0) {
+          const prevX = colX[i - 1];
+          const prevPicked = pickedArr[i - 1];
+          const prevColor = prevPicked ? cBrass : cOutline;
+          const prevWidth = prevPicked ? 2.5 : 1.5;
+          svgHtml += `<line x1="${prevX + 64}" y1="${hubY}" x2="${x - 64}" y2="${hubY}" stroke="${prevColor}" stroke-width="${prevWidth}" stroke-dasharray="${prevPicked ? '' : '4 4'}" />`;
+        }
+
+        // Curved connectors from station hub to Choice A (top) and Choice B (bottom)
+        const strokeA = picked === `A` ? (chA.tone === `grace` ? cTertiary : chA.tone === `risk` ? cError : cPrimary) : cOutline;
+        const strokeB = picked === `B` ? (chB.tone === `grace` ? cTertiary : chB.tone === `risk` ? cError : cPrimary) : cOutline;
+
+        svgHtml += `<path d="M ${x} ${hubY - 18} C ${x} ${hubY - 45}, ${x} ${topY + 28}, ${x} ${topY + 20}" fill="none" stroke="${strokeA}" stroke-width="${picked === 'A' ? 3 : 1.5}" />`;
+        svgHtml += `<path d="M ${x} ${hubY + 18} C ${x} ${hubY + 45}, ${x} ${botY - 28}, ${x} ${botY - 20}" fill="none" stroke="${strokeB}" stroke-width="${picked === 'B' ? 3 : 1.5}" />`;
+
+        // Choice A mini badge
+        const bgA = picked === `A` ? (chA.tone === `grace` ? cTertiaryBg : chA.tone === `risk` ? cErrorBg : cSurfaceLow) : cSurface;
+        svgHtml += `
+          <g class="tree-node-btn" onclick="selectStation(${i})" role="button" tabindex="0" aria-label="Σταθμός ${i + 1} Επιλογή A">
+            <rect x="${x - 78}" y="${topY - 20}" width="156" height="40" rx="8" fill="${bgA}" stroke="${strokeA}" stroke-width="${picked === 'A' ? 2 : 1}" />
+            <text x="${x}" y="${topY - 4}" text-anchor="middle" font-size="10" font-weight="700" fill="${picked === 'A' ? strokeA : cInkVar}">ΕΠΙΛΟΓΗ A</text>
+            <text x="${x}" y="${topY + 11}" text-anchor="middle" font-size="11" font-weight="600" fill="${cInk}">${escapeXml(truncateLabel(chA.tag, 22))}</text>
+          </g>
+        `;
+
+        // Choice B mini badge
+        const bgB = picked === `B` ? (chB.tone === `grace` ? cTertiaryBg : chB.tone === `risk` ? cErrorBg : cSurfaceLow) : cSurface;
+        svgHtml += `
+          <g class="tree-node-btn" onclick="selectStation(${i})" role="button" tabindex="0" aria-label="Σταθμός ${i + 1} Επιλογή B">
+            <rect x="${x - 78}" y="${botY - 20}" width="156" height="40" rx="8" fill="${bgB}" stroke="${strokeB}" stroke-width="${picked === 'B' ? 2 : 1}" />
+            <text x="${x}" y="${botY - 4}" text-anchor="middle" font-size="10" font-weight="700" fill="${picked === 'B' ? strokeB : cInkVar}">ΕΠΙΛΟΓΗ B</text>
+            <text x="${x}" y="${botY + 11}" text-anchor="middle" font-size="11" font-weight="600" fill="${cInk}">${escapeXml(truncateLabel(chB.tag, 22))}</text>
+          </g>
+        `;
+
+        // Station Hub Node
+        const isCurrent = i === activeIdx;
+        const hubFill = isCurrent ? cPrimary : (picked ? cSurfaceLow : cSurface);
+        const hubStroke = isCurrent ? cPrimary : (picked ? cBrass : cOutline);
+        const hubText = isCurrent ? getCssToken(`--on-primary`) : cInk;
+
+        svgHtml += `
+          <g class="tree-node-btn" onclick="selectStation(${i})" role="button" tabindex="0" aria-label="Μετάβαση στον σταθμό ${i + 1}: ${escapeXml(stations[i].shortTitle)}">
+            <rect x="${x - 64}" y="${hubY - 19}" width="128" height="38" rx="19" fill="${hubFill}" stroke="${hubStroke}" stroke-width="${isCurrent ? 2.5 : 1.5}" />
+            <text x="${x}" y="${hubY + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="${hubText}">${escapeXml(stations[i].shortTitle)}</text>
+          </g>
+        `;
+      }
+
+      svg.innerHTML = svgHtml;
+    }
+
+    function truncateLabel(str, max) {
+      return str.length > max ? str.slice(0, max - 1) + `…` : str;
+    }
+
+    function escapeXml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function renderStationWorkspace() {
+      const p = appState.activePerspective;
+      const stations = SCENARIOS[p].stations;
+      const idx = appState.activeStationIndex[p];
+      const st = stations[idx];
+      const picked = appState.choices[p][idx];
+
+      // Station pills
+      const pillsWrap = document.getElementById(`station-nav-pills`);
+      if (pillsWrap) {
+        pillsWrap.innerHTML = stations.map(function (item, i) {
+          const isCurr = i === idx;
+          const isDone = Boolean(appState.choices[p][i]);
+          const cls = `station-pill` + (isCurr ? ` is-current` : ``) + (isDone ? ` is-done` : ``);
+          return `<button type="button" class="${cls}" onclick="selectStation(${i})">${item.shortTitle}</button>`;
+        }).join(``);
+      }
+
+      const tagEl = document.getElementById(`station-scene-tag`);
+      const counterEl = document.getElementById(`station-step-counter`);
+      const titleEl = document.getElementById(`station-title`);
+      const contextEl = document.getElementById(`station-context`);
+      const verseEl = document.getElementById(`station-verse`);
+      if (tagEl) tagEl.textContent = st.sceneTag;
+      if (counterEl) counterEl.textContent = `Σταθμός ` + (idx + 1) + ` από 4`;
+      if (titleEl) titleEl.textContent = st.title;
+      if (contextEl) contextEl.textContent = st.context;
+      if (verseEl) verseEl.textContent = st.verse;
+
+      const choicesWrap = document.getElementById(`station-choices`);
+      if (choicesWrap) {
+        choicesWrap.innerHTML = st.choices.map(function (c) {
+          let activeCls = ``;
+          if (picked === c.key) {
+            activeCls = c.tone === `grace` ? ` is-picked-grace` : c.tone === `risk` ? ` is-picked-risk` : ` is-picked-neutral`;
+          }
+          return `
+            <button type="button" class="choice-card${activeCls}" onclick="makeChoice('${c.key}')">
+              <div class="choice-top-row">
+                <span class="choice-tag">ΕΠΙΛΟΓΗ ${c.key} · ${c.tag}</span>
+                ${picked === c.key ? `<span class="badge-emerald">Επιλεγμένη</span>` : ``}
+              </div>
+              <div class="choice-title">${c.title}</div>
+              <div class="choice-desc">${c.desc}</div>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      // Prev / Next buttons
+      const prevBtn = document.getElementById(`prev-station-btn`);
+      const nextBtn = document.getElementById(`next-station-btn`);
+      if (prevBtn) prevBtn.disabled = (idx === 0);
+      if (nextBtn) {
+        if (idx === 3) {
+          nextBtn.innerHTML = p === `younger`
+            ? `<span>Μετάβαση στον Μεγαλύτερο Αδελφό</span><i data-lucide="arrow-right" style="width:16px;height:16px;" aria-hidden="true"></i>`
+            : `<span>Συνέχεια στο Δικαστήριο Εννοιών</span><i data-lucide="arrow-right" style="width:16px;height:16px;" aria-hidden="true"></i>`;
+          if (p === `elder`) {
+            nextBtn.onclick = function () {
+              const el = document.getElementById(`stage-b`);
+              if (el) el.scrollIntoView({ behavior: `smooth` });
+            };
+          } else {
+            nextBtn.onclick = function () { stepStation(1); };
+          }
+        } else {
+          nextBtn.innerHTML = `<span>Επόμενος σταθμός</span><i data-lucide="arrow-right" style="width:16px;height:16px;" aria-hidden="true"></i>`;
+          nextBtn.onclick = function () { stepStation(1); };
+        }
+      }
+
+      // Consequence Chain Rendering
+      renderConsequenceChain(st, picked);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderConsequenceChain(st, picked) {
+      const badge = document.getElementById(`chain-outcome-badge`);
+      const content = document.getElementById(`chain-content`);
+      if (!content || !badge) return;
+
+      if (!picked) {
+        badge.className = `badge-brass`;
+        badge.textContent = `Αναμονή επιλογής`;
+        content.innerHTML = `
+          <div class="chain-empty">
+            <strong>Δεν έχεις επιλέξει ακόμα στάση σε αυτόν τον σταθμό.</strong>
+            <p style="margin: var(--space-xs) 0 0 0; font-size:0.9375rem;">
+              Διάλεξε την Επιλογή A ή την Επιλογή B αριστερά για να δεις την τριπλή αλυσίδα συνεπειών (άμεση πράξη, εσωτερική μετατόπιση, μακροπρόθεσμη έκβαση).
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const ch = st.choices.find(function (c) { return c.key === picked; });
+      if (!ch) return;
+
+      if (ch.tone === `grace`) {
+        badge.className = `badge-emerald`;
+        badge.textContent = `Τροχιά Αποκατάστασης & Χάριτος`;
+      } else if (ch.tone === `risk`) {
+        badge.className = `badge-terracotta`;
+        badge.textContent = `Τροχιά Αποξένωσης & Κρίσης`;
+      } else {
+        badge.className = `badge-brass`;
+        badge.textContent = `Ενδιάμεση Στάση`;
+      }
+
+      let chainHtml = `<div class="chain-steps">`;
+      ch.chain.forEach(function (link, idx) {
+        chainHtml += `
+          <div class="chain-link-card">
+            <div class="chain-step-head">
+              <span class="chain-step-label">${link.step}</span>
+            </div>
+            <div class="chain-step-title">${link.title}</div>
+            <p class="chain-step-body">${link.body}</p>
+          </div>
+        `;
+        if (idx < ch.chain.length - 1) {
+          chainHtml += `
+            <div class="chain-connector" aria-hidden="true">
+              <i data-lucide="arrow-down" style="width:18px;height:18px;"></i>
+            </div>
+          `;
+        }
+      });
+      chainHtml += `</div>`;
+      chainHtml += `
+        <div class="counterfactual-box" style="margin-top:var(--space-md);">
+          <strong>Αντιπαραβολή μονοπατιού:</strong> ${ch.counterfactual}
+        </div>
+      `;
+      content.innerHTML = chainHtml;
+    }
+
+    function renderTrajectoryChart() {
+      const canvas = document.getElementById(`trajectory-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const p = appState.activePerspective;
+      const stations = SCENARIOS[p].stations;
+      const labels = stations.map(function (s) { return s.shortTitle; });
+      const pickedArr = appState.choices[p];
+
+      const autonomyData = [];
+      const relationData = [];
+      const peaceData = [];
+
+      stations.forEach(function (st, i) {
+        const key = pickedArr[i];
+        const ch = st.choices.find(function (c) { return c.key === key; });
+        if (ch) {
+          autonomyData.push(ch.scores.autonomy);
+          relationData.push(ch.scores.relation);
+          peaceData.push(ch.scores.peace);
+        } else {
+          // Baseline reference before student chooses
+          autonomyData.push(null);
+          relationData.push(null);
+          peaceData.push(null);
+        }
+      });
+
+      const cData1 = getCssToken(`--data-1`);
+      const cData2 = getCssToken(`--data-2`);
+      const cData3 = getCssToken(`--data-3`);
+      const cGrid = getCssToken(`--outline-variant`);
+      const cText = getCssToken(`--on-surface-variant`);
+
+      if (trajectoryChartInstance) {
+        trajectoryChartInstance.data.labels = labels;
+        trajectoryChartInstance.data.datasets[0].data = autonomyData;
+        trajectoryChartInstance.data.datasets[1].data = relationData;
+        trajectoryChartInstance.data.datasets[2].data = peaceData;
+        trajectoryChartInstance.update();
+        return;
+      }
+
+      trajectoryChartInstance = new Chart(canvas, {
+        type: `line`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `Αίσθηση Αυτονομίας`,
+              data: autonomyData,
+              borderColor: cData3,
+              backgroundColor: cData3,
+              borderWidth: 2.5,
+              tension: 0.28,
+              spanGaps: true,
+              pointRadius: 5
+            },
+            {
+              label: `Σχέση & Κοινωνία`,
+              data: relationData,
+              borderColor: cData2,
+              backgroundColor: cData2,
+              borderWidth: 2.5,
+              tension: 0.28,
+              spanGaps: true,
+              pointRadius: 5
+            },
+            {
+              label: `Εσωτερική Ειρήνη`,
+              data: peaceData,
+              borderColor: cData1,
+              backgroundColor: cData1,
+              borderWidth: 2.5,
+              tension: 0.28,
+              spanGaps: true,
+              pointRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: { color: cText, usePointStyle: true, padding: 16 }
+            }
+          },
+          scales: {
+            y: {
+              min: 0,
+              max: 100,
+              grid: { color: cGrid },
+              ticks: { color: cText }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: cText }
+            }
+          }
+        }
+      });
+    }
+
+    function renderCourtCases() {
+      const wrap = document.getElementById(`court-cases-container`);
+      if (!wrap) return;
+
+      wrap.innerHTML = COURT_CASES.map(function (cc) {
+        const chosen = appState.verdicts[cc.id];
+        return `
+          <article class="court-case">
+            <h3 style="font-family:var(--font-headline); font-size:var(--subhead-size); margin:0;">${cc.title}</h3>
+            <div class="debate-columns">
+              <div class="debate-side is-prosecution">
+                <div style="font-size:0.75rem; font-weight:700; color:var(--error); margin-bottom:4px;">${cc.prosecutionTitle}</div>
+                <p style="margin:0; font-size:0.9375rem;">${cc.prosecutionText}</p>
+              </div>
+              <div class="debate-side is-defense">
+                <div style="font-size:0.75rem; font-weight:700; color:var(--tertiary); margin-bottom:4px;">${cc.defenseTitle}</div>
+                <p style="margin:0; font-size:0.9375rem;">${cc.defenseText}</p>
+              </div>
+            </div>
+            <div class="verdict-row">
+              <span style="font-size:0.875rem; font-weight:700; color:var(--secondary);">Κρίση Ενόρκου:</span>
+              ${cc.verdicts.map(function (v) {
+                const isChosen = chosen === v;
+                return `<button type="button" class="verdict-btn${isChosen ? ' is-chosen' : ''}" onclick="setVerdict('${cc.id}', '${v}')">${v}</button>`;
+              }).join(``)}
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderGifts() {
+      const grid = document.getElementById(`gifts-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = FIVE_GIFTS.map(function (g) {
+        const isActive = appState.activeGiftId === g.id;
+        return `
+          <button type="button" class="gift-card${isActive ? ' is-active' : ''}" onclick="selectGift('${g.id}')">
+            <span class="arch-label">${g.badge}</span>
+            <span class="gift-title">${g.title}</span>
+            <span class="gift-meaning">${g.short}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const active = FIVE_GIFTS.find(function (g) { return g.id === appState.activeGiftId; }) || FIVE_GIFTS[0];
+      const badgeEl = document.getElementById(`gift-detail-badge`);
+      const titleEl = document.getElementById(`gift-detail-title`);
+      const textEl = document.getElementById(`gift-detail-text`);
+      if (badgeEl) badgeEl.textContent = active.badge;
+      if (titleEl) titleEl.textContent = active.title;
+      if (textEl) textEl.textContent = active.detail;
+    }
+
+    function renderSynthesisSelects() {
+      for (let i = 0; i < SYNTHESIS_ANSWERS.length; i++) {
+        const sel = document.getElementById(`syn-` + i);
+        if (!sel) continue;
+        const currentVal = appState.synthesis[i] || ` `;
+        let opts = `<option value=" ">— επίλεξε όρο —</option>`;
+        WORD_BANK.forEach(function (w) {
+          const selected = currentVal === w ? ` selected` : ``;
+          opts += `<option value="${w}"${selected}>${w}</option>`;
+        });
+        sel.innerHTML = opts;
+      }
+    }
+
+    function renderSummaryTable() {
+      const tbody = document.getElementById(`summary-table-body`);
+      if (!tbody) return;
+
+      const preText = appState.preVote ? VOTE_LABELS[appState.preVote] : `Δεν έχει καταγραφεί`;
+      const postText = appState.postVote ? VOTE_LABELS[appState.postVote] : `Δεν έχει καταγραφεί`;
+      let shiftStatus = `Εκκρεμεί τελική επιλογή`;
+      if (appState.preVote && appState.postVote) {
+        shiftStatus = appState.preVote === appState.postVote
+          ? `Διατήρηση της αρχικής θέσης (με νέα τεκμηρίωση)`
+          : `Μετατόπιση άποψης (` + appState.preVote + ` -> ` + appState.postVote + `)`;
+      }
+
+      const doneY = appState.choices.younger.filter(Boolean).length;
+      const doneE = appState.choices.elder.filter(Boolean).length;
+      const doneVerdicts = Object.values(appState.verdicts).filter(Boolean).length;
+
+      tbody.innerHTML = `
+        <tr>
+          <td><strong>Ψηφοφορία Κεντρικού Ερωτήματος</strong></td>
+          <td>${preText}</td>
+          <td>${postText}</td>
+        </tr>
+        <tr>
+          <td><strong>Εξέλιξη Θέσης</strong></td>
+          <td colspan="2">${shiftStatus}</td>
+        </tr>
+        <tr>
+          <td><strong>Κάλυψη Δέντρου Αποφάσεων</strong></td>
+          <td>Νεότερος Υιός: ${doneY}/4 σταθμοί</td>
+          <td>Μεγαλύτερος Αδελφός: ${doneE}/4 σταθμοί</td>
+        </tr>
+        <tr>
+          <td><strong>Ετυμηγορίες Δικαστηρίου Εννοιών</strong></td>
+          <td colspan="2">${doneVerdicts}/3 αξιώματα εξετάστηκαν</td>
+        </tr>
+      `;
+    }
+
+    function renderAll() {
+      renderVotes();
+      renderPerspectiveBar();
+      renderDecisionTreeSVG();
+      renderStationWorkspace();
+      renderTrajectoryChart();
+      renderCourtCases();
+      renderGifts();
+      renderSynthesisSelects();
+      renderSummaryTable();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(cloneState(DEFAULT_STATE), saved);
+            if (!appState.activeStationIndex) appState.activeStationIndex = { younger: 0, elder: 0 };
+            if (!appState.choices) appState.choices = { younger: [null, null, null, null], elder: [null, null, null, null] };
+            if (!appState.verdicts) appState.verdicts = { c1: null, c2: null, c3: null };
+            if (!Array.isArray(appState.synthesis)) appState.synthesis = [` `, ` `, ` `, ` `, ` `, ` `, ` `];
+          }
+        } catch (err) {
+          // Proceed with default state if restore fails
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

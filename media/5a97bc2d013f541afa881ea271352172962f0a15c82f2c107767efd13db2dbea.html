@@ -1,0 +1,2753 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>Ο Καλός Σαμαρείτης — Κλιμακωτά Ερωτήματα &amp; Δικαστήριο Ενόρκων</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta Style Tokens */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+
+      --primary: #b84a24;
+      --primary-hover: #963b1c;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fbe8e8;
+      --on-error: #ffffff;
+
+      --border-featured: #c98a6b;
+      --border-secondary-btn: #c4b29e;
+      --border-emerald-badge: #b5d6c9;
+      --border-error-soft: #e4b4b4;
+
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Noto Sans', sans-serif;
+      --font-label: 'Noto Sans', sans-serif;
+
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* 2. Shared Foundation Tokens */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Narrative Type Scale (adjusted slightly for EB Garamond small x-height & Greek readability) */
+      --display-size: clamp(2.4rem, 1.4rem + 3.8vw, 4.1rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.25rem, 1.05rem + 0.55vw, 1.5rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Grid */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography & Terracotta Treatments */
+    .hero-header {
+      padding-block: var(--space-lg) var(--space-md);
+      text-align: center;
+    }
+
+    .kicker-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-md);
+    }
+
+    .kicker-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .title em, .section-heading em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: 0 auto var(--space-lg) auto;
+      line-height: 1.6;
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--border-emerald-badge);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--border-featured);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Arch Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--border-featured);
+    }
+
+    .arch-card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .arch-card-numeral {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.25rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .arch-card-caption {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Major Section Styling */
+    .narrative-section {
+      padding: var(--space-xl) 0;
+      border-top: var(--warm-hairline);
+    }
+
+    .section-band {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      border: var(--warm-hairline);
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+      max-width: 70ch;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Panels & Adaptive Grids */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .panel-highlight {
+      background: var(--primary-container);
+      border: 1px solid var(--border-featured);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-wrapper { container-type: inline-size; }
+    .card-inner {
+      display: grid;
+      gap: var(--space-md);
+    }
+    @container (min-width: 460px) {
+      .card-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    }
+    @container (max-width: 459px) {
+      .card-inner { grid-template-columns: 1fr; }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+      border-color: var(--border-secondary-btn);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-emerald {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover {
+      background-color: var(--on-tertiary-container);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    .btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+
+    .field-label {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .text-input, .textarea-input {
+      width: 100%;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      line-height: 1.5;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .textarea-input {
+      min-height: 88px;
+      resize: vertical;
+    }
+    .text-input:focus, .textarea-input:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    /* Choice Options (Stage A & B Votes) */
+    .choice-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .choice-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-md);
+      text-align: left;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .choice-btn.is-selected {
+      background-color: var(--primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+
+    .choice-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .choice-btn.is-selected .choice-letter {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Stereotype Deconstruction Cards */
+    .deconstruct-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .deconstruct-toggle {
+      align-self: flex-start;
+    }
+
+    .deconstruct-reveal {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--border-emerald-badge);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+    }
+
+    /* Scaffolding Question Callout */
+    .scaffold-box {
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--secondary);
+      border-top: var(--warm-hairline);
+      border-right: var(--warm-hairline);
+      border-bottom: var(--warm-hairline);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      padding: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .scaffold-level {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .scaffold-question {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Decision Tree SVG & Node Buttons */
+    .tree-svg-container {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .tree-svg {
+      width: 100%;
+      min-width: 520px;
+      height: auto;
+      display: block;
+    }
+    .tree-node-group {
+      cursor: pointer;
+    }
+    .tree-node-rect {
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+
+    /* Consequence Chains */
+    .chain-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .chain-track {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--warm-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .chain-track.track-indifference {
+      background: var(--primary-container);
+      border-color: var(--border-featured);
+    }
+    .chain-track.track-compassion {
+      background: var(--tertiary-container);
+      border-color: var(--border-emerald-badge);
+    }
+
+    .chain-step {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      position: relative;
+    }
+    .chain-step-meta {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Jury Court Cards */
+    .jury-case {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .pros-cons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .pros-box {
+      background: var(--tertiary-container);
+      border: 1px solid var(--border-emerald-badge);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .cons-box {
+      background: var(--error-container);
+      border: 1px solid var(--border-error-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .box-heading-pro {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      color: var(--on-tertiary-container);
+      margin: 0 0 var(--space-sm) 0;
+      font-size: 0.9375rem;
+    }
+    .box-heading-con {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      color: var(--error);
+      margin: 0 0 var(--space-sm) 0;
+      font-size: 0.9375rem;
+    }
+
+    .arg-check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .arg-check-label input[type="checkbox"] {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Tables */
+    .tally-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    .tally-table th {
+      background: var(--surface-container);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      border-bottom: var(--warm-hairline);
+    }
+    .tally-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: middle;
+    }
+
+    .tally-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .tally-btn {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--border-secondary-btn);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tally-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Patristic Symbols Matrix */
+    .symbol-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .symbol-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .symbol-tile:hover {
+      background: var(--surface-container-high);
+    }
+    .symbol-tile.is-active {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .symbol-tile.is-studied {
+      border-left: 4px solid var(--tertiary);
+    }
+
+    /* Cloze Synthesis Exercise */
+    .cloze-paragraph {
+      font-family: var(--font-headline);
+      font-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+      line-height: 1.95;
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .cloze-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 112px;
+      padding: 2px var(--space-sm);
+      margin: 0 3px;
+      border-bottom: 2px solid var(--primary);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      vertical-align: baseline;
+      min-height: 32px;
+    }
+    .cloze-slot.is-correct {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-bottom-color: var(--tertiary);
+    }
+    .cloze-slot.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border-bottom-color: var(--error);
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .word-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-secondary-btn);
+      border-radius: var(--rounded-full);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .word-chip:hover {
+      background: var(--surface-container-high);
+    }
+    .word-chip:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Inline status messages */
+    .status-note {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+    .status-note.is-error {
+      color: var(--error);
+    }
+
+    /* Icon sizing */
+    .icon-sm { width: 18px; height: 18px; flex-shrink: 0; }
+    .icon-md { width: 22px; height: 22px; flex-shrink: 0; }
+
+    /* Footer */
+    .artifact-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .sources-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+    }
+
+    /* Reveal utility */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile Layout Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .split-layout {
+        grid-template-columns: 1fr;
+      }
+      .section-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .panel, .jury-case, .deconstruct-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO & TRIPLE APPROACH OVERVIEW -->
+    <header class="hero-header">
+      <div class="kicker-row">
+        <span class="kicker-label">Ευαγγέλιο κατά Λουκάν 10,25–37</span>
+        <span class="badge-emerald" id="progress-badge">
+          <i data-lucide="compass" class="icon-sm" aria-hidden="true"></i>
+          <span id="progress-text">0 / 4 Στάδια Ολοκληρωμένα</span>
+        </span>
+      </div>
+
+      <h1 class="title">Ο Καλός <em>Σαμαρείτης</em>: Από την Αδιαφορία στην Ευσπλαχνία</h1>
+
+      <p class="hero-lede">
+        Μια βιωματική, φιλοσοφική και θεολογική περιήγηση στον δρόμο προς την Ιεριχώ.
+        Εξετάζουμε τα κοινωνικά όρια του φόβου και της τυπικής καθαρότητας, χαρτογραφούμε
+        τις διακλαδώσεις των επιλογών και εκδίδουμε τελική ετυμηγορία στο Δικαστήριο Ενόρκων.
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">◆ Τριπλή Υπαρξιακή Προσέγγιση ◆</div>
+
+      <div class="arch-grid">
+        <button type="button" class="arch-card" onclick="scrollToSection('stage-a')">
+          <span class="arch-card-label">Στάδιο Α΄</span>
+          <span class="arch-card-numeral">Αρχικό Δίλημμα</span>
+          <span class="arch-card-caption">Αποδόμηση &amp; Κλιμακωτό Ερώτημα 1</span>
+        </button>
+
+        <button type="button" class="arch-card is-featured" onclick="scrollToSection('decision-tree-section')">
+          <span class="arch-card-label">Στάδιο Β΄</span>
+          <span class="arch-card-numeral">Δέντρο &amp; Δικαστήριο</span>
+          <span class="arch-card-caption">Συνέπειες &amp; Ετυμηγορία Ενόρκων</span>
+        </button>
+
+        <button type="button" class="arch-card" onclick="scrollToSection('stage-c')">
+          <span class="arch-card-label">Στάδιο Γ΄</span>
+          <span class="arch-card-numeral">Θεολογική Ανατροπή</span>
+          <span class="arch-card-caption">Ο Χριστός ως Αληθινός Σαμαρείτης</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- SECTION 1: STAGE A - INITIAL DILEMMA & DECONSTRUCTION -->
+    <section id="stage-a" class="narrative-section reveal-on-scroll">
+      <div class="section-header">
+        <div class="section-kicker">
+          <i data-lucide="help-circle" class="icon-sm" aria-hidden="true"></i>
+          <span>Στάδιο Α΄ · Αποδόμηση Επιφανειακής Εικόνας</span>
+        </div>
+        <h2 class="section-heading">«Ποιος είναι ο <em>πλησίον</em> μου;» — Τα όρια της ασφάλειας και του τυπικού κανόνα</h2>
+        <p class="section-intro">
+          Ο νομικός δεν ρωτά από απλή απορία· ζητά να χαράξει ένα νομικό και κοινωνικό σύνορο:
+          μέχρι πού εκτείνεται η υποχρέωσή μου και ποιος μένει «έξω» από αυτήν; Πριν εξετάσουμε
+          τους οδοιπόρους, καταγράψτε την αρχική σας θέση.
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <!-- Initial Classroom Vote -->
+        <div class="panel">
+          <span class="badge-terracotta">Αρχική Ψηφοφορία Τάξης (Πριν τη Διερεύνηση)</span>
+          <h3 class="subhead" style="margin-top: var(--space-md);">
+            Στη συνάντηση με έναν εμπερίστατο άγνωστο, ποια στιγμή θεωρείτε καθοριστική για την έννοια του πλησίον;
+          </h3>
+
+          <div class="choice-list" role="radiogroup" aria-label="Αρχική επιλογή">
+            <button type="button" class="choice-btn" id="init-vote-A" onclick="setInitialVote('A')">
+              <span class="choice-letter">A</span>
+              <span>Το να παρατηρήσει κάποιος την ανάγκη, ξεπερνώντας τον φόβο και τη βιασύνη της διαδρομής.</span>
+            </button>
+            <button type="button" class="choice-btn" id="init-vote-B" onclick="setInitialVote('B')">
+              <span class="choice-letter">B</span>
+              <span>Το να σταματήσει και να φροντίσει έμπρακτα, παραμερίζοντας τυπικούς κανόνες καθαρότητας.</span>
+            </button>
+            <button type="button" class="choice-btn" id="init-vote-C" onclick="setInitialVote('C')">
+              <span class="choice-letter">C</span>
+              <span>Το να συνεχίσει τη φροντίδα και μετά την πρώτη βοήθεια, αναλαμβάνοντας διαρκή ευθύνη.</span>
+            </button>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="stage1-rationale">Αιτιολόγηση της αρχικής επιλογής μου (πριν εξερευνήσουμε τη διαδρομή)</label>
+            <textarea id="stage1-rationale" class="textarea-input" oninput="updateTextField('stage1Rationale', this.value)" placeholder="Την επέλεξα επειδή..."></textarea>
+          </div>
+          <div id="init-vote-status" class="status-note" aria-live="polite"></div>
+        </div>
+
+        <!-- Contextual Facts Panel -->
+        <div class="panel-highlight">
+          <h3 class="subhead">Το Πραγματικό Πλαίσιο της Διαδρομής</h3>
+          <p style="margin-top: 0;">
+            Η κατάβαση από την <strong>Ιερουσαλήμ στην Ιεριχώ</strong> (περίπου 27 χλμ., υψομετρική πτώση άνω των 1.000 μέτρων)
+            διέσχιζε έρημα, βραχώδη φαράγγια — ιδανικό τόπο για ενέδρες ληστών.
+          </p>
+          <ul style="padding-left: var(--space-lg); margin: 0; display: grid; gap: var(--space-sm);">
+            <li><strong>Τελετουργικός Νόμος (Λευιτ. 21):</strong> Η επαφή με αίμα ή νεκρό καθιστούσε τον Ιερέα και τον Λευίτη τελετουργικά ακάθαρτους, αποκλείοντάς τους από τη λατρεία του Ναού.</li>
+            <li><strong>Κοινωνικό Χάσμα:</strong> Ιουδαίοι και Σαμαρείτες βρίσκονταν σε βαθιά θρησκευτική και εθνοτική έχθρα επί αιώνες.</li>
+            <li><strong>Ο Κίνδυνος της Παράκαμψης:</strong> Ένας ακίνητος τραυματίας στον δρόμο μπορούσε να αποτελεί δόλωμα ληστών.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Deconstruction of Stereotypes -->
+      <h3 class="subhead" style="margin-top: var(--space-xl); margin-bottom: var(--space-md);">
+        Αποδόμηση Τριών Κοινωνικών Παραδοχών
+      </h3>
+      <div class="card-grid">
+        <article class="deconstruct-card">
+          <span class="badge-brass">Παραδοχή 1 · Ασφάλεια</span>
+          <h4 style="margin: 0; font-size: 1.125rem;">«Η αυτοπροστασία προηγείται κάθε παρέμβασης»</h4>
+          <p style="margin: 0; color: var(--on-surface-variant);">
+            Σε έναν επικίνδυνο δρόμο, το να μη σταματήσεις μοιάζει με λογική διαχείριση ρίσκου.
+          </p>
+          <button type="button" class="btn btn-secondary btn-sm deconstruct-toggle" onclick="toggleDeconstruct(0)">
+            <i data-lucide="eye" class="icon-sm" aria-hidden="true"></i>
+            <span id="deconstruct-btn-0">Αποδόμηση Παραδοχής</span>
+          </button>
+          <div id="deconstruct-panel-0" class="deconstruct-reveal" hidden>
+            Όταν ο φόβος γίνεται απόλυτος κανόνας, ακυρώνει την ικανότητα να αναγνωρίσουμε το πρόσωπο του άλλου. Η απόσταση μετατρέπει τον άνθρωπο σε «αντικείμενο κινδύνου».
+          </div>
+        </article>
+
+        <article class="deconstruct-card">
+          <span class="badge-brass">Παραδοχή 2 · Τυπικό Καθήκον</span>
+          <h4 style="margin: 0; font-size: 1.125rem;">«Ο θρησκευτικός κανόνας προστατεύει την ιερότητα»</h4>
+          <p style="margin: 0; color: var(--on-surface-variant);">
+            Ο Ιερέας και ο Λευίτης δεν είναι απλώς αδιάφοροι· υπακούουν σε τυπικές διατάξεις του Ναού.
+          </p>
+          <button type="button" class="btn btn-secondary btn-sm deconstruct-toggle" onclick="toggleDeconstruct(1)">
+            <i data-lucide="eye" class="icon-sm" aria-hidden="true"></i>
+            <span id="deconstruct-btn-1">Αποδόμηση Παραδοχής</span>
+          </button>
+          <div id="deconstruct-panel-1" class="deconstruct-reveal" hidden>
+            Η τήρηση του τυπικού τύπου εις βάρος της ανθρώπινης ζωής αντιστρέφει τον σκοπό της λατρείας: η «καθαρότητα» γίνεται άλλοθι για την απουσία ελέους.
+          </div>
+        </article>
+
+        <article class="deconstruct-card">
+          <span class="badge-brass">Παραδοχή 3 · Ταυτότητα</span>
+          <h4 style="margin: 0; font-size: 1.125rem;">«Πλησίον είναι μόνο ο ομόθρησκος και ο οικείος»</h4>
+          <p style="margin: 0; color: var(--on-surface-variant);">
+            Η συνήθης αντίληψη ορίζει την αλληλεγγύη μέσα στα ασφαλή σύνορα της δικής μας ομάδας.
+          </p>
+          <button type="button" class="btn btn-secondary btn-sm deconstruct-toggle" onclick="toggleDeconstruct(2)">
+            <i data-lucide="eye" class="icon-sm" aria-hidden="true"></i>
+            <span id="deconstruct-btn-2">Αποδόμηση Παραδοχής</span>
+          </button>
+          <div id="deconstruct-panel-2" class="deconstruct-reveal" hidden>
+            Τη βοήθεια δεν την προσφέρει ο οικείος, αλλά ο «ξένος» Σαμαρείτης — αποδεικνύοντας ότι η ευσπλαχνία διαρρηγνύει τα εθνοτικά και θρησκευτικά τείχη.
+          </div>
+        </article>
+      </div>
+
+      <!-- Scaffolding Question Level 1 -->
+      <div class="scaffold-box">
+        <div class="scaffold-level">Κλιμακωτό Ερώτημα · Επίπεδο 1 (Βιωματικό &amp; Αναγνώρισης)</div>
+        <h3 class="scaffold-question">
+          «Πού βλέπουμε στην καθημερινότητά μας την "προσπέραση από την απέναντι πλευρά" και ποιες δικαιολογίες χρησιμοποιούμε;»
+        </h3>
+        <div class="field-group" style="margin-top: var(--space-sm);">
+          <label class="field-label" for="scaffold-q1">Βιωματική παρατήρηση μαθητή / ομάδας</label>
+          <textarea id="scaffold-q1" class="textarea-input" oninput="updateTextField('scaffoldQ1', this.value)" placeholder="Π.χ. βιασύνη, φόβος ανάμειξης, αίσθηση ότι «είναι δουλειά άλλων»..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE DECISION TREE (ROAD TO JERICHO) -->
+    <section id="decision-tree-section" class="narrative-section section-band reveal-on-scroll">
+      <div class="section-header">
+        <div class="section-kicker">
+          <i data-lucide="git-branch" class="icon-sm" aria-hidden="true"></i>
+          <span>Διαδραστικό Δέντρο Αποφάσεων · Η Κάθοδος προς Ιεριχώ</span>
+        </div>
+        <h2 class="section-heading">Οι Διακλαδώσεις των <em>Τριών Οδοιπόρων</em></h2>
+        <p class="section-intro">
+          Επιλέξτε οποιονδήποτε κόμβο πάνω στο Δέντρο Αποφάσεων για να εξετάσετε το δίλημμα,
+          το κίνητρο και την άμεση έκβαση κάθε επιλογής στον δρόμο προς την Ιεριχώ.
+        </p>
+      </div>
+
+      <!-- Quick Node Selector Buttons -->
+      <div class="btn-row" style="margin-bottom: var(--space-md);" role="group" aria-label="Επιλογή κόμβου δέντρου">
+        <button type="button" class="btn btn-secondary btn-sm is-active" id="node-btn-root" onclick="selectTreeNode('root')">Αφετηρία: Ο Τραυματίας</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="node-btn-priest_pass" onclick="selectTreeNode('priest_pass')">Ιερέας: Προσπέραση</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="node-btn-priest_alt" onclick="selectTreeNode('priest_alt')">Ιερέας: Εναλλακτική</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="node-btn-levite_pass" onclick="selectTreeNode('levite_pass')">Λευίτης: Είδε &amp; Έφυγε</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="node-btn-levite_alt" onclick="selectTreeNode('levite_alt')">Λευίτης: Εναλλακτική</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="node-btn-samaritan_care" onclick="selectTreeNode('samaritan_care')">Σαμαρείτης: Ευσπλαχνία</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="node-btn-samaritan_inn" onclick="selectTreeNode('samaritan_inn')">Σαμαρείτης: Πανδοχείο</button>
+      </div>
+
+      <div class="split-layout">
+        <!-- SVG Decision Tree -->
+        <div class="tree-svg-container">
+          <svg class="tree-svg" viewBox="0 0 680 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Δέντρο αποφάσεων των τριών οδοιπόρων">
+            <!-- Connecting Edges -->
+            <!-- Root to 3 Travelers -->
+            <path d="M 135 215 C 185 215, 185 75, 240 75" fill="none" stroke="var(--outline)" stroke-width="2" />
+            <path d="M 135 215 L 240 215" fill="none" stroke="var(--outline)" stroke-width="2" />
+            <path d="M 135 215 C 185 215, 185 345, 240 345" fill="none" stroke="var(--tertiary)" stroke-width="2.5" />
+
+            <!-- Priest Forks -->
+            <path d="M 380 75 C 420 75, 420 45, 460 45" fill="none" stroke="var(--primary)" stroke-width="2" />
+            <path d="M 380 75 C 420 75, 420 105, 460 105" fill="none" stroke="var(--data-context)" stroke-width="1.8" stroke-dasharray="5,4" />
+
+            <!-- Levite Forks -->
+            <path d="M 380 215 C 420 215, 420 185, 460 185" fill="none" stroke="var(--primary)" stroke-width="2" />
+            <path d="M 380 215 C 420 215, 420 245, 460 245" fill="none" stroke="var(--data-context)" stroke-width="1.8" stroke-dasharray="5,4" />
+
+            <!-- Samaritan Forks -->
+            <path d="M 380 345 C 420 345, 420 315, 460 315" fill="none" stroke="var(--tertiary)" stroke-width="2.5" />
+            <path d="M 380 345 C 420 345, 420 380, 460 380" fill="none" stroke="var(--tertiary)" stroke-width="2.5" />
+
+            <!-- Node: Root -->
+            <g class="tree-node-group" onclick="selectTreeNode('root')">
+              <rect id="svg-node-root" class="tree-node-rect" x="12" y="175" width="125" height="80" rx="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+              <text x="74" y="205" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Τραυματισμένος</text>
+              <text x="74" y="222" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Ημιθανής</text>
+              <text x="74" y="238" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--primary)">στην Ιεριχώ</text>
+            </g>
+
+            <!-- Traveler 1: Priest -->
+            <g class="tree-node-group" onclick="selectTreeNode('priest_pass')">
+              <rect x="240" y="45" width="140" height="60" rx="8" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="310" y="70" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">1. Ο Ιερέας</text>
+              <text x="310" y="88" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Αρχή Καθαρότητας</text>
+            </g>
+
+            <!-- Priest Branches -->
+            <g class="tree-node-group" onclick="selectTreeNode('priest_pass')">
+              <rect id="svg-node-priest_pass" class="tree-node-rect" x="460" y="20" width="205" height="48" rx="8" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="562" y="41" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Αντιπαρήλθε (Πραγματικό)</text>
+              <text x="562" y="57" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--primary)">Αποφυγή μιασμού &amp; κινδύνου</text>
+            </g>
+            <g class="tree-node-group" onclick="selectTreeNode('priest_alt')">
+              <rect id="svg-node-priest_alt" class="tree-node-rect" x="460" y="80" width="205" height="48" rx="8" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4,3" />
+              <text x="562" y="101" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface-variant)">Αν σταματούσε (Υποθετικό)</text>
+              <text x="562" y="117" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">Έλεος πάνω από τον τύπο</text>
+            </g>
+
+            <!-- Traveler 2: Levite -->
+            <g class="tree-node-group" onclick="selectTreeNode('levite_pass')">
+              <rect x="240" y="185" width="140" height="60" rx="8" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="310" y="210" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">2. Ο Λευίτης</text>
+              <text x="310" y="228" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Πλησίασε &amp; Δίστασε</text>
+            </g>
+
+            <!-- Levite Branches -->
+            <g class="tree-node-group" onclick="selectTreeNode('levite_pass')">
+              <rect id="svg-node-levite_pass" class="tree-node-rect" x="460" y="160" width="205" height="48" rx="8" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="562" y="181" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">Είδε &amp; Αντιπαρήλθε (Πραγματικό)</text>
+              <text x="562" y="197" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--primary)">Περιέργεια χωρίς ευθύνη</text>
+            </g>
+            <g class="tree-node-group" onclick="selectTreeNode('levite_alt')">
+              <rect id="svg-node-levite_alt" class="tree-node-rect" x="460" y="220" width="205" height="48" rx="8" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4,3" />
+              <text x="562" y="241" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface-variant)">Αν καλούσε βοήθεια (Υποθετικό)</text>
+              <text x="562" y="257" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">Υπέρβαση φόβου ενέδρας</text>
+            </g>
+
+            <!-- Traveler 3: Samaritan -->
+            <g class="tree-node-group" onclick="selectTreeNode('samaritan_care')">
+              <rect x="240" y="315" width="140" height="60" rx="8" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2" />
+              <text x="310" y="340" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-tertiary-container)">3. Ο Σαμαρείτης</text>
+              <text x="310" y="358" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-tertiary-container)">Ο Ξένος · Ευσπλαχνία</text>
+            </g>
+
+            <!-- Samaritan Branches -->
+            <g class="tree-node-group" onclick="selectTreeNode('samaritan_care')">
+              <rect id="svg-node-samaritan_care" class="tree-node-rect" x="460" y="290" width="205" height="48" rx="8" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5" />
+              <text x="562" y="311" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-tertiary-container)">Έμπρακτη Φροντίδα (Στάση 1)</text>
+              <text x="562" y="327" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--on-tertiary-container)">Λάδι, κρασί, επίδεσμοι, υποζύγιο</text>
+            </g>
+            <g class="tree-node-group" onclick="selectTreeNode('samaritan_inn')">
+              <rect id="svg-node-samaritan_inn" class="tree-node-rect" x="460" y="355" width="205" height="48" rx="8" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5" />
+              <text x="562" y="376" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-tertiary-container)">Διαρκής Ευθύνη (Στάση 2)</text>
+              <text x="562" y="392" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--on-tertiary-container)">Πανδοχείο, 2 δηνάρια &amp; επιστροφή</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Node Detail Panel -->
+        <div class="panel" id="tree-detail-panel" aria-live="polite">
+          <span class="badge-terracotta" id="tree-detail-badge">Αφετηρία · Λουκ. 10,30</span>
+          <h3 class="subhead" id="tree-detail-title" style="margin-top: var(--space-sm);">Ο Άνθρωπος που Έπεσε στους Ληστές</h3>
+          <p id="tree-detail-quote" style="font-style: italic; color: var(--on-surface-variant); margin-top: 0;">
+            «Ἄνθρωπός τις κατέβαινεν ἀπὸ Ἰερουσαλὴμ εἰς Ἰεριχώ, καὶ λῃσταῖς περιέπεσεν...»
+          </p>
+          <div style="display: grid; gap: var(--space-sm); font-size: 0.9375rem;">
+            <div><strong>Εσωτερικό Κίνητρο / Ένταση:</strong> <span id="tree-detail-motive">Πλήρης ευαλωτότητα· ο τραυματίας έχει χάσει τα ρούχα του (δεν φαίνεται καν η εθνικότητα ή η τάξη του), τις δυνάμεις του και κάθε ατομική άμυνα.</span></div>
+            <div><strong>Κρίσιμη Πράξη:</strong> <span id="tree-detail-action">Η ανώνυμη οδύνη γίνεται το κριτήριο που θα αποκαλύψει την αλήθεια κάθε διερχόμενου.</span></div>
+            <div><strong>Άμεση Έκβαση:</strong> <span id="tree-detail-outcome">Η επιβίωσή του εξαρτάται εξ ολοκλήρου από το αν ο επόμενος διαβάτης θα παραμερίσει τον φόβο και τους τύπους.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Decision Simulator -->
+      <div class="panel" style="margin-top: var(--space-xl);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+          <h3 class="subhead" style="margin: 0;">Προσομοιωτής Αποφάσεων: Πώς θα αντιδρούσες στα 3 Κρίσιμα Σημεία;</h3>
+          <span class="badge-emerald" id="sim-result-badge">Επιλέξτε και στα 3 σημεία</span>
+        </div>
+
+        <div class="card-grid" style="margin-top: var(--space-md);">
+          <div>
+            <p style="font-weight: 700; margin: 0 0 var(--space-xs) 0;">1. Σήμα Κινδύνου (Ενέδρα)</p>
+            <div class="choice-list" style="margin-top: 0;">
+              <button type="button" class="btn btn-secondary btn-sm" id="sim-1-avoid" onclick="setSimChoice(1, 'avoid')">Αποφεύγω για ασφάλεια</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="sim-1-peek" onclick="setSimChoice(1, 'peek')">Κοιτώ από μακριά &amp; φεύγω</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="sim-1-stop" onclick="setSimChoice(1, 'stop')">Σταματώ &amp; πλησιάζω</button>
+            </div>
+          </div>
+
+          <div>
+            <p style="font-weight: 700; margin: 0 0 var(--space-xs) 0;">2. Κόστος &amp; Τυπικός Κανόνας</p>
+            <div class="choice-list" style="margin-top: 0;">
+              <button type="button" class="btn btn-secondary btn-sm" id="sim-2-rule" onclick="setSimChoice(2, 'rule')">Προέχει το τυπικό καθήκον</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="sim-2-partial" onclick="setSimChoice(2, 'partial')">Ελάχιστη βοήθεια βιαστικά</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="sim-2-give" onclick="setSimChoice(2, 'give')">Διαθέτω λάδι, κρασί &amp; χρόνο</button>
+            </div>
+          </div>
+
+          <div>
+            <p style="font-weight: 700; margin: 0 0 var(--space-xs) 0;">3. Συνέχεια Φροντίδας</p>
+            <div class="choice-list" style="margin-top: 0;">
+              <button type="button" class="btn btn-secondary btn-sm" id="sim-3-none" onclick="setSimChoice(3, 'none')">Θεωρώ ότι δεν έχω ευθύνη</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="sim-3-delegate" onclick="setSimChoice(3, 'delegate')">Αφήνω άλλον να μεριμνήσει</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="sim-3-commit" onclick="setSimChoice(3, 'commit')">Αναλαμβάνω έξοδα πανδοχείου</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="sim-feedback-box" class="panel-highlight" style="margin-top: var(--space-md);" hidden>
+          <strong id="sim-feedback-title"></strong>
+          <p id="sim-feedback-desc" style="margin: var(--space-xs) 0 0 0;"></p>
+        </div>
+      </div>
+
+      <!-- Scaffolding Question Level 2 -->
+      <div class="scaffold-box">
+        <div class="scaffold-level">Κλιμακωτό Ερώτημα · Επίπεδο 2 (Φιλοσοφικό &amp; Διαλεκτικό)</div>
+        <h3 class="scaffold-question">
+          «Μπορεί η τυπική νομιμότητα και η αυστηρή προστασία των ορίων, όταν στερούνται ευσπλαχνίας, να μετατραπούν σε ηθική αδικία;»
+        </h3>
+        <div class="field-group" style="margin-top: var(--space-sm);">
+          <label class="field-label" for="scaffold-q2">Φιλοσοφικό επιχείρημα</label>
+          <textarea id="scaffold-q2" class="textarea-input" oninput="updateTextField('scaffoldQ2', this.value)" placeholder="Σημειώστε τη διαλεκτική σας θέση ανάμεσα στον τυπικό κανόνα και την έμπρακτη αγάπη..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CHAIN OF CONSEQUENCES -->
+    <section id="consequences-section" class="narrative-section reveal-on-scroll">
+      <div class="section-header">
+        <div class="section-kicker">
+          <i data-lucide="link" class="icon-sm" aria-hidden="true"></i>
+          <span>Αλυσίδα Συνεπειών · Ατομικό, Κοινωνικό &amp; Υπαρξιακό Αποτύπωμα</span>
+        </div>
+        <h2 class="section-heading">Τι γεννά η <em>Προσπέραση</em> και τι μεταμορφώνει η <em>Ευσπλαχνία</em></h2>
+        <p class="section-intro">
+          Κάθε στάση στον δρόμο προς την Ιεριχώ πυροδοτεί μια αλυσιδωτή αντίδραση.
+          Επιλέξτε επίπεδο ανάλυσης για να παρακολουθήσετε την εξέλιξη από τη στιγμή της συνάντησης έως το υπαρξιακό αποτέλεσμα.
+        </p>
+      </div>
+
+      <div class="btn-row" style="margin-bottom: var(--space-lg);" role="group" aria-label="Επίπεδο ανάλυσης συνεπειών">
+        <button type="button" class="btn btn-secondary btn-sm is-active" id="chain-filter-all" onclick="setChainLevel('all')">Όλα τα Επίπεδα</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="chain-filter-individual" onclick="setChainLevel('individual')">1. Ατομικό Επίπεδο</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="chain-filter-social" onclick="setChainLevel('social')">2. Κοινωνικό Επίπεδο</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="chain-filter-existential" onclick="setChainLevel('existential')">3. Υπαρξιακό Επίπεδο</button>
+      </div>
+
+      <div class="chain-columns">
+        <!-- Track 1: Indifference -->
+        <div class="chain-track track-indifference">
+          <div style="display: flex; align-items: center; gap: var(--space-sm);">
+            <i data-lucide="shield-off" class="icon-md" style="color: var(--primary);" aria-hidden="true"></i>
+            <h3 class="subhead" style="margin: 0; color: var(--on-primary-container);">Αλυσίδα Α΄: Προσπέραση &amp; Αδιαφορία</h3>
+          </div>
+
+          <div class="chain-step" data-level="individual">
+            <div class="chain-step-meta">1. Ατομικό Επίπεδο · Άμεση Στιγμή</div>
+            <strong>Σκλήρυνση υπό το πρόσχημα της τάξης:</strong>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;">
+              Η επιλογή της «ασφαλούς απόστασης» εξοικονομεί χρόνο και αποτρέπει το άμεσο ρίσκο, αλλά εθίζει τη συνείδηση στην αναισθησία.
+            </p>
+          </div>
+
+          <div class="chain-step" data-level="social">
+            <div class="chain-step-meta">2. Κοινωνικό Επίπεδο · Αντίκτυπος στην Κοινότητα</div>
+            <strong>Θεσμοποίηση του αποκλεισμού:</strong>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;">
+              Όταν ακόμη και οι θρησκευτικοί/ηθικοί ταγοί προσπερνούν, η κοινωνία κατακερματίζεται σε «άξιους» και «αόρατους» ξένους.
+            </p>
+          </div>
+
+          <div class="chain-step" data-level="existential">
+            <div class="chain-step-meta">3. Υπαρξιακό Επίπεδο · Τελικό Νόημα</div>
+            <strong>Αυτοαποκλεισμός από τη ζωή:</strong>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;">
+              Η τυπική καθαρότητα μένει κενή: ο άνθρωπος σώζει το πρόγραμμά του, αλλά χάνει τη ζωντανή σχέση με τον Θεό και τον συνάνθρωπο.
+            </p>
+          </div>
+        </div>
+
+        <!-- Track 2: Compassion -->
+        <div class="chain-track track-compassion">
+          <div style="display: flex; align-items: center; gap: var(--space-sm);">
+            <i data-lucide="heart-handshake" class="icon-md" style="color: var(--tertiary);" aria-hidden="true"></i>
+            <h3 class="subhead" style="margin: 0; color: var(--on-tertiary-container);">Αλυσίδα Β΄: Έμπρακτη Ευσπλαχνία</h3>
+          </div>
+
+          <div class="chain-step" data-level="individual">
+            <div class="chain-step-meta">1. Ατομικό Επίπεδο · Άμεση Στιγμή</div>
+            <strong>Υπέρβαση του φόβου &amp; «σπλαχνισμός»:</strong>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;">
+              Η καρδιά συγκλονίζεται μπροστά στην πληγή. Ο διαβάτης κατεβαίνει από το υποζύγιο και θυσιάζει τη δική του άνεση.
+            </p>
+          </div>
+
+          <div class="chain-step" data-level="social">
+            <div class="chain-step-meta">2. Κοινωνικό Επίπεδο · Δίκτυο Θεραπείας</div>
+            <strong>Συνεργασία &amp; κοινότητα χωρίς σύνορα:</strong>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;">
+              Με τα δύο δηνάρια και τον πανδοχέα, η προσωπική βοήθεια γίνεται διαρκής φροντίδα. Ο «ξένος» χτίζει γέφυρα εμπιστοσύνης.
+            </p>
+          </div>
+
+          <div class="chain-step" data-level="existential">
+            <div class="chain-step-meta">3. Υπαρξιακό Επίπεδο · Η Μεγάλη Μεταμόρφωση</div>
+            <strong>Από το «ποιος είναι πλησίον» στο «γίνομαι πλησίον»:</strong>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;">
+              Η αγάπη παύει να ζητά όρια ασφαλείας και γίνεται τρόπος ύπαρξης που θεραπεύει τόσο τον τραυματία όσο και τον ευεργέτη.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analytical Comparison Chart -->
+      <div class="panel" style="margin-top: var(--space-xl);">
+        <h3 class="subhead">Εννοιολογικό Προφίλ των Τριών Οδοιπόρων (Παιδαγωγική Αποτίμηση)</h3>
+        <p style="margin-top: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+          Συγκριτική αποτύπωση (κλίμακα 0–10, εννοιολογικό μοντέλο τάξης) της έντασης μεταξύ τυπικής ασφάλειας και μεταμορφωτικής ευθύνης.
+        </p>
+        <div class="chart-box" style="min-height: 300px;">
+          <canvas id="travelersProfileChart" aria-label="Συγκριτικό διάγραμμα των τριών οδοιπόρων"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: STAGE B - JURY COURT & FINAL VERDICT -->
+    <section id="jury-court-section" class="narrative-section section-band reveal-on-scroll">
+      <div class="section-header">
+        <div class="section-kicker">
+          <i data-lucide="scale" class="icon-sm" aria-hidden="true"></i>
+          <span>Στάδιο Β΄ · Δικαστήριο Εννοιών &amp; Ενόρκων</span>
+        </div>
+        <h2 class="section-heading">Δικαστήριο Ενόρκων: Στάθμιση <em>Θετικών</em>, <em>Αρνητικών</em> &amp; Τελική Ετυμηγορία</h2>
+        <p class="section-intro">
+          Ως ένορκοι στο Δικαστήριο Εννοιών, εξετάστε τα επιχειρήματα υπεράσπισης (Θετικά)
+          και τα ηθικά ή πρακτικά ρίσκα (Αρνητικά) κάθε στάσης, σημειώστε όσα σας πείθουν
+          και καταθέστε την ετυμηγορία σας.
+        </p>
+      </div>
+
+      <div style="display: grid; gap: var(--space-lg);">
+        <!-- CASE 1: PRIEST -->
+        <article class="jury-case">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3 class="subhead" style="margin: 0;">Υπόθεση 1η · Ο Ιερέας (Η Τυπική Καθαρότητα)</h3>
+            <span class="badge-brass" id="verdict-badge-priest">Εκκρεμεί Ετυμηγορία</span>
+          </div>
+
+          <div class="pros-cons-grid">
+            <div class="pros-box">
+              <div class="box-heading-pro">
+                <i data-lucide="thumbs-up" class="icon-sm" aria-hidden="true"></i>
+                <span>Θετικά / Επιχειρήματα Υπεράσπισης</span>
+              </div>
+              <label class="arg-check-label">
+                <input type="checkbox" id="arg-priest-pro-1" onchange="toggleJuryArg('priest', 'pro1', this.checked)">
+                <span>Τηρεί αυστηρά τον Νόμο της τελετουργικής καθαρότητας για τη διακονία του Ναού.</span>
+              </label>
+              <label class="arg-check-label">
+                <input type="checkbox" id="arg-priest-pro-2" onchange="toggleJuryArg('priest', 'pro2', this.checked)">
+                <span>Προστατεύει τη δική του ζωή σε έναν διαβόητο δρόμο ληστών.</span>
+              </label>
+              <label class="arg-check-label">
+                <input type="checkbox" id="arg-priest-pro-3" onchange="toggleJuryArg('priest', 'pro3', this.checked)">
+                <span>Δεν βλάπτει ενεργητικά τον τραυματία· παραμένει θεσμικά συνεπής.</span>
+              </label>
+            </div>
+
+            <div class="cons-box">
+              <div class="box-heading-con">
+                <i data-lucide="thumbs-down" class="icon-sm" aria-hidden="true"></i>
+                <span>Αρνητικά / Κριτική &amp; Ρίσκα</span>
+              </div>
+              <label class="arg-check-label">
+                <input type="checkbox" id="arg-priest-con-1" onchange="toggleJuryArg('priest', 'con1', this.checked)">
+                <span>Προτάσσει τον εξωτερικό θρησκευτικό τύπο πάνω από τη διάσωση ανθρώπινης ζωής.</span>
+              </label>
+              <label class="arg-check-label">
+                <input type="checkbox" id="arg-priest-con-2" onchange="toggleJuryArg('priest', 'con2', this.checked)">
+                <span>Ακυρώνει στην πράξη την εντολή της αγάπης που ο ίδιος διδάσκει.</span>
+              </label>
+              <label class="arg-check-label">
+                <input type="checkbox" id="arg-priest-con-3" onchange="toggleJuryArg('priest', 'con3', this.checked)">
+                <span>Η παθητική αδιαφορία μπροστά στον ετοιμοθάνατο ισοδυναμεί με εγκατάλειψη.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <span style="font-weight: 700; font-size: 0.9rem;">Ψήφος Ενόρκου:</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="v-priest-justified" onclick="setJuryVerdict('priest', 'justified')">Δικαιολογημένος</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="v-priest-partial" onclick="setJuryVerdict('priest', 'partial')">Εν μέρει Υπεύθυνος</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="v-priest-guilty" onclick="setJuryVerdict('priest', 'guilty')">Ηθικά Ελλειμματικός</button>
+          </div>
+        </article>
+
+        <!-- CASE 2: LEVITE -->
+        <article class="jury-case">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3 class="subhead" style="margin: 0;">Υπόθεση 2η · Ο Λευίτης (Η Διστακτική Εγγύτητα)</h3>
+            <span class="badge-brass" id="verdict-badge-levite">Εκκρεμεί Ετυμηγορία</span>
+          </div>
+
+          <div class="pros-cons-grid">
+            <div class="pros-box">
+              <div class="box-heading-pro">
+                <i data-lucide="thumbs-up" class="icon-sm" aria-hidden="true"></i>
+                <span>Θετικά / Επιχειρήματα Υπεράσπισης</span>
+              </div>
+              <label class="arg-check-label">
+                <input type="checkbox" id="arg-levite-pro-1" onchange="toggleJuryArg('levite', 'pro1', this.checked)">
+                <span>Δεν πέρασε εντελώς μακριά· πλησίασε και διαπίστωσε την κατάσταση.</span>
+              </label>
+              <label class="arg-check-label">
+                <input type="checkbox" id="arg-levite-pro-2" onchange="toggleJuryArg('levite', 'pro2', this.checked)">
+                <span>Αντιλήφθηκε το ρίσκο ενέδρας και έκρινε ότι δεν διαθέτει τα μέσα να τον μεταφέρει μόνος.</span>
+              </label>
+              <label class="arg-check-label">
+                <input type="checkbox" id="arg-levite-pro-3" onchange="toggleJuryArg('levite', 'pro3', this.checked)">
+                <span>Ακολούθησε το προηγούμενο παράδειγμα του ανωτέρου του (Ιερέα).</span>
+              </label>
+            </div>
+
+            <div class="cons-box">
+              <div class="box-heading-con">
+                <i data-lucide="thumbs-down" class="icon-sm" aria-hidden="true"></i>
+                <span>Αρνητικά / Κριτική &amp; Ρίσκα</span>
+              </div>
+              <label class="arg-check-label">
+                <input type="checkbox" id="arg-levite-con-1" onchange="toggleJuryArg('levite', 'con1', this.checked)">
+                <span>Η θέαση χωρίς πράξη («εἶδε καὶ ἀντιπαρῆλθε») επιτείνει τη συνειδητή εγκατάλειψη.</span>
+              </label>
+              <label class="arg-check-label">
+                <input type="checkbox" id="arg-levite-con-2" onchange="toggleJuryArg('levite', 'con2', this.checked)">
+                <span>Παραδίδεται στη νοοτροπία της αδράνειας («αφού δεν σταμάτησε ο πρώτος, γιατί εγώ;»).</span>
+              </label>
+              <label class="arg-check-label">
+                <input type="checkbox" id="arg-levite-con-3" onchange="toggleJuryArg('levite', 'con3', this.checked)">
+                <span>Η ψυχρή περιέργεια αντικαθιστά την αλληλεγγύη.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <span style="font-weight: 700; font-size: 0.9rem;">Ψήφος Ενόρκου:</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="v-levite-justified" onclick="setJuryVerdict('levite', 'justified')">Δικαιολογημένος</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="v-levite-partial" onclick="setJuryVerdict('levite', 'partial')">Εν μέρει Υπεύθυνος</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="v-levite-guilty" onclick="setJuryVerdict('levite', 'guilty')">Ηθικά Ελλειμματικός</button>
+          </div>
+        </article>
+
+        <!-- CASE 3: SAMARITAN -->
+        <article class="jury-case" style="border-color: var(--border-emerald-badge);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3 class="subhead" style="margin: 0;">Υπόθεση 3η · Ο Σαμαρείτης (Η Έμπρακτη Ευσπλαχνία)</h3>
+            <span class="badge-emerald" id="verdict-badge-samaritan">Εκκρεμεί Ετυμηγορία</span>
+          </div>
+
+          <div class="pros-cons-grid">
+            <div class="pros-box">
+              <div class="box-heading-pro">
+                <i data-lucide="thumbs-up" class="icon-sm" aria-hidden="true"></i>
+                <span>Θετικά / Αρετές της Πράξης</span>
+              </div>
+              <label class="arg-check-label">
+                <input type="checkbox" id="arg-samaritan-pro-1" onchange="toggleJuryArg('samaritan', 'pro1', this.checked)">
+                <span>Σώζει μια ανθρώπινη ζωή με άμεση φροντίδα (λάδι, κρασί, επίδεσμοι) χωρίς να ρωτήσει ταυτότητα.</span>
+              </label>
+              <label class="arg-check-label">
+                <input type="checkbox" id="arg-samaritan-pro-2" onchange="toggleJuryArg('samaritan', 'pro2', this.checked)">
+                <span>Καταργεί τη διαγενεακή έχθρα Ιουδαίων–Σαμαρειτών στην πράξη.</span>
+              </label>
+              <label class="arg-check-label">
+                <input type="checkbox" id="arg-samaritan-pro-3" onchange="toggleJuryArg('samaritan', 'pro3', this.checked)">
+                <span>Δεν αρκείται στη στιγμιαία συγκίνηση: εξασφαλίζει πανδοχείο, δίνει 2 δηνάρια και υπόσχεται επιστροφή.</span>
+              </label>
+            </div>
+
+            <div class="cons-box">
+              <div class="box-heading-con">
+                <i data-lucide="thumbs-down" class="icon-sm" aria-hidden="true"></i>
+                <span>Ρίσκα &amp; Κόστος της Απόφασης</span>
+              </div>
+              <label class="arg-check-label">
+                <input type="checkbox" id="arg-samaritan-con-1" onchange="toggleJuryArg('samaritan', 'con1', this.checked)">
+                <span>Εκθέτει τον εαυτό του σε άμεσο κίνδυνο νέας επίθεσης ληστών όσο φροντίζει τον τραυματία.</span>
+              </label>
+              <label class="arg-check-label">
+                <input type="checkbox" id="arg-samaritan-con-2" onchange="toggleJuryArg('samaritan', 'con2', this.checked)">
+                <span>Αναλαμβάνει ανοιχτή οικονομική δέσμευση («ὅ τι ἂν προσδαπανήσῃς ἀποδώσω σοι») και απώλεια χρόνου.</span>
+              </label>
+              <label class="arg-check-label">
+                <input type="checkbox" id="arg-samaritan-con-3" onchange="toggleJuryArg('samaritan', 'con3', this.checked)">
+                <span>Ρισκάρει παρεξήγηση ή κοινωνική καχυποψία ως «ξένος» που μεταφέρει έναν αιμόφυρτο ταξιδιώτη.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <span style="font-weight: 700; font-size: 0.9rem;">Ψήφος Ενόρκου:</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="v-samaritan-exemplary" onclick="setJuryVerdict('samaritan', 'exemplary')">Υπόδειγμα Πλησίον</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="v-samaritan-risky" onclick="setJuryVerdict('samaritan', 'risky')">Θαυμαστό αλλά Ριψοκίνδυνο</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="v-samaritan-excessive" onclick="setJuryVerdict('samaritan', 'excessive')">Υπερβολική Δέσμευση</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- FINAL JURY VERDICT & CLASSROOM VOTE SHIFT (BEFORE / AFTER) -->
+      <div class="split-layout" style="margin-top: var(--space-xl);">
+        <!-- Second Individual Vote & Verdict Summary -->
+        <div class="panel">
+          <span class="badge-terracotta">Τελική Ψηφοφορία (Μετά το Δικαστήριο)</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Η Δεύτερη Επιλογή μου</h3>
+
+          <div class="choice-list" role="radiogroup" aria-label="Τελική επιλογή">
+            <button type="button" class="choice-btn" id="final-vote-A" onclick="setFinalVote('A')">
+              <span class="choice-letter">A</span>
+              <span>Η αναγνώριση της ανάγκης είναι το πρώτο αναγκαίο βήμα.</span>
+            </button>
+            <button type="button" class="choice-btn" id="final-vote-B" onclick="setFinalVote('B')">
+              <span class="choice-letter">B</span>
+              <span>Η άμεση στάση και φροντίδα πάνω από φόβο και τύπους.</span>
+            </button>
+            <button type="button" class="choice-btn" id="final-vote-C" onclick="setFinalVote('C')">
+              <span class="choice-letter">C</span>
+              <span>Η διαρκής δέσμευση συνέχειας (πανδοχείο &amp; επιστροφή).</span>
+            </button>
+          </div>
+
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <span style="font-weight: 600; font-size: 0.9rem;">Μετά τη συζήτηση:</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="shift-kept" onclick="setStanceShift('kept')">Κρατώ την αρχική</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="shift-changed" onclick="setStanceShift('changed')">Άλλαξα επιλογή</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="shift-unsure" onclick="setStanceShift('unsure')">Αναστοχάζομαι ακόμη</button>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="jury-final-note">Τελική Αιτιολόγηση Ενόρκου (Τι επηρέασε την ετυμηγορία μου;)</label>
+            <textarea id="jury-final-note" class="textarea-input" oninput="updateTextField('juryFinalNote', this.value)" placeholder="Συνέθεσε τα θετικά και τα ρίσκα που στάθμισες..."></textarea>
+          </div>
+        </div>
+
+        <!-- Classroom Tally (Before vs After) + Verdict Dossier -->
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3 class="subhead" style="margin: 0;">Κάλπη Τάξης: Πριν &amp; Μετά τη Διερεύνηση</h3>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadSampleTally()">Ενδεικτική Τάξη</button>
+          </div>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+            Χειροκίνητη καταγραφή ψήφων (χωρίς «σωστή/λάθος» απάντηση) για σύγκριση της μετατόπισης απόψεων.
+          </p>
+
+          <table class="tally-table">
+            <thead>
+              <tr>
+                <th>Επιλογή</th>
+                <th>Πριν</th>
+                <th>Μετά</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>A · Παρατήρηση</strong></td>
+                <td>
+                  <div class="tally-ctrl">
+                    <button type="button" class="tally-btn" aria-label="Μείωση A πριν" onclick="adjustTally('before', 'A', -1)">−</button>
+                    <span id="tally-before-A">0</span>
+                    <button type="button" class="tally-btn" aria-label="Αύξηση A πριν" onclick="adjustTally('before', 'A', 1)">+</button>
+                  </div>
+                </td>
+                <td>
+                  <div class="tally-ctrl">
+                    <button type="button" class="tally-btn" aria-label="Μείωση A μετά" onclick="adjustTally('after', 'A', -1)">−</button>
+                    <span id="tally-after-A">0</span>
+                    <button type="button" class="tally-btn" aria-label="Αύξηση A μετά" onclick="adjustTally('after', 'A', 1)">+</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>B · Άμεση Φροντίδα</strong></td>
+                <td>
+                  <div class="tally-ctrl">
+                    <button type="button" class="tally-btn" aria-label="Μείωση B πριν" onclick="adjustTally('before', 'B', -1)">−</button>
+                    <span id="tally-before-B">0</span>
+                    <button type="button" class="tally-btn" aria-label="Αύξηση B πριν" onclick="adjustTally('before', 'B', 1)">+</button>
+                  </div>
+                </td>
+                <td>
+                  <div class="tally-ctrl">
+                    <button type="button" class="tally-btn" aria-label="Μείωση B μετά" onclick="adjustTally('after', 'B', -1)">−</button>
+                    <span id="tally-after-B">0</span>
+                    <button type="button" class="tally-btn" aria-label="Αύξηση B μετά" onclick="adjustTally('after', 'B', 1)">+</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>C · Συνέχεια Ευθύνης</strong></td>
+                <td>
+                  <div class="tally-ctrl">
+                    <button type="button" class="tally-btn" aria-label="Μείωση C πριν" onclick="adjustTally('before', 'C', -1)">−</button>
+                    <span id="tally-before-C">0</span>
+                    <button type="button" class="tally-btn" aria-label="Αύξηση C πριν" onclick="adjustTally('before', 'C', 1)">+</button>
+                  </div>
+                </td>
+                <td>
+                  <div class="tally-ctrl">
+                    <button type="button" class="tally-btn" aria-label="Μείωση C μετά" onclick="adjustTally('after', 'C', -1)">−</button>
+                    <span id="tally-after-C">0</span>
+                    <button type="button" class="tally-btn" aria-label="Αύξηση C μετά" onclick="adjustTally('after', 'C', 1)">+</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="chart-box" style="min-height: 220px; margin-top: var(--space-md);">
+            <canvas id="tallyShiftChart" aria-label="Γράφημα μεταβολής ψήφων πριν και μετά"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generated Verdict Summary Dossier -->
+      <div class="panel-highlight" style="margin-top: var(--space-lg);" id="verdict-dossier">
+        <div style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <i data-lucide="gavel" class="icon-md" style="color: var(--primary);" aria-hidden="true"></i>
+          <h3 class="subhead" style="margin: 0;">Σύνοψη Τελικής Ετυμηγορίας Ενόρκου</h3>
+        </div>
+        <p id="verdict-dossier-summary" style="margin: 0;">
+          Καταχωρίστε την ψήφο σας στις 3 υποθέσεις και επιλέξτε τα επιχειρήματα (Θετικά / Αρνητικά) που σας έπεισαν, ώστε να συνταχθεί το πρακτικό της ετυμηγορίας σας.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 5: STAGE C - THEOLOGICAL & PATRISTIC SYNTHESIS -->
+    <section id="stage-c" class="narrative-section reveal-on-scroll">
+      <div class="section-header">
+        <div class="section-kicker">
+          <i data-lucide="book-open" class="icon-sm" aria-hidden="true"></i>
+          <span>Στάδιο Γ΄ · Βιβλική &amp; Πατερική Προσέγγιση</span>
+        </div>
+        <h2 class="section-heading">Η Θεολογική Ανατροπή: Ο Χριστός ως ο Αληθινός <em>Σαμαρείτης</em></h2>
+        <p class="section-intro">
+          Στο τέλος της παραβολής, ο Χριστός δεν απαντά «ποιοι είναι οι πλησίον σου»,
+          αλλά ρωτά: «Ποιος από τους τρεις <em>έγινε</em> πλησίον στον τραυματισμένο;».
+          Η αγάπη υπερβαίνει κάθε σύνορο και αποκαλύπτει το μυστήριο της Θείας Κένωσης.
+        </p>
+      </div>
+
+      <!-- Inversion Comparison Cards -->
+      <div class="card-wrapper" style="margin-bottom: var(--space-xl);">
+        <div class="card-inner">
+          <div class="panel">
+            <span class="badge-brass">Η Ερώτηση του Νομικού</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">«Καὶ τίς ἐστίν μου πλησίον;»</h3>
+            <p style="margin: 0; color: var(--on-surface-variant);">
+              Στάση αμυντική και οριοθετική: αναζητά το ελάχιστο όριο υποχρέωσης, χωρίζοντας τους ανθρώπους σε δικαιούχους και ξένους.
+            </p>
+          </div>
+          <div class="panel-highlight">
+            <span class="badge-emerald">Η Ανατροπή του Χριστού</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">«Τίς πλησίον δοκεῖ σοι γεγονέναι;»</h3>
+            <p style="margin: 0;">
+              Στάση υπαρξιακής κένωσης: δεν ορίζει ο άλλος αν θα τον αγαπήσω, αλλά η δική μου ευσπλαχνία με καθιστά πλησίον του.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Patristic Symbol Explorer -->
+      <h3 class="subhead">Πατερική Ερμηνευτική: Τα 8 Σύμβολα της Παραβολής</h3>
+      <p style="margin-top: 0; color: var(--on-surface-variant);">
+        Επιλέξτε κάθε σύμβολο για να ανακαλύψετε τη βαθύτερη θεολογική και εκκλησιολογική του σημασία.
+      </p>
+
+      <div class="split-layout">
+        <div class="symbol-grid" role="list">
+          <button type="button" class="symbol-tile is-active" id="sym-btn-0" onclick="selectSymbol(0)">
+            <strong>1. Ο Ταξιδιώτης</strong>
+            <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">Ιερουσαλήμ → Ιεριχώ</span>
+          </button>
+          <button type="button" class="symbol-tile" id="sym-btn-1" onclick="selectSymbol(1)">
+            <strong>2. Οι Ληστές</strong>
+            <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">Απογύμνωση &amp; τραύμα</span>
+          </button>
+          <button type="button" class="symbol-tile" id="sym-btn-2" onclick="selectSymbol(2)">
+            <strong>3. Ιερέας &amp; Λευίτης</strong>
+            <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">Η ανεπάρκεια του Νόμου</span>
+          </button>
+          <button type="button" class="symbol-tile" id="sym-btn-3" onclick="selectSymbol(3)">
+            <strong>4. Ο Σαμαρείτης</strong>
+            <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">Ο Ξένος που σώζει</span>
+          </button>
+          <button type="button" class="symbol-tile" id="sym-btn-4" onclick="selectSymbol(4)">
+            <strong>5. Λάδι &amp; Κρασί</strong>
+            <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">Θεραπευτικά υλικά</span>
+          </button>
+          <button type="button" class="symbol-tile" id="sym-btn-5" onclick="selectSymbol(5)">
+            <strong>6. Το Πανδοχείο</strong>
+            <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">Τόπος αποκατάστασης</span>
+          </button>
+          <button type="button" class="symbol-tile" id="sym-btn-6" onclick="selectSymbol(6)">
+            <strong>7. Τα Δύο Δηνάρια</strong>
+            <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">Πνευματικά εφόδια</span>
+          </button>
+          <button type="button" class="symbol-tile" id="sym-btn-7" onclick="selectSymbol(7)">
+            <strong>8. Η Επιστροφή</strong>
+            <span style="font-size: 0.8125rem; color: var(--on-surface-variant);">Η υπόσχεση του Ξένου</span>
+          </button>
+        </div>
+
+        <div class="panel" id="symbol-detail-panel" aria-live="polite">
+          <span class="badge-emerald" id="symbol-detail-badge">Σύμβολο 1 από 8</span>
+          <h4 class="subhead" id="symbol-detail-title" style="margin-top: var(--space-sm);">Ο Τραυματισμένος Ταξιδιώτης</h4>
+          <p id="symbol-detail-meaning" style="margin-top: 0;">
+            Συμβολίζει την ανθρωπότητα που απομακρύνθηκε από την «άνω Ιερουσαλήμ» του Παραδείσου, κατέβηκε στην «Ιεριχώ» της φθοράς και πληγώθηκε βαριά από την αμαρτία.
+          </p>
+          <p id="symbol-detail-patristic" style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: 0;">
+            <strong>Θεολογική σύνδεση:</strong> Ο άνθρωπος δεν έχασε μόνο τα υλικά αγαθά του, αλλά έμεινε «ημιθανής» — με πληγωμένη τη θεία εικόνα μέσα του, ανίκανος να θεραπευτεί μόνος του.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Cloze Synthesis ("Συνθέτουμε την ερμηνεία") -->
+      <div class="panel" style="margin-top: var(--space-xl);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+          <h3 class="subhead" style="margin: 0;">Συνθέτουμε την Ερμηνεία</h3>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="clearCloze()">Καθαρισμός Κενών</button>
+        </div>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+          Επιλέξτε τις λέξεις από την Τράπεζα Λέξεων με τη σειρά, για να ολοκληρώσετε τη θεολογική σύνθεση της παραβολής (πατήστε ένα συμπληρωμένο κενό για να το αδειάσετε).
+        </p>
+
+        <div class="cloze-paragraph" id="cloze-text">
+          Ο άνθρωπος τραυματίζεται από την
+          <button type="button" class="cloze-slot" id="slot-0" onclick="clearSlot(0)">________</button>.
+          Ο
+          <button type="button" class="cloze-slot" id="slot-1" onclick="clearSlot(1)">________</button>
+          έρχεται για να τον θεραπεύσει και τον οδηγεί στην
+          <button type="button" class="cloze-slot" id="slot-2" onclick="clearSlot(2)">________</button>.
+          Εκεί συνεχίζεται η θεραπεία του μέσα από τα
+          <button type="button" class="cloze-slot" id="slot-3" onclick="clearSlot(3)">________</button>
+          και τον λόγο του Θεού, που περιέχεται στην
+          <button type="button" class="cloze-slot" id="slot-4" onclick="clearSlot(4)">________</button>
+          και την
+          <button type="button" class="cloze-slot" id="slot-5" onclick="clearSlot(5)">________</button>
+          Διαθήκη.
+        </div>
+
+        <div class="word-bank" id="word-bank" aria-label="Τράπεζα λέξεων">
+          <button type="button" class="word-chip" id="chip-0" onclick="pickWord(0)">Εκκλησία</button>
+          <button type="button" class="word-chip" id="chip-1" onclick="pickWord(1)">αμαρτία</button>
+          <button type="button" class="word-chip" id="chip-2" onclick="pickWord(2)">Παλαιά</button>
+          <button type="button" class="word-chip" id="chip-3" onclick="pickWord(3)">Χριστός</button>
+          <button type="button" class="word-chip" id="chip-4" onclick="pickWord(4)">Καινή</button>
+          <button type="button" class="word-chip" id="chip-5" onclick="pickWord(5)">μυστήρια</button>
+        </div>
+
+        <div class="btn-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn-primary btn-sm" onclick="checkCloze()">Έλεγχος Σύνθεσης</button>
+          <span id="cloze-feedback" class="status-note" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <!-- Scaffolding Question Level 3 -->
+      <div class="scaffold-box">
+        <div class="scaffold-level">Κλιμακωτό Ερώτημα · Επίπεδο 3 (Θεολογικό &amp; Υπαρξιακό)</div>
+        <h3 class="scaffold-question">
+          «Γιατί, σύμφωνα με αυτή την ερμηνεία, η Εκκλησία μοιάζει περισσότερο με θεραπευτήριο παρά με δικαστήριο, και πώς η "κένωση" ανατρέπει τα κοσμικά πρότυπα δύναμης;»
+        </h3>
+        <div class="field-group" style="margin-top: var(--space-sm);">
+          <label class="field-label" for="scaffold-q3">Υπαρξιακός αναστοχασμός &amp; στάση ζωής</label>
+          <textarea id="scaffold-q3" class="textarea-input" oninput="updateTextField('scaffoldQ3', this.value)" placeholder="Πώς μεταμορφώνει αυτή η οπτική τη στάση μας απέναντι στον «ξένο» ή τον «διαφορετικό»;"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER: EXPORT, RESET & SOURCES -->
+    <footer class="artifact-footer">
+      <div class="btn-row">
+        <button type="button" class="btn btn-emerald" onclick="exportWorksheet()">
+          <i data-lucide="download" class="icon-sm" aria-hidden="true"></i>
+          <span>Εξαγωγή Φύλλου Εργασίας (.txt)</span>
+        </button>
+
+        <button type="button" class="btn btn-secondary" id="reset-btn" data-armed="false" onclick="handleReset(this)">
+          <i data-lucide="rotate-ccw" class="icon-sm" aria-hidden="true"></i>
+          <span>Επαναφορά Δραστηριότητας</span>
+        </button>
+
+        <span id="footer-status" class="status-note" aria-live="polite"></span>
+      </div>
+
+      <p class="sources-note">
+        <strong>Πηγές &amp; Μεθοδολογικό Υπόβαθρο:</strong> Ευαγγέλιο κατά Λουκάν (Λουκ. 10,25–37) ·
+        Οδηγός Παιδαγωγικής Μεθοδολογίας «Κλιμακωτά Ερωτήματα &amp; Τριπλή Υπαρξιακή Προσέγγιση» ·
+        Υλικό Τάξης MindPalaceVR («Ο Καλός Σαμαρείτης — Ανακαλύπτοντας το Βαθύτερο Νόημα» και «Πιλοτική Δοκιμή Καταγραφής Ψήφων Τάξης»).
+      </p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       DATA CATALOGS (Backtick template literals for safe string escaping)
+       ========================================================================= */
+    const TREE_NODES = {
+      root: {
+        badge: `Αφετηρία · Λουκ. 10,30`,
+        title: `Ο Άνθρωπος που Έπεσε στους Ληστές`,
+        quote: `«Ἄνθρωπός τις κατέβαινεν ἀπὸ Ἰερουσαλὴμ εἰς Ἰεριχώ, καὶ λῃσταῖς περιέπεσεν...»`,
+        motive: `Πλήρης ευαλωτότητα· ο τραυματίας έχει χάσει τα ρούχα του (δεν φαίνεται καν η εθνικότητα ή η τάξη του), τις δυνάμεις του και κάθε ατομική άμυνα.`,
+        action: `Η ανώνυμη οδύνη γίνεται το κριτήριο που θα αποκαλύψει την αλήθεια κάθε διερχόμενου.`,
+        outcome: `Η επιβίωσή του εξαρτάται εξ ολοκλήρου από το αν ο επόμενος διαβάτης θα παραμερίσει τον φόβο και τους τύπους.`
+      },
+      priest_pass: {
+        badge: `1. Ο Ιερέας · Πραγματική Επιλογή`,
+        title: `Είδε και Αντιπαρήλθε από την Απέναντι Πλευρά`,
+        quote: `«Κατὰ συγκυρίαν δὲ ἱερεύς τις κατέβαινεν ἐν τῇ ὁδῷ ἐκείνῃ, καὶ ἰδὼν αὐτὸν ἀντιπαρῆλθεν.»`,
+        motive: `Συνδυασμός φόβου για ενέδρα ληστών και προσκόλλησης στον Νόμο τελετουργικής καθαρότητας (Λευιτ. 21: μη επαφή με αίμα ή νεκρό).`,
+        action: `Αλλάζει πλευρά δρόμου για να διαφυλάξει το πρόγραμμα και τη θεσμική του καθαρότητα.`,
+        outcome: `Το τυπικό καθήκον διασώζεται, αλλά ο ετοιμοθάνατος παραμένει αβοήθητος στο περιθώριο.`
+      },
+      priest_alt: {
+        badge: `1. Ο Ιερέας · Υποθετική Διακλάδωση`,
+        title: `Τι θα συνέβαινε αν ανέστελλε τον τυπικό κανόνα;`,
+        quote: `«Ἔλεος θέλω καὶ οὐ θυσίαν» (Ματθ. 9,13 / Ωσ. 6,6)`,
+        motive: `Προτεραιότητα στη διάσωση της ανθρώπινης ζωής (pikuach nefesh) έναντι του τελετουργικού τύπου.`,
+        action: `Θα δεχόταν πρόσκαιρη τελετουργική ακαθαρσία για να προσφέρει πρώτες βοήθειες.`,
+        outcome: `Η θρησκευτική πράξη θα γινόταν γέφυρα ελέους και όχι τείχος απομάκρυνσης.`
+      },
+      levite_pass: {
+        badge: `2. Ο Λευίτης · Πραγματική Επιλογή`,
+        title: `Πλησίασε στον Τόπο, Είδε και Αντιπαρήλθε`,
+        quote: `«Ὁμοίως δὲ καὶ Λευίτης γενόμενος κατὰ τὸν τόπον, ἐλθὼν καὶ ἰδὼν ἀντιπαρῆλθεν.»`,
+        motive: `Διαπίστωσε από κοντά τη σοβαρότητα της πληγής, αλλά τον κατέλαβε η ανασφάλεια, η αίσθηση αδυναμίας και η μίμηση της στάσης του Ιερέα.`,
+        action: `Εξετάζει την κατάσταση επιφανειακά και αποχωρεί χωρίς να αναλάβει ευθύνη.`,
+        outcome: `Η οπτική εγγύτητα χωρίς εμπλοκή παγιώνει την αδιαφορία.`
+      },
+      levite_alt: {
+        badge: `2. Ο Λευίτης · Υποθετική Διακλάδωση`,
+        title: `Τι θα συνέβαινε αν έσπαγε την αδράνεια;`,
+        quote: `Αλληλεγγύη πέρα από το φόβο της μοναχικής ευθύνης.`,
+        motive: `Η αναγνώριση ότι ακόμη και με περιορισμένα μέσα μπορείς να σταθείς δίπλα στον άλλον ή να ζητήσεις συνδρομή.`,
+        action: `Θα έμενε δίπλα στον τραυματία μέχρι να εξασφαλίσει ασφαλή μεταφορά.`,
+        outcome: `Θα διέκοπτε τη «σκυταλοδρομία της αδιαφορίας» που ξεκίνησε ο πρώτος διαβάτης.`
+      },
+      samaritan_care: {
+        badge: `3. Ο Σαμαρείτης · Στάση 1 (Άμεση Φροντίδα)`,
+        title: `Εσπλαγχνίσθη, Έδεσε τα Τραύματα & τον Μετέφερε`,
+        quote: `«Σαμαρείτης δέ τις ὁδεύων ἦλθε κατ’ αὐτόν, καὶ ἰδὼν αὐτὸν ἐσπλαγχνίσθη...»`,
+        motive: `Βαθύς εσωτερικός συγκλονισμός (σπλαχνισμός) που υπερβαίνει την εθνοτική έχθρα Ιουδαίων–Σαμαρειτών και τον κίνδυνο του δρόμου.`,
+        action: `Πλησιάζει, ρίχνει λάδι (ανακούφιση) και κρασί (απολύμανση), δένει τα τραύματα και τον ανεβάζει στο δικό του ζώο περπατώντας ο ίδιος.`,
+        outcome: `Η συμπάθεια μετατρέπεται σε σωματική επαφή, θυσία άνεσης και διάσωση.`
+      },
+      samaritan_inn: {
+        badge: `3. Ο Σαμαρείτης · Στάση 2 (Διαρκής Ευθύνη)`,
+        title: `Το Πανδοχείο, τα Δύο Δηνάρια & η Υπόσχεση Επιστροφής`,
+        quote: `«Ἐπιμελήθητι αὐτοῦ, καὶ ὅ τι ἂν προσδαπανήσῃς ἐγὼ ἐν τῷ ἐπανέρχεσθαί με ἀποδώσω σοι.»`,
+        motive: `Η ευσπλαχνία δεν εξαντλείται σε μια στιγμιαία καλή πράξη· απαιτεί θεσμική φροντίδα και συνέχεια.`,
+        action: `Παραδίδει τον τραυματία στον πανδοχέα, προπληρώνει δύο δηνάρια και δεσμεύεται να καλύψει κάθε επιπλέον δαπάνη.`,
+        outcome: `Καθιερώνει ένα πρότυπο κοινότητας φροντίδας όπου η ευθύνη έχει συνέχεια στον χρόνο.`
+      }
+    };
+
+    const SYMBOLS_DATA = [
+      {
+        title: `Ο Τραυματισμένος Ταξιδιώτης`,
+        meaning: `Συμβολίζει την ανθρωπότητα που απομακρύνθηκε από την «άνω Ιερουσαλήμ» του Παραδείσου, κατέβηκε στην «Ιεριχώ» της φθοράς και πληγώθηκε βαριά από την αμαρτία.`,
+        patristic: `Ο άνθρωπος δεν έχασε μόνο τα υλικά αγαθά του, αλλά έμεινε «ημιθανής» — με πληγωμένη τη θεία εικόνα μέσα του, ανίκανος να θεραπευτεί μόνος του.`
+      },
+      {
+        title: `Οι Ληστές`,
+        meaning: `Συμβολίζουν τον διάβολο, τα πάθη και τις δυνάμεις του κακού που απογυμνώνουν τον άνθρωπο από τη χάρη της αθανασίας και τον εγκαταλείπουν πληγωμένο.`,
+        patristic: `Κατά τους Πατέρες, τα τραύματα είναι οι πνευματικές πληγές των παθών που στερούν από την ψυχή την εσωτερική της ειρήνη.`
+      },
+      {
+        title: `Ο Ιερέας και ο Λευίτης`,
+        meaning: `Εκφράζουν τον παλαιό Νόμο και τους Προφήτες, οι οποίοι διαπιστώνουν την πτώση και την ασθένεια του ανθρώπου, αλλά δεν αρκούν από μόνοι τους για να τον θεραπεύσουν ριζικά.`,
+        patristic: `Η τυπική γνώση του Νόμου χωρίς τη ζωοποιό χάρη της αγάπης μένει αδύναμη μπροστά στο βάθος της ανθρώπινης φθοράς.`
+      },
+      {
+        title: `Ο Σαμαρείτης — Ο Ξένος`,
+        meaning: `Είναι ο Ίδιος ο Χριστός, ο οποίος «κένωσε» εαυτόν, κατέβηκε από τον ουρανό και έγινε άνθρωπος («ξένος» προς την αμαρτία και «πλησίον» στην οδύνη μας).`,
+        patristic: `Όπως ο Σαμαρείτης θεωρούνταν αλλότριος από τους Ιουδαίους, έτσι και ο Χριστός χλευάστηκε («Σαμαρείτης εἶ σύ», Ιω. 8,48), αλλά έγινε ο μοναδικός Σωτήρας.`
+      },
+      {
+        title: `Το Λάδι και το Κρασί`,
+        meaning: `Συμβολίζουν τα Μυστήρια της Εκκλησίας (Βάπτισμα, Χρίσμα, Θεία Ευχαριστία, Εξομολόγηση), μέσω των οποίων ο άνθρωπος λαμβάνει τη θεραπευτική χάρη του Θεού.`,
+        patristic: `Το κρασί (αυστηρός έλεγχος/μετάνοια και Ευχαριστιακό αίμα) καθαρίζει την πληγή, ενώ το λάδι (έλεος και Άγιο Πνεύμα) καταπραΰνει και επουλώνει.`
+      },
+      {
+        title: `Το Πανδοχείο`,
+        meaning: `Συμβολίζει την Εκκλησία ως χώρο υποδοχής, αγάπης και πνευματικής θεραπείας για κάθε τραυματισμένο άνθρωπο, ανεξαρτήτως προέλευσης.`,
+        patristic: `Είναι «παν-δοχείο» — χώρος που δέχεται τους πάντες (αμαρτωλούς, ξένους, πληγωμένους) και λειτουργεί ως νοσοκομείο ψυχών, όχι ως δικαστήριο.`
+      },
+      {
+        title: `Τα Δύο Δηνάρια`,
+        meaning: `Τα δύο πνευματικά εφόδια που παραδίδει ο Χριστός στον «πανδοχέα» (την Εκκλησία) για τη συνέχιση της θεραπείας: η Παλαιά και η Καινή Διαθήκη.`,
+        patristic: `Ο λόγος του Θεού τρέφει και καθοδηγεί την αποκατάσταση του ανθρώπου μέχρι την τελική του ίαση.`
+      },
+      {
+        title: `Η Υπόσχεση της Επιστροφής`,
+        meaning: `Η δέσμευση του Σαμαρείτη ότι θα επιστρέψει και θα αποδώσει ό,τι δαπανήθηκε επιπλέον παραπέμπει στη Δευτέρα Παρουσία του Χριστού.`,
+        patristic: `Η φροντίδα της Εκκλησίας στην ιστορία συνδέεται με την εσχατολογική ελπίδα της τελικής δικαίωσης και πληρότητας.`
+      }
+    ];
+
+    const CLOZE_EXPECTED = [`αμαρτία`, `Χριστός`, `Εκκλησία`, `μυστήρια`, `Παλαιά`, `Καινή`];
+    const WORD_BANK = [`Εκκλησία`, `αμαρτία`, `Παλαιά`, `Χριστός`, `Καινή`, `μυστήρια`];
+
+    const VERDICT_LABELS = {
+      priest: {
+        justified: `Δικαιολογημένος`,
+        partial: `Εν μέρει Υπεύθυνος`,
+        guilty: `Ηθικά Ελλειμματικός`
+      },
+      levite: {
+        justified: `Δικαιολογημένος`,
+        partial: `Εν μέρει Υπεύθυνος`,
+        guilty: `Ηθικά Ελλειμματικός`
+      },
+      samaritan: {
+        exemplary: `Υπόδειγμα Πλησίον`,
+        risky: `Θαυμαστό αλλά Ριψοκίνδυνο`,
+        excessive: `Υπερβολική Δέσμευση`
+      }
+    };
+
+    /* =========================================================================
+       APPLICATION STATE
+       ========================================================================= */
+    let appState = {
+      initialVote: null,
+      finalVote: null,
+      stanceShift: null,
+      stage1Rationale: ``,
+      scaffoldQ1: ``,
+      scaffoldQ2: ``,
+      scaffoldQ3: ``,
+      juryFinalNote: ``,
+      deconstructOpen: [false, false, false],
+      selectedTreeNode: `root`,
+      simChoices: { 1: null, 2: null, 3: null },
+      chainLevel: `all`,
+      juryArgs: {
+        priest: {},
+        levite: {},
+        samaritan: {}
+      },
+      juryVerdicts: {
+        priest: null,
+        levite: null,
+        samaritan: null
+      },
+      tally: {
+        before: { A: 0, B: 0, C: 0 },
+        after: { A: 0, B: 0, C: 0 }
+      },
+      selectedSymbol: 0,
+      studiedSymbols: [0],
+      clozeSlots: [null, null, null, null, null, null],
+      clozeChecked: false
+    };
+
+    let travelersChart = null;
+    let tallyChart = null;
+
+    /* =========================================================================
+       PERSISTENCE HELPERS (notebookAppApi)
+       ========================================================================= */
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* Fail silently in standalone local preview */
+      }
+      updateProgressBadge();
+    }
+
+    function updateProgressBadge() {
+      let done = 0;
+      if (appState.initialVote) done++;
+      if (appState.simChoices[1] && appState.simChoices[2] && appState.simChoices[3]) done++;
+      if (appState.juryVerdicts.priest && appState.juryVerdicts.levite && appState.juryVerdicts.samaritan) done++;
+      if (appState.clozeChecked || appState.studiedSymbols.length >= 4) done++;
+
+      const textEl = document.getElementById('progress-text');
+      if (textEl) {
+        textEl.textContent = `${done} / 4 Στάδια Ολοκληρωμένα`;
+      }
+    }
+
+    /* =========================================================================
+       NAVIGATION & TEXT INPUTS
+       ========================================================================= */
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function updateTextField(key, value) {
+      appState[key] = value;
+      saveState();
+    }
+
+    /* =========================================================================
+       STAGE A: INITIAL VOTE & DECONSTRUCTION
+       ========================================================================= */
+    function setInitialVote(choice) {
+      appState.initialVote = choice;
+      renderInitialVote();
+      saveState();
+    }
+
+    function renderInitialVote() {
+      ['A', 'B', 'C'].forEach(function(opt) {
+        const btn = document.getElementById(`init-vote-${opt}`);
+        if (btn) {
+          btn.classList.toggle('is-selected', appState.initialVote === opt);
+        }
+      });
+      const status = document.getElementById('init-vote-status');
+      if (status) {
+        status.textContent = appState.initialVote
+          ? `Καταχωρίθηκε η αρχική επιλογή ${appState.initialVote}. Συνεχίστε στο Δέντρο Αποφάσεων.`
+          : ``;
+      }
+    }
+
+    function toggleDeconstruct(idx) {
+      appState.deconstructOpen[idx] = !appState.deconstructOpen[idx];
+      renderDeconstruct();
+      saveState();
+    }
+
+    function renderDeconstruct() {
+      [0, 1, 2].forEach(function(idx) {
+        const panel = document.getElementById(`deconstruct-panel-${idx}`);
+        const label = document.getElementById(`deconstruct-btn-${idx}`);
+        const isOpen = Boolean(appState.deconstructOpen[idx]);
+        if (panel) panel.hidden = !isOpen;
+        if (label) label.textContent = isOpen ? `Απόκρυψη Αποδόμησης` : `Αποδόμηση Παραδοχής`;
+      });
+    }
+
+    /* =========================================================================
+       DECISION TREE & TRAVELER SIMULATOR
+       ========================================================================= */
+    function selectTreeNode(nodeId) {
+      if (!TREE_NODES[nodeId]) return;
+      appState.selectedTreeNode = nodeId;
+      renderTreeNode();
+      saveState();
+    }
+
+    function renderTreeNode() {
+      const id = appState.selectedTreeNode || `root`;
+      const data = TREE_NODES[id];
+      if (!data) return;
+
+      Object.keys(TREE_NODES).forEach(function(key) {
+        const btn = document.getElementById(`node-btn-${key}`);
+        if (btn) btn.classList.toggle('is-active', key === id);
+        const rect = document.getElementById(`svg-node-${key}`);
+        if (rect) {
+          rect.setAttribute('stroke-width', key === id ? '3.5' : '1.5');
+        }
+      });
+
+      const badge = document.getElementById('tree-detail-badge');
+      const title = document.getElementById('tree-detail-title');
+      const quote = document.getElementById('tree-detail-quote');
+      const motive = document.getElementById('tree-detail-motive');
+      const action = document.getElementById('tree-detail-action');
+      const outcome = document.getElementById('tree-detail-outcome');
+
+      if (badge) badge.textContent = data.badge;
+      if (title) title.textContent = data.title;
+      if (quote) quote.textContent = data.quote;
+      if (motive) motive.textContent = data.motive;
+      if (action) action.textContent = data.action;
+      if (outcome) outcome.textContent = data.outcome;
+    }
+
+    function setSimChoice(step, val) {
+      appState.simChoices[step] = val;
+      renderSimChoices();
+      saveState();
+    }
+
+    function renderSimChoices() {
+      const map = {
+        1: ['avoid', 'peek', 'stop'],
+        2: ['rule', 'partial', 'give'],
+        3: ['none', 'delegate', 'commit']
+      };
+      [1, 2, 3].forEach(function(step) {
+        map[step].forEach(function(val) {
+          const btn = document.getElementById(`sim-${step}-${val}`);
+          if (btn) btn.classList.toggle('is-active', appState.simChoices[step] === val);
+        });
+      });
+
+      const c1 = appState.simChoices[1];
+      const c2 = appState.simChoices[2];
+      const c3 = appState.simChoices[3];
+      const badge = document.getElementById('sim-result-badge');
+      const box = document.getElementById('sim-feedback-box');
+      const title = document.getElementById('sim-feedback-title');
+      const desc = document.getElementById('sim-feedback-desc');
+
+      if (!c1 || !c2 || !c3) {
+        if (box) box.hidden = true;
+        if (badge) badge.textContent = `Επιλέξτε και στα 3 σημεία`;
+        return;
+      }
+
+      if (box) box.hidden = false;
+      if (c1 === 'stop' && c2 === 'give' && c3 === 'commit') {
+        if (badge) badge.textContent = `Στάση Σαμαρείτη`;
+        if (title) title.textContent = `Προσέγγιση Έμπρακτης Ευσπλαχνίας (Σαμαρείτης)`;
+        if (desc) desc.textContent = `Ξεπεράσατε τόσο τον φόβο της ενέδρας όσο και τα όρια της στιγμιαίας βοήθειας, δεσμευόμενοι για τη συνέχεια της αποκατάστασης.`;
+      } else if (c1 === 'avoid' && c2 === 'rule') {
+        if (badge) badge.textContent = `Στάση Ιερέα`;
+        if (title) title.textContent = `Προτεραιότητα Ασφάλειας & Τυπικού (Ιερέας)`;
+        if (desc) desc.textContent = `Η προστασία του προγράμματος και του τυπικού κανόνα οδήγησε σε αποφυγή κάθε ρίσκου, αφήνοντας όμως την ανάγκη ακάλυπτη.`;
+      } else if (c1 === 'peek' && (c2 === 'partial' || c2 === 'rule')) {
+        if (badge) badge.textContent = `Στάση Λευίτη`;
+        if (title) title.textContent = `Διστακτική Εγγύτητα (Λευίτης)`;
+        if (desc) desc.textContent = `Πλησιάσατε αρκετά ώστε να αντιληφθείτε το πρόβλημα, αλλά η επιφύλαξη εμπόδισε την αποφασιστική ανάληψη ευθύνης.`;
+      } else {
+        if (badge) badge.textContent = `Μικτή Διαδρομή`;
+        if (title) title.textContent = `Μερική Παρέμβαση με Όρια`;
+        if (desc) desc.textContent = `Εκφράσατε διάθεση ανταπόκρισης, όμως σε ένα από τα στάδια τέθηκε φραγμός (φόβος, κόστος ή διάρκεια). Παρατηρήστε πώς η αλλαγή ενός βήματος μεταμορφώνει το αποτέλεσμα.`;
+      }
+    }
+
+    /* =========================================================================
+       CONSEQUENCES CHAIN FILTER
+       ========================================================================= */
+    function setChainLevel(level) {
+      appState.chainLevel = level;
+      renderChainLevel();
+      saveState();
+    }
+
+    function renderChainLevel() {
+      const active = appState.chainLevel || `all`;
+      ['all', 'individual', 'social', 'existential'].forEach(function(lvl) {
+        const btn = document.getElementById(`chain-filter-${lvl}`);
+        if (btn) btn.classList.toggle('is-active', lvl === active);
+      });
+      const steps = document.querySelectorAll('.chain-step');
+      steps.forEach(function(step) {
+        const lvl = step.getAttribute('data-level');
+        step.hidden = !(active === 'all' || lvl === active);
+      });
+    }
+
+    /* =========================================================================
+       JURY COURT & FINAL VERDICT
+       ========================================================================= */
+    function toggleJuryArg(person, argKey, checked) {
+      if (!appState.juryArgs[person]) appState.juryArgs[person] = {};
+      appState.juryArgs[person][argKey] = checked;
+      renderVerdictDossier();
+      saveState();
+    }
+
+    function setJuryVerdict(person, verdict) {
+      appState.juryVerdicts[person] = verdict;
+      renderJuryCourt();
+      renderVerdictDossier();
+      saveState();
+    }
+
+    function renderJuryCourt() {
+      const people = {
+        priest: ['justified', 'partial', 'guilty'],
+        levite: ['justified', 'partial', 'guilty'],
+        samaritan: ['exemplary', 'risky', 'excessive']
+      };
+
+      Object.keys(people).forEach(function(person) {
+        const currentVerdict = appState.juryVerdicts[person];
+        people[person].forEach(function(v) {
+          const btn = document.getElementById(`v-${person}-${v}`);
+          if (btn) btn.classList.toggle('is-active', currentVerdict === v);
+        });
+
+        const badge = document.getElementById(`verdict-badge-${person}`);
+        if (badge) {
+          badge.textContent = currentVerdict
+            ? `Ετυμηγορία: ${VERDICT_LABELS[person][currentVerdict]}`
+            : `Εκκρεμεί Ετυμηγορία`;
+        }
+
+        const args = appState.juryArgs[person] || {};
+        ['pro1', 'pro2', 'pro3', 'con1', 'con2', 'con3'].forEach(function(k) {
+          const prefix = k.startsWith('pro') ? 'pro-' + k.slice(3) : 'con-' + k.slice(3);
+          const cb = document.getElementById(`arg-${person}-${prefix}`);
+          if (cb) cb.checked = Boolean(args[k]);
+        });
+      });
+    }
+
+    function setFinalVote(choice) {
+      appState.finalVote = choice;
+      renderFinalVote();
+      renderVerdictDossier();
+      saveState();
+    }
+
+    function setStanceShift(shift) {
+      appState.stanceShift = shift;
+      renderFinalVote();
+      renderVerdictDossier();
+      saveState();
+    }
+
+    function renderFinalVote() {
+      ['A', 'B', 'C'].forEach(function(opt) {
+        const btn = document.getElementById(`final-vote-${opt}`);
+        if (btn) btn.classList.toggle('is-selected', appState.finalVote === opt);
+      });
+      ['kept', 'changed', 'unsure'].forEach(function(s) {
+        const btn = document.getElementById(`shift-${s}`);
+        if (btn) btn.classList.toggle('is-active', appState.stanceShift === s);
+      });
+    }
+
+    function adjustTally(phase, opt, delta) {
+      if (!appState.tally[phase]) return;
+      const next = Math.max(0, (appState.tally[phase][opt] || 0) + delta);
+      appState.tally[phase][opt] = next;
+      renderTally();
+      saveState();
+    }
+
+    function loadSampleTally() {
+      appState.tally = {
+        before: { A: 7, B: 11, C: 4 },
+        after: { A: 2, B: 8, C: 12 }
+      };
+      renderTally();
+      saveState();
+    }
+
+    function renderTally() {
+      ['before', 'after'].forEach(function(phase) {
+        ['A', 'B', 'C'].forEach(function(opt) {
+          const el = document.getElementById(`tally-${phase}-${opt}`);
+          if (el) el.textContent = String(appState.tally[phase][opt] || 0);
+        });
+      });
+      updateTallyChart();
+    }
+
+    function renderVerdictDossier() {
+      const box = document.getElementById('verdict-dossier-summary');
+      if (!box) return;
+
+      let prosCount = 0;
+      let consCount = 0;
+      ['priest', 'levite', 'samaritan'].forEach(function(p) {
+        const args = appState.juryArgs[p] || {};
+        ['pro1', 'pro2', 'pro3'].forEach(function(k) { if (args[k]) prosCount++; });
+        ['con1', 'con2', 'con3'].forEach(function(k) { if (args[k]) consCount++; });
+      });
+
+      const vPriest = appState.juryVerdicts.priest ? VERDICT_LABELS.priest[appState.juryVerdicts.priest] : `μη καταχωρισμένη`;
+      const vLevite = appState.juryVerdicts.levite ? VERDICT_LABELS.levite[appState.juryVerdicts.levite] : `μη καταχωρισμένη`;
+      const vSam = appState.juryVerdicts.samaritan ? VERDICT_LABELS.samaritan[appState.juryVerdicts.samaritan] : `μη καταχωρισμένη`;
+
+      const shiftMap = {
+        kept: `διατήρησε την αρχική επιλογή`,
+        changed: `μετακινήθηκε σε νέα επιλογή μετά τη διερεύνηση`,
+        unsure: `παραμένει σε ανοιχτό αναστοχασμό`
+      };
+      const shiftText = appState.stanceShift ? shiftMap[appState.stanceShift] : `δεν έχει καταγραφεί ακόμη`;
+
+      box.textContent =
+        `Σταθμίσατε ${prosCount} θετικά επιχειρήματα και ${consCount} αρνητικά/ρίσκα. ` +
+        `Ετυμηγορία για Ιερέα: ${vPriest} · για Λευίτη: ${vLevite} · για Σαμαρείτη: ${vSam}. ` +
+        `Μετά την ακροαματική διαδικασία, η στάση σας: ${shiftText}.`;
+    }
+
+    /* =========================================================================
+       STAGE C: PATRISTIC SYMBOLS & CLOZE SYNTHESIS
+       ========================================================================= */
+    function selectSymbol(idx) {
+      if (!SYMBOLS_DATA[idx]) return;
+      appState.selectedSymbol = idx;
+      if (appState.studiedSymbols.indexOf(idx) === -1) {
+        appState.studiedSymbols.push(idx);
+      }
+      renderSymbols();
+      saveState();
+    }
+
+    function renderSymbols() {
+      const idx = appState.selectedSymbol || 0;
+      const data = SYMBOLS_DATA[idx];
+      if (!data) return;
+
+      SYMBOLS_DATA.forEach(function(_, i) {
+        const btn = document.getElementById(`sym-btn-${i}`);
+        if (btn) {
+          btn.classList.toggle('is-active', i === idx);
+          btn.classList.toggle('is-studied', appState.studiedSymbols.indexOf(i) !== -1);
+        }
+      });
+
+      const badge = document.getElementById('symbol-detail-badge');
+      const title = document.getElementById('symbol-detail-title');
+      const meaning = document.getElementById('symbol-detail-meaning');
+      const patristic = document.getElementById('symbol-detail-patristic');
+
+      if (badge) badge.textContent = `Σύμβολο ${idx + 1} από ${SYMBOLS_DATA.length}`;
+      if (title) title.textContent = data.title;
+      if (meaning) meaning.textContent = data.meaning;
+      if (patristic) patristic.innerHTML = `<strong>Θεολογική σύνδεση:</strong> ${data.patristic}`;
+    }
+
+    function pickWord(chipIdx) {
+      const word = WORD_BANK[chipIdx];
+      if (!word) return;
+      const nextEmpty = appState.clozeSlots.indexOf(null);
+      if (nextEmpty === -1) return;
+      appState.clozeSlots[nextEmpty] = word;
+      appState.clozeChecked = false;
+      renderCloze();
+      saveState();
+    }
+
+    function clearSlot(slotIdx) {
+      appState.clozeSlots[slotIdx] = null;
+      appState.clozeChecked = false;
+      renderCloze();
+      saveState();
+    }
+
+    function clearCloze() {
+      appState.clozeSlots = [null, null, null, null, null, null];
+      appState.clozeChecked = false;
+      renderCloze();
+      saveState();
+    }
+
+    function checkCloze() {
+      appState.clozeChecked = true;
+      renderCloze();
+      saveState();
+    }
+
+    function renderCloze() {
+      const usedWords = appState.clozeSlots.filter(Boolean);
+      WORD_BANK.forEach(function(word, idx) {
+        const chip = document.getElementById(`chip-${idx}`);
+        if (chip) chip.disabled = usedWords.indexOf(word) !== -1;
+      });
+
+      let correctCount = 0;
+      for (let i = 0; i < 6; i++) {
+        const slotEl = document.getElementById(`slot-${i}`);
+        if (!slotEl) continue;
+        const val = appState.clozeSlots[i];
+        slotEl.textContent = val || `________`;
+        slotEl.classList.remove('is-correct', 'is-wrong');
+        if (appState.clozeChecked && val) {
+          if (val === CLOZE_EXPECTED[i]) {
+            slotEl.classList.add('is-correct');
+            correctCount++;
+          } else {
+            slotEl.classList.add('is-wrong');
+          }
+        }
+      }
+
+      const fb = document.getElementById('cloze-feedback');
+      if (fb) {
+        fb.classList.remove('is-error');
+        if (!appState.clozeChecked) {
+          fb.textContent = ``;
+        } else if (usedWords.length < 6) {
+          fb.classList.add('is-error');
+          fb.textContent = `Συμπληρώστε και τα 6 κενά από την τράπεζα λέξεων πριν από τον έλεγχο.`;
+        } else if (correctCount === 6) {
+          fb.textContent = `Άριστη σύνθεση (6/6): Ο Χριστός ως Σαμαρείτης οδηγεί την πληγωμένη ανθρωπότητα στο θεραπευτήριο της Εκκλησίας.`;
+        } else {
+          fb.classList.add('is-error');
+          fb.textContent = `${correctCount} από 6 σωστά. Πατήστε στα επισημασμένα κενά για να δοκιμάσετε ξανά.`;
+        }
+      }
+    }
+
+    /* =========================================================================
+       CHARTS (Chart.js using resolved CSS custom properties)
+       ========================================================================= */
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function initCharts() {
+      if (typeof Chart === 'undefined') return;
+
+      const cPrimary = cssVar('--data-1');
+      const cEmerald = cssVar('--data-2');
+      const cBrass = cssVar('--data-3');
+      const cInk = cssVar('--on-surface');
+      const cMuted = cssVar('--on-surface-variant');
+      const cGrid = cssVar('--outline-variant');
+
+      const profileCanvas = document.getElementById('travelersProfileChart');
+      if (profileCanvas) {
+        travelersChart = new Chart(profileCanvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: [
+              'Προστασία Ατομικής Ασφάλειας',
+              'Τυπική Νομιμότητα / Κανόνας',
+              'Υπέρβαση Εγωκεντρισμού',
+              'Θεραπευτικός Αντίκτυπος στην Κοινότητα'
+            ],
+            datasets: [
+              {
+                label: 'Ιερέας',
+                data: [9, 9.5, 1.5, 1],
+                backgroundColor: cBrass,
+                borderRadius: 4
+              },
+              {
+                label: 'Λευίτης',
+                data: [8, 7.5, 2.5, 1.5],
+                backgroundColor: cPrimary,
+                borderRadius: 4
+              },
+              {
+                label: 'Σαμαρείτης',
+                data: [2, 3, 9.5, 10],
+                backgroundColor: cEmerald,
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 10,
+                grid: { color: cGrid },
+                ticks: { color: cMuted }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: cInk }
+              }
+            },
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { color: cInk }
+              }
+            }
+          }
+        });
+      }
+
+      const tallyCanvas = document.getElementById('tallyShiftChart');
+      if (tallyCanvas) {
+        tallyChart = new Chart(tallyCanvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: ['A · Παρατήρηση', 'B · Άμεση Φροντίδα', 'C · Συνέχεια Ευθύνης'],
+            datasets: [
+              {
+                label: 'Ψήφοι Πριν',
+                data: [0, 0, 0],
+                backgroundColor: cBrass,
+                borderRadius: 4
+              },
+              {
+                label: 'Ψήφοι Μετά',
+                data: [0, 0, 0],
+                backgroundColor: cEmerald,
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: { stepSize: 1, color: cMuted },
+                grid: { color: cGrid }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: cInk }
+              }
+            },
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { color: cInk }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function updateTallyChart() {
+      if (!tallyChart) return;
+      tallyChart.data.datasets[0].data = [
+        appState.tally.before.A || 0,
+        appState.tally.before.B || 0,
+        appState.tally.before.C || 0
+      ];
+      tallyChart.data.datasets[1].data = [
+        appState.tally.after.A || 0,
+        appState.tally.after.B || 0,
+        appState.tally.after.C || 0
+      ];
+      tallyChart.update();
+    }
+
+    /* =========================================================================
+       EXPORT & INLINE TWO-STEP RESET
+       ========================================================================= */
+    function exportWorksheet() {
+      const lines = [
+        `ΦΥΛΛΟ ΕΡΓΑΣΙΑΣ: Ο ΚΑΛΟΣ ΣΑΜΑΡΕΙΤΗΣ (Λουκ. 10,25-37)`,
+        `===================================================`,
+        `1. ΑΡΧΙΚΗ ΕΠΙΛΟΓΗ (ΠΡΙΝ): ${appState.initialVote || '-'}`,
+        `   Αιτιολόγηση: ${appState.stage1Rationale || '-'}`,
+        ``,
+        `2. ΚΛΙΜΑΚΩΤΟ ΕΡΩΤΗΜΑ 1 (ΒΙΩΜΑΤΙΚΟ):`,
+        `   ${appState.scaffoldQ1 || '-'}`,
+        ``,
+        `3. ΚΛΙΜΑΚΩΤΟ ΕΡΩΤΗΜΑ 2 (ΦΙΛΟΣΟΦΙΚΟ):`,
+        `   ${appState.scaffoldQ2 || '-'}`,
+        ``,
+        `4. ΕΤΥΜΗΓΟΡΙΑ ΔΙΚΑΣΤΗΡΙΟΥ ΕΝΟΡΚΩΝ:`,
+        `   - Ιερέας: ${appState.juryVerdicts.priest ? VERDICT_LABELS.priest[appState.juryVerdicts.priest] : '-'}`,
+        `   - Λευίτης: ${appState.juryVerdicts.levite ? VERDICT_LABELS.levite[appState.juryVerdicts.levite] : '-'}`,
+        `   - Σαμαρείτης: ${appState.juryVerdicts.samaritan ? VERDICT_LABELS.samaritan[appState.juryVerdicts.samaritan] : '-'}`,
+        `   Τελική Επιλογή (Μετά): ${appState.finalVote || '-'}`,
+        `   Τελική Αιτιολόγηση: ${appState.juryFinalNote || '-'}`,
+        ``,
+        `5. ΚΛΙΜΑΚΩΤΟ ΕΡΩΤΗΜΑ 3 (ΘΕΟΛΟΓΙΚΟ):`,
+        `   ${appState.scaffoldQ3 || '-'}`
+      ];
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'kalos-samareitis-fyllo-ergasias.txt'
+        });
+      }
+      const status = document.getElementById('footer-status');
+      if (status) status.textContent = `Το φύλλο εργασίας εξήχθη επιτυχώς.`;
+    }
+
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Πατήστε ξανά για οριστική επαναφορά`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" class="icon-sm" aria-hidden="true"></i><span>Επαναφορά Δραστηριότητας</span>`;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      appState = {
+        initialVote: null,
+        finalVote: null,
+        stanceShift: null,
+        stage1Rationale: ``,
+        scaffoldQ1: ``,
+        scaffoldQ2: ``,
+        scaffoldQ3: ``,
+        juryFinalNote: ``,
+        deconstructOpen: [false, false, false],
+        selectedTreeNode: `root`,
+        simChoices: { 1: null, 2: null, 3: null },
+        chainLevel: `all`,
+        juryArgs: { priest: {}, levite: {}, samaritan: {} },
+        juryVerdicts: { priest: null, levite: null, samaritan: null },
+        tally: { before: { A: 0, B: 0, C: 0 }, after: { A: 0, B: 0, C: 0 } },
+        selectedSymbol: 0,
+        studiedSymbols: [0],
+        clozeSlots: [null, null, null, null, null, null],
+        clozeChecked: false
+      };
+      applyStateToDOM();
+      saveState();
+
+      const status = document.getElementById('footer-status');
+      if (status) status.textContent = `Όλα τα πεδία και οι ψήφοι επαναφέρθηκαν.`;
+    }
+
+    /* =========================================================================
+       HYDRATION & SCROLL REVEAL
+       ========================================================================= */
+    function applyStateToDOM() {
+      const f1 = document.getElementById('stage1-rationale');
+      const q1 = document.getElementById('scaffold-q1');
+      const q2 = document.getElementById('scaffold-q2');
+      const q3 = document.getElementById('scaffold-q3');
+      const jn = document.getElementById('jury-final-note');
+
+      if (f1) f1.value = appState.stage1Rationale || ``;
+      if (q1) q1.value = appState.scaffoldQ1 || ``;
+      if (q2) q2.value = appState.scaffoldQ2 || ``;
+      if (q3) q3.value = appState.scaffoldQ3 || ``;
+      if (jn) jn.value = appState.juryFinalNote || ``;
+
+      renderInitialVote();
+      renderDeconstruct();
+      renderTreeNode();
+      renderSimChoices();
+      renderChainLevel();
+      renderJuryCourt();
+      renderFinalVote();
+      renderTally();
+      renderVerdictDossier();
+      renderSymbols();
+      renderCloze();
+      updateProgressBadge();
+    }
+
+    function initScrollReveals() {
+      const els = document.querySelectorAll('.reveal-on-scroll');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function(el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(function(el) { observer.observe(el); });
+    }
+
+    async function initApp() {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+      initCharts();
+      initScrollReveals();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (err) {
+        /* Proceed with default empty state */
+      }
+
+      applyStateToDOM();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
