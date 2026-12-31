@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "release_id": "326cd3510b484e5daf844e8233100139",
+  "release_id": "07ea76faab59476d98d651eb293cfd1a",
   "grades": [
     "Α΄ Γυμνασίου",
     "Β΄ Γυμνασίου",
@@ -2919,6 +2919,569 @@
       }
     },
     {
+      "id": "8bf4b7c3-4993-4ffc-b2d5-85e306d22686",
+      "document_id": "dedb0402-0306-4a09-81ac-2e479d4ec99f",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Επιστήμη και θρησκεία",
+        "grade": "Γ΄ Λυκείου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "f4622238-da2b-4fa9-9a74-45bf176d82de",
+                "label": "HTML · Επιστήμη και θρησκεία",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/science-heart-mindmap.html"
+              },
+              {
+                "id": "84c7f405-8307-4705-9c07-ee740697f494",
+                "label": "HTML · Ο άνθρωπος και οι δύο τρόποι γνώσης",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/dentro-diathikis-puzzle.html"
+              },
+              {
+                "id": "230efa15-b995-4c4a-b380-5d8a6de6e250",
+                "label": "HTML · Αθήνα και ελληνικός πολιτισμός",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/athens-history-mindmap.html"
+              }
+            ]
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "7883c8af-a453-4462-b447-726de023aaf6",
+      "document_id": "53ae1ff9-cc25-4184-a29b-6dc1f5279c7a",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Χριστός γεννάται",
+        "grade": "Γ΄ Λυκείου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "4b2cacb3-fe05-4734-9a9e-4b1d9bfce9d4",
+                "label": "HTML · Χριστός γεννάται",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/christos-gennatai.html"
+              }
+            ]
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "2422bfd6-f21d-49e6-86dd-03e29771a334",
+                "label": "Καταβασίες, Γρηγόριος και Ησαϊας",
+                "type": "pdf",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://notebooklm.link.google/4c9Eu701rG0L"
+              }
+            ]
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "3cb070a8-f2d9-4098-a55e-13230f049be8",
+      "document_id": "7fb6f367-428c-5274-9a07-a07c72b90d55",
+      "kind": "workspace",
+      "document": {
+        "schema_version": 1,
+        "title": "Χριστιανισμός και σύγχρονος κόσμος",
+        "grade": "Γ΄ Λυκείου",
+        "visual_theme": "modern-city",
+        "verbs": [],
+        "lessons": [
+          {
+            "id": "398ef4c0-0da3-4cff-ab7c-76a357a4134d",
+            "theme_id": "39e4ed5d-bb98-51bb-b3ca-0f2d6f2e3e1a",
+            "title": "Επιστήμη και θρησκεία",
+            "canvas_id": "dedb0402-0306-4a09-81ac-2e479d4ec99f"
+          },
+          {
+            "id": "06958836-64fd-42f6-9478-9e436cde93b6",
+            "theme_id": "afa8e600-252b-5dac-9928-6b73e0921b8f",
+            "title": "Χριστός γεννάται",
+            "canvas_id": "53ae1ff9-cc25-4184-a29b-6dc1f5279c7a"
+          }
+        ],
+        "themes": [
+          {
+            "id": "afa8e600-252b-5dac-9928-6b73e0921b8f",
+            "title": "Εορτές του Έτους",
+            "icon": "",
+            "box": {
+              "x": 0.025,
+              "y": 0.025,
+              "w": 0.305,
+              "h": 0.415
+            },
+            "artwork": "civic-square"
+          },
+          {
+            "id": "39e4ed5d-bb98-51bb-b3ca-0f2d6f2e3e1a",
+            "title": "Επιστήμη και Θρησκεία",
+            "icon": "",
+            "box": {
+              "x": 0.67,
+              "y": 0.025,
+              "w": 0.305,
+              "h": 0.415
+            },
+            "artwork": "urban-transit"
+          }
+        ],
+        "connections": []
+      }
+    },
+    {
+      "id": "dedc6767-8751-4549-a6b4-15a68c80ab70",
+      "document_id": "9a64fb39-b55b-4822-bb72-ec3797d8e01b",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Το Σχέδιο της Θείας Οικονομίας",
+        "grade": "Α΄ Λυκείου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "6e4ef46a-4afd-4767-a956-cf8dbe2f63e5",
+                "label": "Πίνακας διερεύνησης",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/Browser-vr/apps/investigation/?dataUrl=https%3A%2F%2Fdporpatonelis-crypto.github.io%2FBrowser-vr%2Fdata%2Factivities%2Ffd4661cc2c41d296e377.json"
+              },
+              {
+                "id": "3be90014-1389-438e-9642-390cf94dd7be",
+                "label": "Χρονολόγιο",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/Map-Timeline/?dataUrl=https%3A%2F%2Fdporpatonelis-crypto.github.io%2FBrowser-vr%2Fdata%2Factivities%2Fd3c292609be3e9f43c2f.json"
+              },
+              {
+                "id": "7f08b8cd-9473-4674-b641-ba9a1b2c1392",
+                "label": "History Explorer",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://history-explorer-3d.vercel.app/?dataUrl=https%3A%2F%2Fdporpatonelis-crypto.github.io%2FBrowser-vr%2Fdata%2Factivities%2F45c97371b2daab1d20fc.json"
+              },
+              {
+                "id": "8d349c37-05ba-4ec3-9ecf-2d5c6a300b19",
+                "label": "Mind Palace",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/mind-palace-cases/?dataUrl=https%3A%2F%2Fdporpatonelis-crypto.github.io%2FBrowser-vr%2Fdata%2Factivities%2F08a59a989ac9094524bc.json"
+              },
+              {
+                "id": "1da8c3aa-f1b7-4df9-afeb-fad632893bcc",
+                "label": "HTML · Το Σχέδιο της Θείας Οικονομίας",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/theia-oikonomia-mindmap.html"
+              }
+            ]
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "f6c2b110-c873-4f7f-ad20-49c6731171b9",
+      "document_id": "83faa4cd-b008-46b4-a050-6277cd93f356",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Χριστούγεννα",
+        "grade": "Α΄ Λυκείου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "e32a251f-2f9f-432a-81df-30ce3644e308",
+                "label": "Καταβασίες, Γρηγόριος και Ησαϊας",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://notebooklm.link.google/4c9Eu701rG0L"
+              }
+            ]
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "eb8dafe2-c7c7-4614-ae01-89baaea40029",
+      "document_id": "b9497ed2-0c49-54a6-bcf3-c3e10bb005b3",
+      "kind": "workspace",
+      "document": {
+        "schema_version": 1,
+        "title": "Ορθόδοξη πίστη και λατρεία",
+        "grade": "Α΄ Λυκείου",
+        "visual_theme": "modern-orthodox",
+        "verbs": [],
+        "lessons": [
+          {
+            "id": "c1d7ecf1-e904-456d-a8f1-be880e3175b5",
+            "theme_id": "1a2dd376-ab4e-52fb-99ac-6a79602b2a04",
+            "title": "Το Σχέδιο της Θείας Οικονομίας",
+            "canvas_id": "9a64fb39-b55b-4822-bb72-ec3797d8e01b"
+          },
+          {
+            "id": "5541d8a1-aa18-4866-bfbe-20ac7ccb2591",
+            "theme_id": "4973f484-7f94-4260-92ad-b7deb89dfc13",
+            "title": "Χριστούγεννα",
+            "canvas_id": "83faa4cd-b008-46b4-a050-6277cd93f356"
+          }
+        ],
+        "themes": [
+          {
+            "id": "1a2dd376-ab4e-52fb-99ac-6a79602b2a04",
+            "title": "Θεία Οικονομία",
+            "icon": "",
+            "box": {
+              "x": 0.3671878682012143,
+              "y": -0.03985613296189361,
+              "w": 0.305,
+              "h": 0.415
+            },
+            "artwork": "parish-chapel"
+          },
+          {
+            "id": "4973f484-7f94-4260-92ad-b7deb89dfc13",
+            "title": "Εορτές του Έτους",
+            "icon": "📚",
+            "box": {
+              "x": -0.012886578103770287,
+              "y": -0.03031910575338409,
+              "w": 0.32,
+              "h": 0.4
+            },
+            "artwork": "parish-church"
+          }
+        ],
+        "connections": []
+      }
+    },
+    {
       "id": "664eee00-b756-4c3a-b351-c426afcbe54b",
       "document_id": "2fa8c59c-98b4-51d0-ae0b-eb5a275e69cf",
       "kind": "canvas",
@@ -4324,7 +4887,7 @@
       }
     },
     {
-      "id": "4eba24d7-1dbc-4ccd-9baf-33d9afc483de",
+      "id": "e822f2d9-e7a6-4604-8916-bce8a3f7102b",
       "document_id": "6c5b3ff5-7222-45eb-8b60-945a1528f88a",
       "kind": "canvas",
       "document": {
@@ -4433,7 +4996,142 @@
       }
     },
     {
-      "id": "cb6b231e-4535-4cd1-aeed-8fb34999b505",
+      "id": "cf9209b8-d34d-499b-95f5-ba67d8664c48",
+      "document_id": "965ec398-ca24-41fa-8da4-1fab86c58606",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Παραβολή του Σπορέως",
+        "grade": "Α΄ Γυμνασίου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "5bc5440a-95a6-4fe4-91d6-5838b5311ef0",
+                "label": "Σπορέα Master report",
+                "type": "pdf",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://notebooklm.link.google/wBXxsvVJsEGN"
+              }
+            ]
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "568f9709-715e-4b56-8ed5-678106007ff8",
+                "label": "Infographic master report",
+                "type": "image",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://notebooklm.link.google/7OwXj2Jk1lMb"
+              }
+            ]
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "9a3cdb93-e6cf-44cc-9e84-66ce3ad15638",
+                "label": "Σπορέας σε οικογένεια, εργασία και πίστη",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://notebooklm.link.google/DlnXcLmknNf7"
+              },
+              {
+                "id": "07f9f3dc-6460-4e7a-a677-661fa78f80ac",
+                "label": "Ζυγαρια επιχειρημάτων",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://notebooklm.link.google/pYPp9CX3oifO"
+              }
+            ]
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "0b3393c6-ca1d-42c6-bb30-4bf4878ccc14",
+                "label": "Video Overview Παραβολή του Σπορέως",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://notebooklm.link.google/DfdguD62pIKt"
+              }
+            ]
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "0aaaccc7-7a16-4144-acba-6430bc1bea93",
       "document_id": "d15602cc-a42b-4c76-9577-0535b43cfa01",
       "kind": "workspace",
       "document": {
@@ -4519,6 +5217,12 @@
             "theme_id": "4b00ac1c-cfd0-4855-9360-57bd4ea99c61",
             "title": "Χριστός γεννάται",
             "canvas_id": "6c5b3ff5-7222-45eb-8b60-945a1528f88a"
+          },
+          {
+            "id": "9237dcd7-f3d7-4961-8f6f-bd8819d8cac6",
+            "theme_id": "d15602cc-a42b-4c76-9577-0535b43cfa12",
+            "title": "Παραβολή του Σπορέως",
+            "canvas_id": "965ec398-ca24-41fa-8da4-1fab86c58606"
           }
         ],
         "themes": [
@@ -4527,8 +5231,8 @@
             "title": "Παλαιά Διαθήκη",
             "icon": "📜",
             "box": {
-              "x": -0.07272836205181099,
-              "y": -0.002708085100608444,
+              "x": -0.0706719311464997,
+              "y": -0.14709658068350917,
               "w": 0.4255489491630465,
               "h": 0.5314266055038352
             }
@@ -4538,8 +5242,8 @@
             "title": "Παραβολές",
             "icon": "🌾",
             "box": {
-              "x": 0.065,
-              "y": 0.56,
+              "x": 0.017401916889502975,
+              "y": 0.6158880565046461,
               "w": 0.32,
               "h": 0.4
             }
@@ -4549,8 +5253,8 @@
             "title": "Βίοι Αγίων",
             "icon": "🕯️",
             "box": {
-              "x": 0.61,
-              "y": 0.56,
+              "x": 0.7166762418100625,
+              "y": 0.9407731386863554,
               "w": 0.32,
               "h": 0.4
             }
@@ -4560,8 +5264,8 @@
             "title": "Κατ’ εικόνα – Καθ’ ομοίωση",
             "icon": "🌱",
             "box": {
-              "x": 0.33,
-              "y": 0.29,
+              "x": 0.6999230476608168,
+              "y": 0.540384714294075,
               "w": 0.32,
               "h": 0.4
             }
@@ -4571,8 +5275,8 @@
             "title": "Αγία Γραφή",
             "icon": "📖",
             "box": {
-              "x": 0.59,
-              "y": 0.02,
+              "x": 0.4068622374887305,
+              "y": -0.6975031984998634,
               "w": 0.32,
               "h": 0.4
             }
@@ -4582,8 +5286,8 @@
             "title": "Καινή Διαθήκη",
             "icon": "📚",
             "box": {
-              "x": 0.73,
-              "y": 0.4,
+              "x": 0.6619683887442186,
+              "y": -0.06961224293987722,
               "w": 0.32,
               "h": 0.4
             }
@@ -4607,569 +5311,6 @@
             "visible": true
           }
         ]
-      }
-    },
-    {
-      "id": "8bf4b7c3-4993-4ffc-b2d5-85e306d22686",
-      "document_id": "dedb0402-0306-4a09-81ac-2e479d4ec99f",
-      "kind": "canvas",
-      "document": {
-        "schema_version": 1,
-        "title": "Επιστήμη και θρησκεία",
-        "grade": "Γ΄ Λυκείου",
-        "verbs": [],
-        "buildings": [
-          {
-            "id": "text",
-            "title": "Βιβλιοθήκη κειμένου",
-            "icon": "📖",
-            "box": {
-              "x": 0.35,
-              "y": 0.015,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "images",
-            "title": "Πινακοθήκη εικόνων",
-            "icon": "🖼️",
-            "box": {
-              "x": 0.69,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "mindmap",
-            "title": "Σχολή εννοιών",
-            "icon": "💡",
-            "box": {
-              "x": 0.015,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "html",
-            "title": "Εργαστήριο δραστηριοτήτων",
-            "icon": "✨",
-            "box": {
-              "x": 0.17,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": [
-              {
-                "id": "f4622238-da2b-4fa9-9a74-45bf176d82de",
-                "label": "HTML · Επιστήμη και θρησκεία",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/science-heart-mindmap.html"
-              },
-              {
-                "id": "84c7f405-8307-4705-9c07-ee740697f494",
-                "label": "HTML · Ο άνθρωπος και οι δύο τρόποι γνώσης",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/dentro-diathikis-puzzle.html"
-              },
-              {
-                "id": "230efa15-b995-4c4a-b380-5d8a6de6e250",
-                "label": "HTML · Αθήνα και ελληνικός πολιτισμός",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/athens-history-mindmap.html"
-              }
-            ]
-          },
-          {
-            "id": "synthesis",
-            "title": "Στοά σύνθεσης",
-            "icon": "🔗",
-            "box": {
-              "x": 0.56,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          }
-        ],
-        "annotations": [],
-        "registered": false,
-        "connections": [],
-        "presentation": {
-          "hide_empty": true,
-          "reveal_order": [
-            "text",
-            "images",
-            "mindmap",
-            "html",
-            "synthesis"
-          ]
-        }
-      }
-    },
-    {
-      "id": "7883c8af-a453-4462-b447-726de023aaf6",
-      "document_id": "53ae1ff9-cc25-4184-a29b-6dc1f5279c7a",
-      "kind": "canvas",
-      "document": {
-        "schema_version": 1,
-        "title": "Χριστός γεννάται",
-        "grade": "Γ΄ Λυκείου",
-        "verbs": [],
-        "buildings": [
-          {
-            "id": "text",
-            "title": "Βιβλιοθήκη κειμένου",
-            "icon": "📖",
-            "box": {
-              "x": 0.35,
-              "y": 0.015,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "images",
-            "title": "Πινακοθήκη εικόνων",
-            "icon": "🖼️",
-            "box": {
-              "x": 0.69,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "mindmap",
-            "title": "Σχολή εννοιών",
-            "icon": "💡",
-            "box": {
-              "x": 0.015,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "html",
-            "title": "Εργαστήριο δραστηριοτήτων",
-            "icon": "✨",
-            "box": {
-              "x": 0.17,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": [
-              {
-                "id": "4b2cacb3-fe05-4734-9a9e-4b1d9bfce9d4",
-                "label": "HTML · Χριστός γεννάται",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/christos-gennatai.html"
-              }
-            ]
-          },
-          {
-            "id": "synthesis",
-            "title": "Στοά σύνθεσης",
-            "icon": "🔗",
-            "box": {
-              "x": 0.56,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": [
-              {
-                "id": "2422bfd6-f21d-49e6-86dd-03e29771a334",
-                "label": "Καταβασίες, Γρηγόριος και Ησαϊας",
-                "type": "pdf",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://notebooklm.link.google/4c9Eu701rG0L"
-              }
-            ]
-          }
-        ],
-        "annotations": [],
-        "registered": false,
-        "connections": [],
-        "presentation": {
-          "hide_empty": true,
-          "reveal_order": [
-            "text",
-            "images",
-            "mindmap",
-            "html",
-            "synthesis"
-          ]
-        }
-      }
-    },
-    {
-      "id": "3cb070a8-f2d9-4098-a55e-13230f049be8",
-      "document_id": "7fb6f367-428c-5274-9a07-a07c72b90d55",
-      "kind": "workspace",
-      "document": {
-        "schema_version": 1,
-        "title": "Χριστιανισμός και σύγχρονος κόσμος",
-        "grade": "Γ΄ Λυκείου",
-        "visual_theme": "modern-city",
-        "verbs": [],
-        "lessons": [
-          {
-            "id": "398ef4c0-0da3-4cff-ab7c-76a357a4134d",
-            "theme_id": "39e4ed5d-bb98-51bb-b3ca-0f2d6f2e3e1a",
-            "title": "Επιστήμη και θρησκεία",
-            "canvas_id": "dedb0402-0306-4a09-81ac-2e479d4ec99f"
-          },
-          {
-            "id": "06958836-64fd-42f6-9478-9e436cde93b6",
-            "theme_id": "afa8e600-252b-5dac-9928-6b73e0921b8f",
-            "title": "Χριστός γεννάται",
-            "canvas_id": "53ae1ff9-cc25-4184-a29b-6dc1f5279c7a"
-          }
-        ],
-        "themes": [
-          {
-            "id": "afa8e600-252b-5dac-9928-6b73e0921b8f",
-            "title": "Εορτές του Έτους",
-            "icon": "",
-            "box": {
-              "x": 0.025,
-              "y": 0.025,
-              "w": 0.305,
-              "h": 0.415
-            },
-            "artwork": "civic-square"
-          },
-          {
-            "id": "39e4ed5d-bb98-51bb-b3ca-0f2d6f2e3e1a",
-            "title": "Επιστήμη και Θρησκεία",
-            "icon": "",
-            "box": {
-              "x": 0.67,
-              "y": 0.025,
-              "w": 0.305,
-              "h": 0.415
-            },
-            "artwork": "urban-transit"
-          }
-        ],
-        "connections": []
-      }
-    },
-    {
-      "id": "dedc6767-8751-4549-a6b4-15a68c80ab70",
-      "document_id": "9a64fb39-b55b-4822-bb72-ec3797d8e01b",
-      "kind": "canvas",
-      "document": {
-        "schema_version": 1,
-        "title": "Το Σχέδιο της Θείας Οικονομίας",
-        "grade": "Α΄ Λυκείου",
-        "verbs": [],
-        "buildings": [
-          {
-            "id": "text",
-            "title": "Βιβλιοθήκη κειμένου",
-            "icon": "📖",
-            "box": {
-              "x": 0.35,
-              "y": 0.015,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "images",
-            "title": "Πινακοθήκη εικόνων",
-            "icon": "🖼️",
-            "box": {
-              "x": 0.69,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "mindmap",
-            "title": "Σχολή εννοιών",
-            "icon": "💡",
-            "box": {
-              "x": 0.015,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "html",
-            "title": "Εργαστήριο δραστηριοτήτων",
-            "icon": "✨",
-            "box": {
-              "x": 0.17,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": [
-              {
-                "id": "6e4ef46a-4afd-4767-a956-cf8dbe2f63e5",
-                "label": "Πίνακας διερεύνησης",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/Browser-vr/apps/investigation/?dataUrl=https%3A%2F%2Fdporpatonelis-crypto.github.io%2FBrowser-vr%2Fdata%2Factivities%2Ffd4661cc2c41d296e377.json"
-              },
-              {
-                "id": "3be90014-1389-438e-9642-390cf94dd7be",
-                "label": "Χρονολόγιο",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/Map-Timeline/?dataUrl=https%3A%2F%2Fdporpatonelis-crypto.github.io%2FBrowser-vr%2Fdata%2Factivities%2Fd3c292609be3e9f43c2f.json"
-              },
-              {
-                "id": "7f08b8cd-9473-4674-b641-ba9a1b2c1392",
-                "label": "History Explorer",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://history-explorer-3d.vercel.app/?dataUrl=https%3A%2F%2Fdporpatonelis-crypto.github.io%2FBrowser-vr%2Fdata%2Factivities%2F45c97371b2daab1d20fc.json"
-              },
-              {
-                "id": "8d349c37-05ba-4ec3-9ecf-2d5c6a300b19",
-                "label": "Mind Palace",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/mind-palace-cases/?dataUrl=https%3A%2F%2Fdporpatonelis-crypto.github.io%2FBrowser-vr%2Fdata%2Factivities%2F08a59a989ac9094524bc.json"
-              },
-              {
-                "id": "1da8c3aa-f1b7-4df9-afeb-fad632893bcc",
-                "label": "HTML · Το Σχέδιο της Θείας Οικονομίας",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://dporpatonelis-crypto.github.io/digital-library-core/lessons/theia-oikonomia-mindmap.html"
-              }
-            ]
-          },
-          {
-            "id": "synthesis",
-            "title": "Στοά σύνθεσης",
-            "icon": "🔗",
-            "box": {
-              "x": 0.56,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          }
-        ],
-        "annotations": [],
-        "registered": false,
-        "connections": [],
-        "presentation": {
-          "hide_empty": true,
-          "reveal_order": [
-            "text",
-            "images",
-            "mindmap",
-            "html",
-            "synthesis"
-          ]
-        }
-      }
-    },
-    {
-      "id": "f6c2b110-c873-4f7f-ad20-49c6731171b9",
-      "document_id": "83faa4cd-b008-46b4-a050-6277cd93f356",
-      "kind": "canvas",
-      "document": {
-        "schema_version": 1,
-        "title": "Χριστούγεννα",
-        "grade": "Α΄ Λυκείου",
-        "verbs": [],
-        "buildings": [
-          {
-            "id": "text",
-            "title": "Βιβλιοθήκη κειμένου",
-            "icon": "📖",
-            "box": {
-              "x": 0.35,
-              "y": 0.015,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "images",
-            "title": "Πινακοθήκη εικόνων",
-            "icon": "🖼️",
-            "box": {
-              "x": 0.69,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "mindmap",
-            "title": "Σχολή εννοιών",
-            "icon": "💡",
-            "box": {
-              "x": 0.015,
-              "y": 0.29,
-              "w": 0.29,
-              "h": 0.35
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "html",
-            "title": "Εργαστήριο δραστηριοτήτων",
-            "icon": "✨",
-            "box": {
-              "x": 0.17,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": []
-          },
-          {
-            "id": "synthesis",
-            "title": "Στοά σύνθεσης",
-            "icon": "🔗",
-            "box": {
-              "x": 0.56,
-              "y": 0.65,
-              "w": 0.29,
-              "h": 0.34
-            },
-            "hidden": false,
-            "materials": [
-              {
-                "id": "e32a251f-2f9f-432a-81df-30ce3644e308",
-                "label": "Καταβασίες, Γρηγόριος και Ησαϊας",
-                "type": "html",
-                "page_start": 1,
-                "page_end": 1,
-                "url": "https://notebooklm.link.google/4c9Eu701rG0L"
-              }
-            ]
-          }
-        ],
-        "annotations": [],
-        "registered": false,
-        "connections": [],
-        "presentation": {
-          "hide_empty": true,
-          "reveal_order": [
-            "text",
-            "images",
-            "mindmap",
-            "html",
-            "synthesis"
-          ]
-        }
-      }
-    },
-    {
-      "id": "eb8dafe2-c7c7-4614-ae01-89baaea40029",
-      "document_id": "b9497ed2-0c49-54a6-bcf3-c3e10bb005b3",
-      "kind": "workspace",
-      "document": {
-        "schema_version": 1,
-        "title": "Ορθόδοξη πίστη και λατρεία",
-        "grade": "Α΄ Λυκείου",
-        "visual_theme": "modern-orthodox",
-        "verbs": [],
-        "lessons": [
-          {
-            "id": "c1d7ecf1-e904-456d-a8f1-be880e3175b5",
-            "theme_id": "1a2dd376-ab4e-52fb-99ac-6a79602b2a04",
-            "title": "Το Σχέδιο της Θείας Οικονομίας",
-            "canvas_id": "9a64fb39-b55b-4822-bb72-ec3797d8e01b"
-          },
-          {
-            "id": "5541d8a1-aa18-4866-bfbe-20ac7ccb2591",
-            "theme_id": "4973f484-7f94-4260-92ad-b7deb89dfc13",
-            "title": "Χριστούγεννα",
-            "canvas_id": "83faa4cd-b008-46b4-a050-6277cd93f356"
-          }
-        ],
-        "themes": [
-          {
-            "id": "1a2dd376-ab4e-52fb-99ac-6a79602b2a04",
-            "title": "Θεία Οικονομία",
-            "icon": "",
-            "box": {
-              "x": 0.3671878682012143,
-              "y": -0.03985613296189361,
-              "w": 0.305,
-              "h": 0.415
-            },
-            "artwork": "parish-chapel"
-          },
-          {
-            "id": "4973f484-7f94-4260-92ad-b7deb89dfc13",
-            "title": "Εορτές του Έτους",
-            "icon": "📚",
-            "box": {
-              "x": -0.012886578103770287,
-              "y": -0.03031910575338409,
-              "w": 0.32,
-              "h": 0.4
-            },
-            "artwork": "parish-church"
-          }
-        ],
-        "connections": []
       }
     }
   ],
