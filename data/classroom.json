@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "release_id": "00b096d0c8998faa2d1d0d26b9cb97ea",
+  "release_id": "969e5754b97554a168c06c528ce7db3c",
   "grades": [
     "Α΄ Γυμνασίου",
     "Β΄ Γυμνασίου",
@@ -1804,7 +1804,24 @@
               "h": 0.34
             },
             "hidden": false,
-            "materials": []
+            "materials": [
+              {
+                "id": "1d86b9d2-a741-4148-8394-3524b711ddd3",
+                "label": "NotebookLM · Κόμικς και σύγκριση με βιβλικά πρόσωπα από τον Επιτάφιο",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://notebooklm.link.google/X5x4pnETQSKs"
+              },
+              {
+                "id": "a30d0373-9df4-4665-b3c2-b1751820d242",
+                "label": "NotebookLM · Βίος από τον Επιτάφιο",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://notebooklm.link.google/DuwNML607Pxh"
+              }
+            ]
           }
         ],
         "annotations": [],
