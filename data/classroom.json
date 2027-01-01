@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "release_id": "969e5754b97554a168c06c528ce7db3c",
+  "release_id": "f335862baf80dc6ab9b8f89258ab3212",
   "grades": [
     "Α΄ Γυμνασίου",
     "Β΄ Γυμνασίου",
@@ -3549,6 +3549,12 @@
             "theme_id": "4973f484-7f94-4260-92ad-b7deb89dfc13",
             "title": "Χριστούγεννα",
             "canvas_id": "83faa4cd-b008-46b4-a050-6277cd93f356"
+          },
+          {
+            "id": "9ae547d7-0c0f-4f10-946b-3861fbe52cd9",
+            "theme_id": "4973f484-7f94-4260-92ad-b7deb89dfc13",
+            "title": "Θεοφάνεια – Η Βάπτιση του Χριστού",
+            "canvas_id": "0aa9a560-5b63-4f9c-84be-2c402f18b51a"
           }
         ],
         "themes": [
@@ -5397,6 +5403,12 @@
             "theme_id": "4b00ac1c-cfd0-4855-9360-57bd4ea99c61",
             "title": "Ο Εκ Γενετής Τυφλός",
             "canvas_id": "78348e50-9867-4cff-9e27-16c64d772d34"
+          },
+          {
+            "id": "8f14f122-7f55-48e6-814c-4c03014fec79",
+            "theme_id": "4b00ac1c-cfd0-4855-9360-57bd4ea99c61",
+            "title": "Θεοφάνεια – Η Βάπτιση του Χριστού",
+            "canvas_id": "0aa9a560-5b63-4f9c-84be-2c402f18b51a"
           }
         ],
         "themes": [
@@ -5864,6 +5876,122 @@
                 "page_start": 1,
                 "page_end": 1,
                 "asset_id": "9d9dc5199e03a6bf14b782aa724a7548e7ce3a103073360f350b3adf607e622e"
+              }
+            ]
+          },
+          {
+            "id": "synthesis",
+            "title": "Στοά σύνθεσης",
+            "icon": "🔗",
+            "box": {
+              "x": 0.56,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          }
+        ],
+        "annotations": [],
+        "registered": false,
+        "connections": [],
+        "presentation": {
+          "hide_empty": true,
+          "reveal_order": [
+            "text",
+            "images",
+            "mindmap",
+            "html",
+            "synthesis"
+          ]
+        }
+      }
+    },
+    {
+      "id": "0b5c1908-9abc-4924-9c34-c27af6979ebf",
+      "document_id": "0aa9a560-5b63-4f9c-84be-2c402f18b51a",
+      "kind": "canvas",
+      "document": {
+        "schema_version": 1,
+        "title": "Θεοφάνεια – Η Βάπτιση του Χριστού",
+        "grade": "Α΄ Λυκείου",
+        "verbs": [],
+        "buildings": [
+          {
+            "id": "text",
+            "title": "Βιβλιοθήκη κειμένου",
+            "icon": "📖",
+            "box": {
+              "x": 0.35,
+              "y": 0.015,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "images",
+            "title": "Πινακοθήκη εικόνων",
+            "icon": "🖼️",
+            "box": {
+              "x": 0.69,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "mindmap",
+            "title": "Σχολή εννοιών",
+            "icon": "💡",
+            "box": {
+              "x": 0.015,
+              "y": 0.29,
+              "w": 0.29,
+              "h": 0.35
+            },
+            "hidden": false,
+            "materials": []
+          },
+          {
+            "id": "html",
+            "title": "Εργαστήριο δραστηριοτήτων",
+            "icon": "✨",
+            "box": {
+              "x": 0.17,
+              "y": 0.65,
+              "w": 0.29,
+              "h": 0.34
+            },
+            "hidden": false,
+            "materials": [
+              {
+                "id": "02a4d0c2-62f5-496d-b69f-5db06b72767b",
+                "label": "NotebookLM · Κόμικς και σύγκριση με βιβλικά πρόσωπα",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://notebooklm.link.google/h9g2ClElytEv"
+              },
+              {
+                "id": "5d48b9fe-5243-4ab7-9161-4f6aebd6f94f",
+                "label": "WebXR · Ιωάννης ο Βαπτιστής",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/sacred-blueprint-webxr/lessons/john-baptist/"
+              },
+              {
+                "id": "0e20bcd6-a1c7-414a-aed2-9ebe804a8a75",
+                "label": "Ψηφιακό βιβλίο · Διαφάνειες και βίντεο",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://dporpatonelis-crypto.github.io/interactive-books/Digital_Lessons/#section-john-baptist-journey"
               }
             ]
           },
