@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "release_id": "9ef7197ece406021885b62888acf55e2",
+  "release_id": "8cca78002c32e47470db59469540fa16",
   "grades": [
     "Α΄ Γυμνασίου",
     "Β΄ Γυμνασίου",
@@ -1621,7 +1621,24 @@
               "h": 0.34
             },
             "hidden": false,
-            "materials": []
+            "materials": [
+              {
+                "id": "84eb2427-1ad9-4a87-9c39-f172a30cdf2f",
+                "label": "NotebookLM · Σύνθεση Αθανασίου 1",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://notebooklm.link.google/EfGYCh3RVcIS"
+              },
+              {
+                "id": "972e4b46-8d33-49db-9fb2-f3533c2343e4",
+                "label": "NotebookLM · Σύνθεση Αθανασίου 2",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://notebooklm.link.google/Nl4l3j98ivQP"
+              }
+            ]
           }
         ],
         "annotations": [],
