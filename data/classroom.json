@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "release_id": "96af32637b94ea10e11c99ec74c27127",
+  "release_id": "9ef7197ece406021885b62888acf55e2",
   "grades": [
     "Α΄ Γυμνασίου",
     "Β΄ Γυμνασίου",
@@ -1540,7 +1540,16 @@
               "h": 0.35
             },
             "hidden": false,
-            "materials": []
+            "materials": [
+              {
+                "id": "f1de99e0-7c87-47c2-917b-613608387503",
+                "label": "NotebookLM · Μέγας Αθανάσιος",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://notebooklm.link.google/TTH0bxMPDaLh"
+              }
+            ]
           },
           {
             "id": "mindmap",
