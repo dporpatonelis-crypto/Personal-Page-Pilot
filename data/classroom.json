@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "release_id": "f335862baf80dc6ab9b8f89258ab3212",
+  "release_id": "9f9ed144ad4b9f048742cff4b6d4865e",
   "grades": [
     "Α΄ Γυμνασίου",
     "Β΄ Γυμνασίου",
@@ -5942,7 +5942,16 @@
               "h": 0.35
             },
             "hidden": false,
-            "materials": []
+            "materials": [
+              {
+                "id": "9d7a8a1e-7035-419b-b792-43c5522f9a99",
+                "label": "NotebookLM · Infographic δομή δικαστηρίου - μαθήματος",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://notebooklm.link.google/Xn819irZvcVG"
+              }
+            ]
           },
           {
             "id": "mindmap",
@@ -6006,7 +6015,16 @@
               "h": 0.34
             },
             "hidden": false,
-            "materials": []
+            "materials": [
+              {
+                "id": "8d382442-34b8-4336-b43f-8ddbc4eb70aa",
+                "label": "NotebookLM · Κόμικς για Βάπτιση ως μυστήριο σήμερα",
+                "type": "html",
+                "page_start": 1,
+                "page_end": 1,
+                "url": "https://notebooklm.link.google/z6ewuGDb152J"
+              }
+            ]
           }
         ],
         "annotations": [],
